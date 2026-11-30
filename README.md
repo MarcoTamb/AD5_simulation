@@ -37,7 +37,7 @@ An interactive, 100% client-side psychometric simulator for exploring pass rates
 
 The easiest way to run the simulator is via the live GitHub Pages site:
 
-**👉 [https://marcotamb.github.io/AD5_simulation/](https://marcotamb.github.io/AD5_simulation/)**
+**[https://marcotamb.github.io/AD5_simulation/](https://marcotamb.github.io/AD5_simulation/)**
 
 Everything executes locally inside your browser (desktop or mobile) with zero server calls or logins. Once open, you can:
 
@@ -70,12 +70,12 @@ Everything executes locally inside your browser (desktop or mobile) with zero se
 ### Exact Scoring Formulas (`/100`)
 
 1. **Preliminary Combined Score** (`calcPrelimScore`) — computed for active Part 2 sitters who passed Part 1 ($V \ge 10, \text{NA} \ge 10$) and reached both Part 2 MCQ pass marks ($\text{EUK} \ge 15$ and $\text{Dig} \ge 20$):
-   $$\text{Prelim} = 2.0\,V + 1.0\,\text{EUK} + 0.75\,\text{Dig} \quad (\text{weights: } 40\% \text{ Verbal} / 30\% \text{ EUK} / 30\% \text{ Digital})$$
+   ```math\text{Prelim} = 2.0\,V + 1.0\,\text{EUK} + 0.75\,\text{Dig} \quad (\text{weights: } 40\% \text{ Verbal} / 30\% \text{ EUK} / 30\% \text{ Digital})```
    - Theoretical minimum passing Preliminary score: $2.0(10) + 1.0(15) + 0.75(20) = 50.00$.
    - The top `2,235` eligible candidates clear the Preliminary gate and have their EUFTE essay marked.
 
 2. **Final Combined Score** (`calcFinalScore`) — computed for candidates whose essay was marked (Top `2,235`) AND who pass the essay ($\text{EUFTE} \ge 5.0/10$):
-   $$\text{Final} = 1.75\,V + \frac{5}{6}\,\text{EUK} + 0.625\,\text{Dig} + 1.5\,\text{EUFTE} \quad (\text{weights: } 35\% \text{ Verbal} / 25\% \text{ EUK} / 25\% \text{ Digital} / 15\% \text{ EUFTE})$$
+   ```math\text{Final} = 1.75\,V + \frac{5}{6}\,\text{EUK} + 0.625\,\text{Dig} + 1.5\,\text{EUFTE} \quad (\text{weights: } 35\% \text{ Verbal} / 25\% \text{ EUK} / 25\% \text{ Digital} / 15\% \text{ EUFTE})```
    - Theoretical minimum passing Final score: $1.75(10) + \frac{5}{6}(15) + 0.625(20) + 1.5(5.0) = 50.00$.
    - The top `1,490` candidates with a passing marked essay enter the Reserve List.
 
@@ -122,32 +122,32 @@ Each candidate has an unobserved standardized latent ability $\theta_k \sim \mat
 
 #### Heterogeneous Item Difficulty Bank
 Every test of $N_k$ questions has a spread of easy, medium, and hard items spaced across normal quantiles:
-$$b_{k,i} = \bar{b}_k + \sigma_{b,k}\,\Phi^{-1}\!\left(\frac{(i \bmod G_k) + 0.5}{G_k}\right), \quad i = 0, \dots, N_k - 1$$
+```math b_{k,i} = \bar{b}_k + \sigma_{b,k}\,\Phi^{-1}\!\left(\frac{(i \bmod G_k) + 0.5}{G_k}\right), \quad i = 0, \dots, N_k - 1```
 where $\Phi^{-1}$ is the inverse standard normal CDF, $\bar{b}_k$ is the test's overall difficulty shift, and:
 - For **Verbal** ($N = 20$), **EU Knowledge** ($N = 30$), and **Digital Skills** ($N = 40$): $G_k = N_k$ and $\sigma_{b,k} = 0.75$.
 - For **Numerical + Abstract** ($N = 20$): $G_{\text{NA}} = 10$ and $\sigma_{b,\text{NA}} = 0.85$, generating **two independent, centered 10-item difficulty grids**—one for the 10 Numerical items ($c = 0.18$) and one for the 10 speeded Abstract items ($c = 0.16$)—so guessing floors are never confounded with item difficulty.
 
 #### 3-Parameter Logistic Item Response Function
 The probability that a candidate with ability $\theta$ answers item $i$ correctly is given by the **3PL model**:
-$$P_{k,i}(\theta) = c_{k,i} + \frac{1 - c_{k,i}}{1 + \exp\!\bigl(-D\,a_k\,(\theta - b_{k,i})\bigr)}, \quad D = 1.702$$
+```math P_{k,i}(\theta) = c_{k,i} + \frac{1 - c_{k,i}}{1 + \exp\!\bigl(-D\,a_k\,(\theta - b_{k,i})\bigr)}, \quad D = 1.702```
 - $c_{k,i} \in [0.16, 0.23]$ is the **pseudo-guessing lower asymptote** (slightly below the theoretical `0.25` for 4-option MCQs to reflect plausible distractors and time pressure on speeded tests like Abstract and Digital Skills).
 - $a_k \in [0.05, 3.50]$ is the **discrimination parameter** (steepness of the item curve: higher $a_k$ separates high-ability from low-ability candidates more sharply, widening the observed score standard deviation).
 - $D = 1.702$ is the classic Birnbaum scaling constant aligning the logistic curve to the normal ogive.
 
 #### Law of Total Variance, Reliability, and Feasibility Bounds
 For any $(\bar{b}_k, a_k)$, the exact population mean and variance of the observed integer score $X_k = \sum_{i=1}^{N_k} Y_{k,i}$ are computed via **41-node Gauss-Hermite quadrature** (`GH41`) over $\theta \sim \mathcal{N}(0,1)$:
-$$\mu_{\text{obs}} = \mathbb{E}_\theta\!\left[\sum_{i=1}^{N_k} P_{k,i}(\theta)\right]$$
-$$\text{Var}(X_k) = \underbrace{\text{Var}_\theta\!\left(\sum_{i=1}^{N_k} P_{k,i}(\theta)\right)}_{\text{True-score variance } \text{Var}_{\text{true}}} \;+\; \underbrace{\mathbb{E}_\theta\!\left[\sum_{i=1}^{N_k} P_{k,i}(\theta)\bigl(1 - P_{k,i}(\theta)\bigr)\right]}_{\text{Measurement error variance } \mathbb{E}[\text{SEM}(\theta)^2]}$$
+```math \mu_{\text{obs}} = \mathbb{E}_\theta\!\left[\sum_{i=1}^{N_k} P_{k,i}(\theta)\right]```
+```math \text{Var}(X_k) = \underbrace{\text{Var}_\theta\!\left(\sum_{i=1}^{N_k} P_{k,i}(\theta)\right)}_{\text{True-score variance } \text{Var}_{\text{true}}} \;+\; \underbrace{\mathbb{E}_\theta\!\left[\sum_{i=1}^{N_k} P_{k,i}(\theta)\bigl(1 - P_{k,i}(\theta)\bigr)\right]}_{\text{Measurement error variance } \mathbb{E}[\text{SEM}(\theta)^2]}```
 
 This decomposition gives three important psychometric consequences built directly into the UI:
 1. **Marginal Reliability ($\alpha_k$):**
-   $$\alpha_k = \frac{\text{Var}_{\text{true}}}{\text{Var}(X_k)}$$
+   ```math \alpha_k = \frac{\text{Var}_{\text{true}}}{\text{Var}(X_k)}```
    This is the share of score variance explained by true ability rather than question-level luck/guessing.
 2. **Irreducible SD Floor ($\sigma_{\min}$) and Finite SD Ceiling ($\sigma_{\max}$):**
    Even if discrimination approaches zero ($a_k \to 0.05$), random binomial coin-flip noise $\sum P_i(1-P_i)$ prevents the test SD from dropping below $\sigma_{\min} > 0$. Conversely, even at $a_k = 3.50$, the discrete bounds $[0, N_k]$ and guessing floor $c$ impose a maximum achievable SD $\sigma_{\max}$. Whenever your SD slider goes outside $[\sigma_{\min}, \sigma_{\max}]$, the engine clamps to the nearest feasible value and displays an explicit clamp notice next to the slider.
 3. **Spearman Attenuation of Observed Correlations:**
    Because observed test scores include binomial measurement error, the observed Pearson correlation between two tests is always smaller than their underlying latent ability correlation:
-   $$r_{12}^{\text{obs}} \approx \rho_{12}^\theta \sqrt{\alpha_1\,\alpha_2}$$
+   ```math r_{12}^{\text{obs}} \approx \rho_{12}^\theta \sqrt{\alpha_1\,\alpha_2}```
    For example, in baseline Part 1 ($\rho_{VN}^\theta = 0.65$), binomial test noise on two 20-item tests attenuates the observed Verbal ↔ Num+Abs correlation down to roughly `r ≈ 0.44`.
 
 #### Real-Time Moment Calibration
@@ -162,7 +162,7 @@ Whenever you move a Mean or SD slider, the engine inverts the 3PL equations in r
 Given a candidate's ability $\theta$, each question $i$ is an independent Bernoulli trial with its own probability $p_i = P_{k,i}(\theta)$. Because the $p_i$ differ across easy and hard items, the total score $X_k \mid \theta$ follows a **Poisson-Binomial distribution** (not a plain Binomial).
 
 At each of **101 ability nodes** $\theta \in [-4.2, +4.2]$, the engine computes the **exact** discrete PMF $P(X_k = s \mid \theta)$ for every integer score $s \in \{0, \dots, N_k\}$ via exact dynamic programming:
-$$P(S_i = s \mid \theta) = (1 - p_i)\,P(S_{i-1} = s \mid \theta) + p_i\,P(S_{i-1} = s - 1 \mid \theta)$$
+```math P(S_i = s \mid \theta) = (1 - p_i)\,P(S_{i-1} = s \mid \theta) + p_i\,P(S_{i-1} = s - 1 \mid \theta)```
 starting from $P(S_0 = 0 \mid \theta) = 1$.
 
 This gives exact pass probabilities $P(X_k \ge \text{pass} \mid \theta)$, exact conditional CDFs for inverse-transform sampling, and realistic right-skewed or ceiling-compressed score histograms at every difficulty level.
@@ -172,13 +172,13 @@ This gives exact pass probabilities $P(X_k \ge \text{pass} \mid \theta)$, exact 
 ### 4.3 EUFTE Constructed-Response Essay Model
 
 Unlike the MCQs, the EUFTE essay is scored from `0.0` to `10.0` in `0.5`-point increments (`21` discrete bins) with a pass mark of `5.0/10`. Because essay marking involves human grader variance, the simulator models a latent continuous essay score with fixed reliability $r_E = 0.70$:
-$$S_E^* = \mu_E^* + \sigma_E^*\!\left(\sqrt{0.70}\,\theta_E + \sqrt{0.30}\,\varepsilon_E\right), \quad \varepsilon_E \sim \mathcal{N}(0, 1) \perp \theta_E$$
+```math S_E^* = \mu_E^* + \sigma_E^*\!\left(\sqrt{0.70}\,\theta_E + \sqrt{0.30}\,\varepsilon_E\right), \quad \varepsilon_E \sim \mathcal{N}(0, 1) \perp \theta_E```
 and maps $S_E^*$ to the observed discrete mark by clamping to $[0, 10]$ and rounding to the nearest `0.5`:
-$$X_E = \frac{\text{round}\!\left(2 \cdot \min(10, \max(0, S_E^*))\right)}{2}$$
+```math X_E = \frac{\text{round}\!\left(2 \cdot \min(10, \max(0, S_E^*))\right)}{2}```
 
 Because the rounding boundaries lie at $0.25, 0.75, \dots, 9.75$, the exact marginal probability of every `0.5`-point score bin is evaluated analytically via the standard normal CDF $\Phi$:
-$$p_{0.0} = \Phi\!\left(\frac{0.25 - \mu_E^*}{\sigma_E^*}\right), \qquad p_{10.0} = 1 - \Phi\!\left(\frac{9.75 - \mu_E^*}{\sigma_E^*}\right)$$
-$$p_s = \Phi\!\left(\frac{s + 0.25 - \mu_E^*}{\sigma_E^*}\right) - \Phi\!\left(\frac{s - 0.25 - \mu_E^*}{\sigma_E^*}\right) \quad \text{for } s \in \{0.5, 1.0, \dots, 9.5\}$$
+```math p_{0.0} = \Phi\!\left(\frac{0.25 - \mu_E^*}{\sigma_E^*}\right), \qquad p_{10.0} = 1 - \Phi\!\left(\frac{9.75 - \mu_E^*}{\sigma_E^*}\right)```
+```math p_s = \Phi\!\left(\frac{s + 0.25 - \mu_E^*}{\sigma_E^*}\right) - \Phi\!\left(\frac{s - 0.25 - \mu_E^*}{\sigma_E^*}\right) \quad \text{for } s \in \{0.5, 1.0, \dots, 9.5\}```
 
 `calibrateEssay` iteratively solves for $(\mu_E^*, \sigma_E^*)$ (with $\sigma_E^* \in [0.3, 6.5]$) so the truncated, discretized distribution matches your EUFTE Mean and SD sliders on the active Part 2 sitter pool. If an extreme mean/SD combination exceeds what a `[0, 10]` distribution can sustain, the UI reports the clamped effective SD.
 
@@ -187,10 +187,10 @@ $$p_s = \Phi\!\left(\frac{s + 0.25 - \mu_E^*}{\sigma_E^*}\right) - \Phi\!\left(\
 ### 4.4 Exact 2D Part 1 Selection & Bidirectional Pass-Rate Solver
 
 Part 1 eliminates every candidate who fails either Verbal ($X_V < 10$) or Num+Abs ($X_{\text{NA}} < 10$). The two Part 1 latent abilities follow a bivariate standard normal distribution with correlation $\rho_{VN}^\theta$:
-$$\theta_{\text{NA}} = \rho_{VN}^\theta\,\theta_V + \sqrt{1 - (\rho_{VN}^\theta)^2}\,Z_1, \qquad (\theta_V, Z_1) \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)$$
+```math \theta_{\text{NA}} = \rho_{VN}^\theta\,\theta_V + \sqrt{1 - (\rho_{VN}^\theta)^2}\,Z_1, \qquad (\theta_V, Z_1) \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)```
 
 Because Part 1 depends only on $(\theta_V, Z_1)$, it is solved **without Monte Carlo noise** via exact 2D midpoint quadrature on a **101 × 61 grid** (`computePart1Exact`):
-$$P(X_V = v,\, X_{\text{NA}} \ge 10) = \iint \phi(\theta_V)\,\phi(z_1)\,P(X_V = v \mid \theta_V)\,P\!\left(X_{\text{NA}} \ge 10 \;\middle|\; \rho_{VN}^\theta \theta_V + \sqrt{1 - (\rho_{VN}^\theta)^2}\,z_1\right)\,d\theta_V\,dz_1$$
+```math P(X_V = v,\, X_{\text{NA}} \ge 10) = \iint \phi(\theta_V)\,\phi(z_1)\,P(X_V = v \mid \theta_V)\,P\!\left(X_{\text{NA}} \ge 10 \;\middle|\; \rho_{VN}^\theta \theta_V + \sqrt{1 - (\rho_{VN}^\theta)^2}\,z_1\right)\,d\theta_V\,dz_1```
 
 Summing over $v = 10, \dots, 20$ yields exact values for:
 - **Joint Part 1 Pass Rate:** $P(\text{pass}) = \sum_{v=10}^{20} P(X_V = v, X_{\text{NA}} \ge 10)$, and projected Part 1 passers $N_{\text{pass}} = 75{,}274 \times P(\text{pass})$.
@@ -207,12 +207,12 @@ When you drag the **Joint Part 1 Pass Rate** slider directly, `solveMeansForPass
 Not everyone who passes Part 1 sits Part 2—and candidates who barely scraped through Part 1 with `10/20` on Verbal are much more likely to skip Part 2 (or be discouraged by their Part 1 performance) than candidates who scored `19/20` or `20/20`.
 
 Let $Z_V(v) = \frac{v - \mu_{V,\text{pass}}}{\sigma_{V,\text{pass}}}$ be a Part 1 passer's standardized Verbal score. Each passer has a latent no-show liability:
-$$L = \rho_{\text{NS},V}\,Z_V(v) + \sqrt{1 - \rho_{\text{NS},V}^2}\,\varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, 1)$$
+```math L = \rho_{\text{NS},V}\,Z_V(v) + \sqrt{1 - \rho_{\text{NS},V}^2}\,\varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, 1)```
 where $\rho_{\text{NS},V} \in [-0.80, 0.00]$ controls how strongly higher Verbal scores suppress no-shows. A candidate skips Part 2 if $L > \tau$, which gives the exact smooth **probit conditional no-show probability**:
-$$p_{\text{noShow}}(v) = P(L > \tau \mid V = v) = \Phi\!\left(\frac{\rho_{\text{NS},V}\,Z_V(v) - \tau}{\sqrt{1 - \rho_{\text{NS},V}^2}}\right)$$
+```math p_{\text{noShow}}(v) = P(L > \tau \mid V = v) = \Phi\!\left(\frac{\rho_{\text{NS},V}\,Z_V(v) - \tau}{\sqrt{1 - \rho_{\text{NS},V}^2}}\right)```
 
 Given your overall **Part 2 Attrition** slider $p_{\text{NS}}$, 60-step bisection solves for the exact threshold $\tau$ such that the passer-weighted average matches $p_{\text{NS}}$ to `1e-9` precision:
-$$\sum_{v=10}^{20} w_v\,p_{\text{noShow}}(v) = p_{\text{NS}}, \qquad w_v = \frac{P(X_V = v, X_{\text{NA}} \ge 10)}{P(\text{pass})}$$
+```math \sum_{v=10}^{20} w_v\,p_{\text{noShow}}(v) = p_{\text{NS}}, \qquad w_v = \frac{P(X_V = v, X_{\text{NA}} \ge 10)}{P(\text{pass})}```
 
 - When $\rho_{\text{NS},V} = 0$, every passer has the exact same no-show rate $p_{\text{noShow}}(v) = p_{\text{NS}}$ (uniform attrition).
 - Under Baseline ($\rho_{\text{NS},V} = -0.36$, $p_{\text{NS}} = 32\%$), `10/20` passers skip at a much higher rate while `20/20` passers skip at only `~4.8%`—which concentrates high Verbal scores inside the active Part 2 pool and raises Part 2 cutoffs.
@@ -227,19 +227,19 @@ To avoid range-restriction drift and keep Part 1 $\rho_{VN}^\theta$ completely d
 
 1. **Exact Active-Sitter Verbal Ability & Score Sampling (Pass 1):**
    The exact post-selection, post-attrition density of Verbal ability among active Part 2 sitters is:
-   $$f_{\text{sitter}}(\theta_V) \propto \phi(\theta_V) \left[\sum_{v=10}^{20} P(X_V = v \mid \theta_V)\bigl(1 - p_{\text{noShow}}(v)\bigr)\right] P(X_{\text{NA}} \ge 10 \mid \theta_V)$$
+   ```math f_{\text{sitter}}(\theta_V) \propto \phi(\theta_V) \left[\sum_{v=10}^{20} P(X_V = v \mid \theta_V)\bigl(1 - p_{\text{noShow}}(v)\bigr)\right] P(X_{\text{NA}} \ge 10 \mid \theta_V)```
    where $P(X_{\text{NA}} \ge 10 \mid \theta_V)$ is integrated directly with exact Part 1 $\rho_{VN}^\theta$.
    The engine draws `40,000` stratified sitter abilities $\theta_V$ from this exact CDF, samples each sitter's integer Verbal score $v \in \{10..20\}$ conditional on $(\theta_V, \text{attended})$, and computes the active sitter pool mean $\mu_{\theta_V,\text{sitter}}$ and SD $\sigma_{\theta_V,\text{sitter}}$.
 
 2. **4×4 Sitter-Pool Correlation Matrix & Nearest-PSD Cholesky (Pass 2):**
    Standardizing each sitter's Verbal ability onto the active Part 2 pool gives $\tilde{\theta}_V = \frac{\theta_V - \mu_{\theta_V,\text{sitter}}}{\sigma_{\theta_V,\text{sitter}}}$ (mean `0`, SD `1`). The engine forms the **4×4 latent correlation matrix** on $(\tilde{\theta}_V, \theta_{\text{EUK}}, \theta_{\text{Dig}}, \theta_{\text{EUFTE}})$:
-   $$\Sigma_{\text{P2}} = \begin{pmatrix} 1 & \rho_{V,\text{P2}} & \rho_{V,\text{P2}} & \rho_{V,\text{P2}} \\ \rho_{V,\text{P2}} & 1 & \rho_{\text{EUK,Dig}} & \rho_{\text{EUK},E} \\ \rho_{V,\text{P2}} & \rho_{\text{EUK,Dig}} & 1 & \rho_{\text{Dig},E} \\ \rho_{V,\text{P2}} & \rho_{\text{EUK},E} & \rho_{\text{Dig},E} & 1 \end{pmatrix}$$
+   ```math \Sigma_{\text{P2}} = \begin{pmatrix} 1 & \rho_{V,\text{P2}} & \rho_{V,\text{P2}} & \rho_{V,\text{P2}} \\ \rho_{V,\text{P2}} & 1 & \rho_{\text{EUK,Dig}} & \rho_{\text{EUK},E} \\ \rho_{V,\text{P2}} & \rho_{\text{EUK,Dig}} & 1 & \rho_{\text{Dig},E} \\ \rho_{V,\text{P2}} & \rho_{\text{EUK},E} & \rho_{\text{Dig},E} & 1 \end{pmatrix}```
    If an extreme user slider combination makes $\Sigma_{\text{P2}}$ non-positive-semidefinite, `ensurePsdAndCholesky` computes its Jacobi eigendecomposition, floors eigenvalues at `1e-5`, rescales the diagonal back to `1`, and flags the adjustment in the UI. Lower-triangular Cholesky factorization $\Sigma_{\text{P2}} = L L^\top$ then maps independent standard normals $(Z_2, Z_3, Z_4)$ directly into correlated Part 2 latent traits:
-   $$\begin{aligned}
+   ```math \begin{aligned}
    \theta_{\text{EUK}} &= L_{10}\,\tilde{\theta}_V + L_{11}\,Z_2 \\
    \theta_{\text{Dig}} &= L_{20}\,\tilde{\theta}_V + L_{21}\,Z_2 + L_{22}\,Z_3 \\
    \theta_{\text{EUFTE}} &= L_{30}\,\tilde{\theta}_V + L_{31}\,Z_2 + L_{32}\,Z_3 + L_{33}\,Z_4
-   \end{aligned}$$
+   \end{aligned}```
    By construction, $(\theta_{\text{EUK}}, \theta_{\text{Dig}}, \theta_{\text{EUFTE}})$ have mean `0`, variance `1`, and the exact target correlations directly on the active Part 2 sitter pool. Discrete EUK (`0–30`), Digital (`0–40`), and EUFTE (`0.0–10.0`) scores are then sampled from their calibrated conditional distributions.
 
 ---
@@ -249,13 +249,13 @@ To avoid range-restriction drift and keep Part 1 $\rho_{VN}^\theta$ completely d
 #### Cutoffs, Fractional Tie Credit & Undersubscribed Floors
 Each of the `40,000` simulated active Part 2 sitters represents $w = N_{\text{sit,P2}} / 40{,}000$ real candidates.
 - **Preliminary Gate (Top `2,235`):** Among sitters passing both Part 2 MCQs ($\text{EUK} \ge 15, \text{Dig} \ge 20$), sorting Preliminary scores yields the `2,235`-th highest score `prelimCutoff`. Because discrete MCQ scores create ties at the exact cutoff, the engine computes the **exact tie-keeping fraction**:
-  $$f_{\text{tie}} = \frac{N_{\text{target}} - N_{\text{strictly above cutoff}}}{N_{\text{tied at cutoff}}} \in [0, 1]$$
+  ```math f_{\text{tie}} = \frac{N_{\text{target}} - N_{\text{strictly above cutoff}}}{N_{\text{tied at cutoff}}} \in [0, 1]```
   If fewer than or equal to `2,235` candidates pass both Part 2 MCQs (`prelimUndersubscribed`), every MCQ passer qualifies, so `prelimCutoff` floors cleanly at `50.00` (the theoretical minimum passing score) with $f_{\text{tie}} = 1.0$.
 - **Final Reserve List Cutoff (Top `1,490`):** Among the Top `2,235` marked candidates who also pass the essay ($\text{EUFTE} \ge 5.0$), sorting Final scores yields `finalCutoff` and the exact `finalTieKeepFrac` (likewise flooring at `50.00` and `1.0` when `finalUndersubscribed`, i.e. $\le 1{,}490$ passing marked essays).
 
 #### Bayesian Posterior Per-Verbal Reserve List Odds
 To compute smooth, low-variance Reserve List odds for each integer Verbal score $v \in \{10, \dots, 20\}$ (even in the tiny `20/20` tail), the simulator computes the exact **Bayesian posterior density** of latent Verbal ability given that a candidate scored $X_V = v$ and passed Num+Abs:
-$$p(\theta_V \mid X_V = v,\, X_{\text{NA}} \ge 10) \propto \phi(\theta_V)\,P(X_V = v \mid \theta_V)\,P(X_{\text{NA}} \ge 10 \mid \theta_V)$$
+```math p(\theta_V \mid X_V = v,\, X_{\text{NA}} \ge 10) \propto \phi(\theta_V)\,P(X_V = v \mid \theta_V)\,P(X_{\text{NA}} \ge 10 \mid \theta_V)```
 For each $v$, it draws `3,000` dedicated CRN samples from this posterior, standardizes them with the **exact same** $(\mu_{\theta_V,\text{sitter}}, \sigma_{\theta_V,\text{sitter}})$, applies the same 4×4 Cholesky matrix $L$, and evaluates the exact two-stage clearing probability using `tieKeepFrac` at `prelimCutoff` and `finalTieKeepFrac` at `finalCutoff`:
 - **Sitters Conditional RL Odds (`condRlOdds`):** Includes both the direct points from Verbal ($2.0\,v$ Preliminary / $1.75\,v$ Final) *and* the statistical tendency for higher-Verbal candidates to score higher on Part 2 via $\rho_{V,\text{P2}}^\theta$.
 - **Sitters RL Odds — No P1 Corr (`uncorrRlOdds`):** Holds Verbal fixed at $v$ and averages the two-stage clearing probability across all `40,000` empirical Part 2 score vectors independently. This isolates the **pure Verbal-point head start** assuming Part 1 Verbal tells you nothing about your Part 2 performance (and converges to `condRlOdds` when $\rho_{V,\text{P2}}^\theta = 0$).
