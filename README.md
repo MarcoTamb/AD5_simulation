@@ -122,9 +122,11 @@ Each candidate has an unobserved standardized latent ability $\theta_k \sim \mat
 
 #### Heterogeneous Item Difficulty Bank
 Every test of $N_k$ questions has a spread of easy, medium, and hard items spaced across normal quantiles:
+
 $$
 b_{k,i} = \bar{b}_k + \sigma_{b,k}\,\Phi^{-1}\!\left(\frac{(i \bmod G_k) + 0.5}{G_k}\right), \quad i = 0, \dots, N_k - 1
 $$
+
 where $\Phi^{-1}$ is the inverse standard normal CDF, $\bar{b}_k$ is the test's overall difficulty shift, and:
 - For **Verbal** ($N = 20$), **EU Knowledge** ($N = 30$), and **Digital Skills** ($N = 40$): $G_k = N_k$ and $\sigma_{b,k} = 0.75$.
 - For **Numerical + Abstract** ($N = 20$): $G_{\text{NA}} = 10$ and $\sigma_{b,\text{NA}} = 0.85$, generating **two independent, centered 10-item difficulty grids**—one for the 10 Numerical items ($c = 0.18$) and one for the 10 speeded Abstract items ($c = 0.16$)—so guessing floors are never confounded with item difficulty.
