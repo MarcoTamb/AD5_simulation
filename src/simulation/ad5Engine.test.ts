@@ -300,6 +300,7 @@ test('All Part 1 and Part 2 presets hit calibrated pass-rate regimes, scopes, PS
   const p2BaseSim = E.runSimulation(E.PRESETS.part2Baseline);
   const ceilingSim = E.runSimulation(E.PRESETS.ceilingCrunch);
   const harshSim = E.runSimulation(E.PRESETS.harshFatigue);
+  const highVarEukSim = E.runSimulation(E.PRESETS.highVarEuk);
 
   // Part 1 symmetry & baseline defaults
   assert.equal(E.PRESETS.baseline.vMean, 10.5);
@@ -317,8 +318,19 @@ test('All Part 1 and Part 2 presets hit calibrated pass-rate regimes, scopes, PS
   assert.equal(E.PRESETS.part2Baseline.scope, 'part2');
   assert.equal(E.PRESETS.ceilingCrunch.scope, 'part2');
   assert.equal(E.PRESETS.harshFatigue.scope, 'part2');
+  assert.equal(E.PRESETS.highVarEuk.scope, 'part2');
 
-  for (const s of [baseSim, vEasierSim, naEasierSim, lowPassSim, highPassSim, p2BaseSim, ceilingSim, harshSim]) {
+  // High-Variance EU Knowledge: polarized EUK (14.5 / 7.0) with all other Part 2 tests matching Baseline
+  assert.equal(E.PRESETS.highVarEuk.eukMean, 14.5);
+  assert.equal(E.PRESETS.highVarEuk.eukSd, 7.0);
+  for (const k of ['attrition', 'rhoNoShowV', 'digMean', 'digSd', 'essayMean', 'essaySd', 'rhoEukDig', 'rhoEukEssay', 'rhoDigEssay', 'rhoVP2'] as const) {
+    assert.equal(E.PRESETS.highVarEuk[k], E.PRESETS.baseline[k], `Expected highVarEuk.${k} to match baseline`);
+  }
+  assert.equal(E.decodeScenarioParams(E.encodeScenarioParams(E.PRESETS.highVarEuk)).activePart2Preset, 'highVarEuk');
+  assert.ok(highVarEukSim.pEukPass < baseSim.pEukPass - 0.15, `Expected polarized EUK pass rate (${highVarEukSim.pEukPass}) well below baseline (${baseSim.pEukPass})`);
+  assert.ok(highVarEukSim.markedEukMean > baseSim.markedEukMean + 1.0, `Expected specialists in Top 2,235 to push marked EUK mean (${highVarEukSim.markedEukMean}) above baseline (${baseSim.markedEukMean})`);
+
+  for (const s of [baseSim, vEasierSim, naEasierSim, lowPassSim, highPassSim, p2BaseSim, ceilingSim, harshSim, highVarEukSim]) {
     assert.equal(s.matrixAdjusted, false);
   }
 
@@ -903,7 +915,7 @@ test('calibrateEssay surfaces clamping metadata and digBench85 matches strictly-
   assert.ok(clampedEssay.effectiveSd < 3.48);
 
   // Strictly-below convention for digBench85: Personal Score Tester must report >= 85% score below
-  for (const presetKey of ['baseline', 'ceilingCrunch', 'harshFatigue']) {
+  for (const presetKey of ['baseline', 'ceilingCrunch', 'harshFatigue', 'highVarEuk']) {
     const sim = E.runSimulation({ ...E.PRESETS.baseline, ...E.PRESETS[presetKey] });
     const evAtBench = sim.evaluatePersonalScore(15, 20, sim.digBench85, 7.0);
     assert.ok(

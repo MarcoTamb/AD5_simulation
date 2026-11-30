@@ -1798,6 +1798,7 @@
           <button type="button" class="preset-btn active" data-preset="part2Baseline" title="Part 2 only: 32% attrition (ρ = −0.36), EUK 17.5 (SD 5.0), Digital 25.8 (SD 6.5), EUFTE 5.5 (SD 1.5)">Part 2 Baseline</button>
           <button type="button" class="preset-btn" data-preset="ceilingCrunch" title="Part 2 only: higher Part 2 scores (EUK 19.3, Digital 28.2, SD 6.5, EUFTE 6.0) compressing top cutoffs">Ceiling Crunch</button>
           <button type="button" class="preset-btn" data-preset="harshFatigue" title="Part 2 only: 41% attrition (ρ = −0.36) and tougher Part 2 scoring (EUK 14.3, Digital 23.9, EUFTE 5.2)">Harsh Calibration</button>
+          <button type="button" class="preset-btn" data-preset="highVarEuk" title="Part 2 only: sharply split EU Knowledge pool (EUK 14.5, SD 7.0 — institutional specialists vs. casual applicants); all other Part 2 tests at baseline">High-Variance EU Knowledge</button>
         </div>
       </div>
     </section>
@@ -1846,7 +1847,7 @@
           <input type="range" id="slVMean" min="6.5" max="16.0" step="0.01" value="10.5" />
           <div class="control-meta">
             <span>Pass mark &ge; 10/20 (40% Prelim, 35% Final)</span>
-            <span class="reliability-inline" id="relVerbal">α<sub>V</sub> = —</span>
+            <span class="reliability-inline" id="relVerbal" data-tip="irtAlpha" tabindex="0">α<sub>V</sub> = —</span>
           </div>
         </div>
 
@@ -1861,7 +1862,7 @@
               <button type="button" id="badgeVSd" class="sd-relief-badge" data-sd-badge="vCal" hidden>High standard deviation</button>
               <span id="clampVSd" class="clamp-note"></span>
             </span>
-            <span class="reliability-inline" id="irtParamsV">a = —, b̄ = —</span>
+            <span class="reliability-inline" id="irtParamsV"><span data-tip="irtA" tabindex="0">a = <span id="irtAV">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBV">—</span></span><span id="irtSbWrapV" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbV">—</span></span></span></span>
           </div>
         </div>
 
@@ -1873,7 +1874,7 @@
           <input type="range" id="slNAMean" min="6.5" max="16.0" step="0.01" value="10.5" />
           <div class="control-meta">
             <span>Pass mark &ge; 10/20 combined (Eliminatory only)</span>
-            <span class="reliability-inline" id="relNA">α<sub>NA</sub> = —</span>
+            <span class="reliability-inline" id="relNA" data-tip="irtAlpha" tabindex="0">α<sub>NA</sub> = —</span>
           </div>
         </div>
 
@@ -1888,7 +1889,7 @@
               <button type="button" id="badgeNASd" class="sd-relief-badge" data-sd-badge="naCal" hidden>High standard deviation</button>
               <span id="clampNASd" class="clamp-note"></span>
             </span>
-            <span class="reliability-inline" id="irtParamsNA">a = —, b̄ = —</span>
+            <span class="reliability-inline" id="irtParamsNA"><span data-tip="irtA" tabindex="0">a = <span id="irtANA">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBNA">—</span></span><span id="irtSbWrapNA" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbNA">—</span></span></span></span>
           </div>
         </div>
 
@@ -2001,7 +2002,7 @@
         <div class="test-column">
           <div class="test-col-head">
             <h3 class="test-col-title">EU Knowledge (0–30)</h3>
-            <div class="test-col-sub">Pass &ge; 15/30 · 30% Prelim / 25% Final · 3PL (c = 0.23) · <span class="reliability-inline" id="relEUK">α = —</span></div>
+            <div class="test-col-sub">Pass &ge; 15/30 · 30% Prelim / 25% Final · 3PL (<span data-tip="irtC" tabindex="0">c = 0.23</span>) · <span class="reliability-inline" id="relEUK" data-tip="irtAlpha" tabindex="0">α = —</span></div>
           </div>
           <div class="control-block">
             <div class="control-header">
@@ -2021,7 +2022,7 @@
                 <button type="button" id="badgeEukSd" class="sd-relief-badge" data-sd-badge="eukCal" hidden>High standard deviation</button>
                 <span id="clampEukSd" class="clamp-note"></span>
               </span>
-              <span class="reliability-inline" id="irtParamsEUK">a = —, b̄ = —</span>
+              <span class="reliability-inline" id="irtParamsEUK"><span data-tip="irtA" tabindex="0">a = <span id="irtAEUK">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBEUK">—</span></span><span id="irtSbWrapEUK" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbEUK">—</span></span></span></span>
             </div>
           </div>
           <div class="mini-chart-block">
@@ -2043,7 +2044,7 @@
         <div class="test-column">
           <div class="test-col-head">
             <h3 class="test-col-title">Digital Skills (0–40)</h3>
-            <div class="test-col-sub">Pass &ge; 20/40 · 30% Prelim / 25% Final · 30 min speeded (c = 0.21) · <span class="reliability-inline" id="relDig">α = —</span></div>
+            <div class="test-col-sub">Pass &ge; 20/40 · 30% Prelim / 25% Final · 30 min speeded (<span data-tip="irtC" tabindex="0">c = 0.21</span>) · <span class="reliability-inline" id="relDig" data-tip="irtAlpha" tabindex="0">α = —</span></div>
           </div>
           <div class="control-block">
             <div class="control-header">
@@ -2063,7 +2064,7 @@
                 <button type="button" id="badgeDigSd" class="sd-relief-badge" data-sd-badge="digCal" hidden>High standard deviation</button>
                 <span id="clampDigSd" class="clamp-note"></span>
               </span>
-              <span class="reliability-inline" id="irtParamsDig">a = —, b̄ = —</span>
+              <span class="reliability-inline" id="irtParamsDig"><span data-tip="irtA" tabindex="0">a = <span id="irtADig">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBDig">—</span></span><span id="irtSbWrapDig" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbDig">—</span></span></span></span>
             </div>
           </div>
           <div class="mini-chart-block">
@@ -2532,6 +2533,12 @@
         scope: 'part2'
       }, DEFAULT_PART1, DEFAULT_PART2, {
         attrition: 41, eukMean: 14.3, digMean: 23.9, essayMean: 5.2
+      })),
+      highVarEuk: Object.freeze(Object.assign({
+        name: 'High-Variance EU Knowledge',
+        scope: 'part2'
+      }, DEFAULT_PART1, DEFAULT_PART2, {
+        eukMean: 14.5, eukSd: 7.0
       }))
     });
 
@@ -4425,7 +4432,7 @@
       }
 
       let matchedP2 = null;
-      const p2Candidates = ['part2Baseline', 'ceilingCrunch', 'harshFatigue'];
+      const p2Candidates = ['part2Baseline', 'ceilingCrunch', 'harshFatigue', 'highVarEuk'];
       for (let i = 0; i < p2Candidates.length; i++) {
         const key = p2Candidates[i];
         const preset = PRESETS[key];
@@ -4724,12 +4731,21 @@
         ? `All ${fmtInt(sim.estMarkedEssayPassers)} essay passers qualify (< 1,490)`
         : `Marked EUFTE avg: ${sim.markedEssayMean.toFixed(2)}/10`;
 
-      function updateMcqSdMeta(clampId, badgeId, irtId, cal) {
+      function updateMcqSdMeta(clampId, badgeId, irtSuffix, cal) {
         const badgeEl = $(badgeId);
         const clampEl = $(clampId);
-        $(irtId).textContent = cal.reliefValveEngaged
-          ? `a = ${cal.a.toFixed(2)}, b̄ = ${cal.bBar.toFixed(2)}, σb = ${cal.sigmaB.toFixed(2)}`
-          : `a = ${cal.a.toFixed(2)}, b̄ = ${cal.bBar.toFixed(2)}`;
+        const sbWrap = $(`irtSbWrap${irtSuffix}`);
+        $(`irtA${irtSuffix}`).textContent = cal.a.toFixed(2);
+        $(`irtB${irtSuffix}`).textContent = cal.bBar.toFixed(2);
+        if (cal.reliefValveEngaged) {
+          $(`irtSb${irtSuffix}`).textContent = cal.sigmaB.toFixed(2);
+          sbWrap.hidden = false;
+        } else {
+          sbWrap.hidden = true;
+          if (activeTipAnchor && sbWrap.contains(activeTipAnchor)) {
+            hideInfoTooltip();
+          }
+        }
         badgeEl.hidden = !cal.reliefValveEngaged;
         if (!cal.reliefValveEngaged && activeTipAnchor === badgeEl) {
           hideInfoTooltip();
@@ -4748,12 +4764,12 @@
       $('valVMean').textContent = `${state.vMean.toFixed(2)} / 20`;
       $('valVSd').textContent = `${state.vSd.toFixed(2)}`;
       $('relVerbal').innerHTML = `α<sub>V</sub> = ${vCal.reliability.toFixed(2)}`;
-      updateMcqSdMeta('clampVSd', 'badgeVSd', 'irtParamsV', vCal);
+      updateMcqSdMeta('clampVSd', 'badgeVSd', 'V', vCal);
 
       $('valNAMean').textContent = `${state.naMean.toFixed(2)} / 20`;
       $('valNASd').textContent = `${state.naSd.toFixed(2)}`;
       $('relNA').innerHTML = `α<sub>NA</sub> = ${naCal.reliability.toFixed(2)}`;
-      updateMcqSdMeta('clampNASd', 'badgeNASd', 'irtParamsNA', naCal);
+      updateMcqSdMeta('clampNASd', 'badgeNASd', 'NA', naCal);
 
       const jointPct = Math.round(sim.part1.pJointPass * 200) / 2; // nearest 0.5% for slider thumb
       $('slPassRate').value = Math.min(100, Math.max(3, jointPct));
@@ -4792,12 +4808,12 @@
       $('valEukMean').textContent = `${state.eukMean.toFixed(2)} / 30`;
       $('valEukSd').textContent = `${state.eukSd.toFixed(2)}`;
       $('relEUK').textContent = `α = ${eukCal.reliability.toFixed(2)}`;
-      updateMcqSdMeta('clampEukSd', 'badgeEukSd', 'irtParamsEUK', eukCal);
+      updateMcqSdMeta('clampEukSd', 'badgeEukSd', 'EUK', eukCal);
 
       $('valDigMean').textContent = `${state.digMean.toFixed(2)} / 40`;
       $('valDigSd').textContent = `${state.digSd.toFixed(2)}`;
       $('relDig').textContent = `α = ${digCal.reliability.toFixed(2)}`;
-      updateMcqSdMeta('clampDigSd', 'badgeDigSd', 'irtParamsDig', digCal);
+      updateMcqSdMeta('clampDigSd', 'badgeDigSd', 'Dig', digCal);
 
       $('valEssayMean').textContent = `${state.essayMean.toFixed(2)} / 10`;
       $('valEssaySd').textContent = `${state.essaySd.toFixed(2)}`;
@@ -6153,6 +6169,38 @@
         title: 'Personal EUFTE Essay (0.0–10.0)',
         what: 'Your Part 2 EUFTE essay score to evaluate (0.0–10.0 in 0.5 steps; must be ≥ 5.0 to pass).',
         influences: 'Adds 1.50 points per mark (up to 15/100) to your Final score—but is only marked if your Preliminary score finishes in the Top 2,235.'
+      },
+
+      // Visible 3PL IRT Parameters & Reliability readouts
+      irtA: {
+        title: 'Item Discrimination (a)',
+        what: 'Controls how sharply each question separates stronger candidates from weaker ones in the 3PL model. Automatically solved to match your target SD.',
+        influences: 'Higher a widens the score spread, raises test reliability (α), and pushes more candidates toward the extremes; lower a makes scores noisier and clustered closer to the mean.',
+        reasonable: '0.60–1.80 for standard EPSO tests; values above 2.50 indicate very sharp separation or a polarized candidate pool.'
+      },
+      irtB: {
+        title: 'Mean Item Difficulty (b̄)',
+        what: 'The average difficulty of the question bank on the standardized ability scale (where θ = 0 is the average candidate). Automatically solved to match your target Mean.',
+        influences: 'Higher (more positive) b̄ means harder questions and lower average scores; negative b̄ means easier questions and higher average scores.',
+        reasonable: '−1.50 to +1.50 depending on how tough the exam is relative to the candidate pool.'
+      },
+      irtSigmaB: {
+        title: 'Question Difficulty Spread (σb)',
+        what: 'How widely individual question difficulties are spread around the test’s average difficulty b̄ (default 0.75). Appears when the high-SD relief valve automatically narrows it.',
+        influences: 'Lower σb makes questions more uniform in difficulty, unlocking wider (more polarized) score spreads at high SD; higher σb mixes very easy and very hard items, pulling scores toward the middle.',
+        reasonable: '0.75 by default; values below 0.75 mean the high-SD relief valve is active.'
+      },
+      irtC: {
+        title: 'Pseudo-Guessing Floor (c)',
+        what: 'The lower asymptote of each 4-option multiple-choice item — the probability that a very low-ability candidate still answers correctly by guessing.',
+        influences: 'Creates a realistic floor on scores and right-skew on hard tests. Set slightly below 0.25 on EUK (0.23) and Digital Skills (0.21) to reflect distractors and time pressure (unanswered items).',
+        reasonable: '0.20–0.25 for 4-option multiple-choice exams (0.25 for Verbal & Num+Abs, 0.23 for EUK, 0.21 for speeded Digital Skills).'
+      },
+      irtAlpha: {
+        title: 'Test Reliability (α)',
+        what: 'The proportion of observed score variance driven by true underlying ability rather than item-level guessing and luck (analogous to Cronbach’s alpha).',
+        influences: 'Higher α means observed scores track true ability closely and cross-test correlations stay strong; lower α means more random noise attenuating observed correlations and softening cutoffs.',
+        reasonable: '0.65–0.85 for 20–40 item multiple-choice tests.'
       }
     });
 
@@ -6229,7 +6277,7 @@
           targets.push([el, key]);
         }
       });
-      document.querySelectorAll('th[data-tip]').forEach(el => {
+      document.querySelectorAll('[data-tip]').forEach(el => {
         const key = el.dataset.tip;
         if (TOOLTIP_DOCS[key]) targets.push([el, key]);
       });

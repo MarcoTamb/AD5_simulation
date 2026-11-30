@@ -119,6 +119,7 @@ All Part 2 presets share $`\rho_{\text{NS},V} = -0.36`$, $`\rho_{\text{EUK,Dig}}
 | **Part 2 Baseline** | `32%` | `17.5` / `5.0` | `25.8` / `6.5` | `5.5` / `1.5` | Central calibration with moderate difficulty and 32% no-show rate |
 | **Ceiling Crunch** | `32%` | `19.3` / `5.0` | `28.2` / `6.5` | `6.0` / `1.5` | High Part 2 scores compressing top candidates near the ceiling |
 | **Harsh Calibration** | `41%` | `14.3` / `5.0` | `23.9` / `6.5` | `5.2` / `1.5` | Harder Part 2 tests and higher attrition lowering raw cutoffs |
+| **High-Variance EU Knowledge** | `32%` | `14.5` / `7.0` | `25.8` / `6.5` | `5.5` / `1.5` | Polarized EU Knowledge pool (institutional specialists vs. casual applicants); all other Part 2 tests at baseline |
 
 ---
 
