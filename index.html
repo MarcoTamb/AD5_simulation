@@ -406,9 +406,59 @@
       color: var(--text-muted);
     }
 
+    .clamp-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
     .clamp-note {
       color: var(--amber);
       font-weight: 600;
+    }
+
+    .sd-relief-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #FCD34D;
+      background: var(--amber-soft);
+      color: #92400E;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: help;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .sd-relief-badge[hidden] {
+      display: none;
+    }
+
+    .sd-relief-badge:hover,
+    .sd-relief-badge:focus-visible {
+      background: #FDE68A;
+      border-color: #D97706;
+      outline: none;
+    }
+
+    .sd-relief-badge::after {
+      content: "?";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid #D97706;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #92400E;
+      line-height: 1;
     }
 
     .reliability-inline {
@@ -1807,7 +1857,10 @@
           </div>
           <input type="range" id="slVSd" min="2.0" max="5.0" step="0.05" value="3.4" />
           <div class="control-meta">
-            <span id="clampVSd" class="clamp-note"></span>
+            <span class="clamp-group">
+              <button type="button" id="badgeVSd" class="sd-relief-badge" data-sd-badge="vCal" hidden>High standard deviation</button>
+              <span id="clampVSd" class="clamp-note"></span>
+            </span>
             <span class="reliability-inline" id="irtParamsV">a = —, b̄ = —</span>
           </div>
         </div>
@@ -1831,7 +1884,10 @@
           </div>
           <input type="range" id="slNASd" min="2.0" max="5.0" step="0.05" value="3.4" />
           <div class="control-meta">
-            <span id="clampNASd" class="clamp-note"></span>
+            <span class="clamp-group">
+              <button type="button" id="badgeNASd" class="sd-relief-badge" data-sd-badge="naCal" hidden>High standard deviation</button>
+              <span id="clampNASd" class="clamp-note"></span>
+            </span>
             <span class="reliability-inline" id="irtParamsNA">a = —, b̄ = —</span>
           </div>
         </div>
@@ -1961,7 +2017,10 @@
             </div>
             <input type="range" id="slEukSd" min="2.5" max="10.0" step="0.1" value="5.0" />
             <div class="control-meta">
-              <span id="clampEukSd" class="clamp-note"></span>
+              <span class="clamp-group">
+                <button type="button" id="badgeEukSd" class="sd-relief-badge" data-sd-badge="eukCal" hidden>High standard deviation</button>
+                <span id="clampEukSd" class="clamp-note"></span>
+              </span>
               <span class="reliability-inline" id="irtParamsEUK">a = —, b̄ = —</span>
             </div>
           </div>
@@ -2000,7 +2059,10 @@
             </div>
             <input type="range" id="slDigSd" min="2.5" max="10.0" step="0.1" value="6.5" />
             <div class="control-meta">
-              <span id="clampDigSd" class="clamp-note"></span>
+              <span class="clamp-group">
+                <button type="button" id="badgeDigSd" class="sd-relief-badge" data-sd-badge="digCal" hidden>High standard deviation</button>
+                <span id="clampDigSd" class="clamp-note"></span>
+              </span>
               <span class="reliability-inline" id="irtParamsDig">a = —, b̄ = —</span>
             </div>
           </div>
@@ -2288,7 +2350,7 @@
             <p>Each multiple-choice test (Verbal 20 Qs, Num+Abs 20 Qs, EU Knowledge 30 Qs, Digital Skills 40 Qs) is modeled using the 3-Parameter Logistic (3PL) IRT model rather than a naive Normal or Beta-Binomial approximation. For a candidate with standardized latent ability θ<sub>k</sub> ~ N(0, 1), the probability of answering item <em>i</em> correctly is:</p>
             <div class="formula-box">P<sub>k,i</sub>(θ<sub>k</sub>) = c<sub>k,i</sub> + (1 − c<sub>k,i</sub>) / (1 + exp(−1.702 · a<sub>k</sub> · (θ<sub>k</sub> − b<sub>k,i</sub>)))</div>
             <p>Item difficulties are spaced heterogeneously across each item bank via normal quantiles b<sub>k,i</sub> = b̄<sub>k</sub> + σ<sub>b,k</sub> · Φ<sup>−1</sup>((i − 0.5) / N<sub>k</sub>), with σ<sub>b</sub> = 0.75 for Verbal, EUK, and Digital Skills. For the composite Num+Abs test (σ<sub>b,NA</sub> = 0.85), two independent 10-item normal quantile grids are generated—one for Numerical (items 1–10) and one for Abstract (items 11–20)—rather than a single 20-item grid, so both subtests span the full difficulty range symmetrically without confounding difficulty and guessing. Pseudo-guessing asymptotes reflect option counts attenuated by speededness: c = 0.22 for Verbal (L1, 4 options), c = 0.18 for Numerical (items 1–10, 5 options), c = 0.16 for heavily speeded Abstract Reasoning (items 11–20, 10 minutes), c = 0.23 for EU Knowledge (4 options), and c = 0.21 for speeded Digital Skills (40 questions in 30 minutes, 4 options).</p>
-            <p>Given your chosen observed Mean (μ<sub>k</sub>) and SD (σ<sub>k</sub>), the engine calibrates (b̄<sub>k</sub>, a<sub>k</sub>) in real time via 41-node Gauss-Hermite quadrature and the Law of Total Variance: Var(X<sub>k</sub>) = Var<sub>θ</sub>(Σ P<sub>k,i</sub>(θ)) + E<sub>θ</sub>(Σ P<sub>k,i</sub>(θ)(1 − P<sub>k,i</sub>(θ))). Because the binomial measurement-error term E<sub>θ</sub>[SEM(θ)<sup>2</sup>] is strictly positive even as discrimination a<sub>k</sub> → 0.05, every MCQ test has an irreducible psychometric SD floor (σ<sub>min</sub>) and finite ceiling (σ<sub>max</sub> at a<sub>k</sub> = 3.50). Exact conditional score PMFs P(X<sub>k</sub> = s | θ) are computed via exact Poisson-Binomial dynamic programming on a 101-point θ grid—naturally capturing guessing floors, ceiling compression near 20/20 or 40/40, and conditional measurement error.</p>
+            <p>Given your chosen observed Mean (μ<sub>k</sub>) and SD (σ<sub>k</sub>), the engine calibrates (b̄<sub>k</sub>, a<sub>k</sub>) in real time via 41-node Gauss-Hermite quadrature and the Law of Total Variance: Var(X<sub>k</sub>) = Var<sub>θ</sub>(Σ P<sub>k,i</sub>(θ)) + E<sub>θ</sub>(Σ P<sub>k,i</sub>(θ)(1 − P<sub>k,i</sub>(θ))). Because the binomial measurement-error term E<sub>θ</sub>[SEM(θ)<sup>2</sup>] is strictly positive even as discrimination a<sub>k</sub> → 0.05, every MCQ test has an irreducible psychometric SD floor (σ<sub>min</sub>). At the high-SD end, if a requested SD exceeds what the default question-bank spread (σ<sub>b</sub> = 0.75 / 0.85) can reach at a<sub>k</sub> = 3.50, an automatic relief valve narrows σ<sub>b</sub> toward 0 (making questions more uniform in difficulty) and displays a <strong>High standard deviation</strong> badge underneath the slider—unlocking wider SDs at the trade-off of a more polarized, bimodal score shape. Exact conditional score PMFs P(X<sub>k</sub> = s | θ) are computed via exact Poisson-Binomial dynamic programming on a 101-point θ grid—naturally capturing guessing floors, ceiling compression near 20/20 or 40/40, and conditional measurement error.</p>
           </div>
         </details>
 
@@ -2701,15 +2763,34 @@
     // =========================================================================
     function buildItemSpec(nItems, sigmaB, cSpec, subtestSize) {
       const gridN = subtestSize || nItems;
+      const baseOffsets = new Float64Array(nItems);
       const bOffsets = new Float64Array(nItems);
       const c = new Float64Array(nItems);
       for (let i = 0; i < nItems; i++) {
-        bOffsets[i] = sigmaB * normInv(((i % gridN) + 0.5) / gridN);
+        const z = normInv(((i % gridN) + 0.5) / gridN);
+        baseOffsets[i] = z;
+        bOffsets[i] = sigmaB * z;
         c[i] = typeof cSpec === 'function' ? cSpec(i) : cSpec;
       }
       let cSum = 0;
       for (let i = 0; i < nItems; i++) cSum += c[i];
-      return { nItems, sigmaB, bOffsets, c, cSum };
+      return { nItems, sigmaB, baseOffsets, bOffsets, c, cSum };
+    }
+
+    function makeScaledItemSpec(baseSpec, sigmaB) {
+      const nItems = baseSpec.nItems;
+      const bOffsets = new Float64Array(nItems);
+      for (let i = 0; i < nItems; i++) {
+        bOffsets[i] = sigmaB * baseSpec.baseOffsets[i];
+      }
+      return {
+        nItems,
+        sigmaB,
+        baseOffsets: baseSpec.baseOffsets,
+        bOffsets,
+        c: baseSpec.c,
+        cSum: baseSpec.cSum
+      };
     }
 
     const TEST_SPECS = {
@@ -2898,6 +2979,7 @@
 
     function calibrate3PLParamsOnly(testKey, targetMean, targetSd) {
       const spec = TEST_SPECS[testKey];
+      const defaultSigmaB = spec.sigmaB;
       const minFeasibleMean = spec.cSum + 0.15;
       const maxFeasibleMean = spec.nItems - 0.15;
       const clampedMean = Math.min(maxFeasibleMean, Math.max(minFeasibleMean, targetMean));
@@ -2911,14 +2993,65 @@
       if (targetSd <= momMin.obsSd) {
         return {
           spec, a: CONSTANTS.A_MIN, bBar: bAtMinA, moments: momMin,
-          sdMin: momMin.obsSd, sdMax: momMax.obsSd, clampedSd: 'min'
+          sdMin: momMin.obsSd, sdMax: momMax.obsSd, defaultSdMax: momMax.obsSd,
+          sigmaB: defaultSigmaB, defaultSigmaB, reliefValveEngaged: false,
+          clampedSd: 'min'
         };
       }
 
-      if (targetSd >= momMax.obsSd) {
+      if (targetSd > momMax.obsSd) {
+        // High-SD relief valve: narrow item difficulty spread sigmaB in [0, defaultSigmaB] at a = A_MAX
+        const specZero = makeScaledItemSpec(spec, 0.0);
+        const bAtZero = solveBBarForMean(specZero, CONSTANTS.A_MAX, clampedMean);
+        const momZero = irtMoments(specZero, CONSTANTS.A_MAX, bAtZero);
+
+        if (targetSd >= momZero.obsSd) {
+          return {
+            spec: specZero, a: CONSTANTS.A_MAX, bBar: bAtZero, moments: momZero,
+            sdMin: momMin.obsSd, sdMax: momZero.obsSd, defaultSdMax: momMax.obsSd,
+            sigmaB: 0.0, defaultSigmaB, reliefValveEngaged: true,
+            clampedSd: 'max'
+          };
+        }
+
+        // obsSd strictly decreases as sigmaB increases from 0 -> defaultSigmaB (at fixed a = A_MAX)
+        let loSig = 0.0, loSd = momZero.obsSd;
+        let hiSig = defaultSigmaB, hiSd = momMax.obsSd;
+        let solvedSpec = specZero;
+        let solvedSigmaB = 0.0;
+        let solvedBBar = bAtZero;
+        let solvedMom = momZero;
+
+        for (let iter = 0; iter < 16; iter++) {
+          let nextSig;
+          if (iter % 3 !== 2 && loSd - hiSd > 1e-7) {
+            const frac = (loSd - targetSd) / (loSd - hiSd);
+            nextSig = loSig + Math.min(0.92, Math.max(0.08, frac)) * (hiSig - loSig);
+          } else {
+            nextSig = 0.5 * (loSig + hiSig);
+          }
+          const candSpec = makeScaledItemSpec(spec, nextSig);
+          const nb = solveBBarForMean(candSpec, CONSTANTS.A_MAX, clampedMean);
+          const nm = irtMoments(candSpec, CONSTANTS.A_MAX, nb);
+          solvedSpec = candSpec;
+          solvedSigmaB = nextSig;
+          solvedBBar = nb;
+          solvedMom = nm;
+          if (Math.abs(nm.obsSd - targetSd) < 1e-4 || (hiSig - loSig) < 5e-4) break;
+          if (nm.obsSd > targetSd) {
+            loSig = nextSig;
+            loSd = nm.obsSd;
+          } else {
+            hiSig = nextSig;
+            hiSd = nm.obsSd;
+          }
+        }
+
         return {
-          spec, a: CONSTANTS.A_MAX, bBar: bAtMaxA, moments: momMax,
-          sdMin: momMin.obsSd, sdMax: momMax.obsSd, clampedSd: 'max'
+          spec: solvedSpec, a: CONSTANTS.A_MAX, bBar: solvedBBar, moments: solvedMom,
+          sdMin: momMin.obsSd, sdMax: momZero.obsSd, defaultSdMax: momMax.obsSd,
+          sigmaB: solvedSigmaB, defaultSigmaB, reliefValveEngaged: true,
+          clampedSd: null
         };
       }
 
@@ -2954,7 +3087,9 @@
 
       return {
         spec, a, bBar, moments,
-        sdMin: momMin.obsSd, sdMax: momMax.obsSd, clampedSd: null
+        sdMin: momMin.obsSd, sdMax: momMax.obsSd, defaultSdMax: momMax.obsSd,
+        sigmaB: defaultSigmaB, defaultSigmaB, reliefValveEngaged: false,
+        clampedSd: null
       };
     }
 
@@ -2974,6 +3109,10 @@
         effectiveSd: p.moments.obsSd,
         sdMin: p.sdMin,
         sdMax: p.sdMax,
+        defaultSdMax: p.defaultSdMax,
+        sigmaB: p.sigmaB,
+        defaultSigmaB: p.defaultSigmaB,
+        reliefValveEngaged: p.reliefValveEngaged,
         clampedSd: p.clampedSd,
         a: p.a,
         bBar: p.bBar,
@@ -4585,23 +4724,36 @@
         ? `All ${fmtInt(sim.estMarkedEssayPassers)} essay passers qualify (< 1,490)`
         : `Marked EUFTE avg: ${sim.markedEssayMean.toFixed(2)}/10`;
 
+      function updateMcqSdMeta(clampId, badgeId, irtId, cal) {
+        const badgeEl = $(badgeId);
+        const clampEl = $(clampId);
+        $(irtId).textContent = cal.reliefValveEngaged
+          ? `a = ${cal.a.toFixed(2)}, b̄ = ${cal.bBar.toFixed(2)}, σb = ${cal.sigmaB.toFixed(2)}`
+          : `a = ${cal.a.toFixed(2)}, b̄ = ${cal.bBar.toFixed(2)}`;
+        badgeEl.hidden = !cal.reliefValveEngaged;
+        if (!cal.reliefValveEngaged && activeTipAnchor === badgeEl) {
+          hideInfoTooltip();
+        }
+        if (cal.clampedSd === 'min') {
+          clampEl.textContent = `Clamped to IRT feasible SD (${cal.effectiveSd.toFixed(2)})`;
+        } else if (cal.clampedSd === 'max') {
+          clampEl.textContent = `Clamped to ${cal.effectiveSd.toFixed(2)}`;
+        } else {
+          clampEl.textContent = '';
+        }
+      }
+
       // Update Part 1 readouts & Joint Pass Rate slider
       const { vCal, naCal, eukCal, digCal, essayCal } = sim.calibrations;
       $('valVMean').textContent = `${state.vMean.toFixed(2)} / 20`;
       $('valVSd').textContent = `${state.vSd.toFixed(2)}`;
       $('relVerbal').innerHTML = `α<sub>V</sub> = ${vCal.reliability.toFixed(2)}`;
-      $('irtParamsV').textContent = `a = ${vCal.a.toFixed(2)}, b̄ = ${vCal.bBar.toFixed(2)}`;
-      $('clampVSd').textContent = vCal.clampedSd
-        ? `Clamped to IRT feasible SD (${vCal.effectiveSd.toFixed(2)})`
-        : '';
+      updateMcqSdMeta('clampVSd', 'badgeVSd', 'irtParamsV', vCal);
 
       $('valNAMean').textContent = `${state.naMean.toFixed(2)} / 20`;
       $('valNASd').textContent = `${state.naSd.toFixed(2)}`;
       $('relNA').innerHTML = `α<sub>NA</sub> = ${naCal.reliability.toFixed(2)}`;
-      $('irtParamsNA').textContent = `a = ${naCal.a.toFixed(2)}, b̄ = ${naCal.bBar.toFixed(2)}`;
-      $('clampNASd').textContent = naCal.clampedSd
-        ? `Clamped to IRT feasible SD (${naCal.effectiveSd.toFixed(2)})`
-        : '';
+      updateMcqSdMeta('clampNASd', 'badgeNASd', 'irtParamsNA', naCal);
 
       const jointPct = Math.round(sim.part1.pJointPass * 200) / 2; // nearest 0.5% for slider thumb
       $('slPassRate').value = Math.min(100, Math.max(3, jointPct));
@@ -4640,18 +4792,12 @@
       $('valEukMean').textContent = `${state.eukMean.toFixed(2)} / 30`;
       $('valEukSd').textContent = `${state.eukSd.toFixed(2)}`;
       $('relEUK').textContent = `α = ${eukCal.reliability.toFixed(2)}`;
-      $('irtParamsEUK').textContent = `a = ${eukCal.a.toFixed(2)}, b̄ = ${eukCal.bBar.toFixed(2)}`;
-      $('clampEukSd').textContent = eukCal.clampedSd
-        ? `Clamped to IRT feasible SD (${eukCal.effectiveSd.toFixed(2)})`
-        : '';
+      updateMcqSdMeta('clampEukSd', 'badgeEukSd', 'irtParamsEUK', eukCal);
 
       $('valDigMean').textContent = `${state.digMean.toFixed(2)} / 40`;
       $('valDigSd').textContent = `${state.digSd.toFixed(2)}`;
       $('relDig').textContent = `α = ${digCal.reliability.toFixed(2)}`;
-      $('irtParamsDig').textContent = `a = ${digCal.a.toFixed(2)}, b̄ = ${digCal.bBar.toFixed(2)}`;
-      $('clampDigSd').textContent = digCal.clampedSd
-        ? `Clamped to IRT feasible SD (${digCal.effectiveSd.toFixed(2)})`
-        : '';
+      updateMcqSdMeta('clampDigSd', 'badgeDigSd', 'irtParamsDig', digCal);
 
       $('valEssayMean').textContent = `${state.essayMean.toFixed(2)} / 10`;
       $('valEssaySd').textContent = `${state.essaySd.toFixed(2)}`;
@@ -6013,15 +6159,10 @@
     const infoTipEl = $('uiInfoTooltip');
     let activeTipAnchor = null;
 
-    function showInfoTooltip(anchor, key) {
-      const doc = TOOLTIP_DOCS[key];
-      if (!doc || !infoTipEl) return;
+    function positionAndRevealInfoTooltip(anchor, html) {
+      if (!infoTipEl) return;
       activeTipAnchor = anchor;
-      infoTipEl.innerHTML =
-        `<div class="it-title">${doc.title}</div>` +
-        `<div class="it-sec"><strong>What it is:</strong> ${doc.what}</div>` +
-        `<div class="it-sec"><strong>Influences:</strong> ${doc.influences}</div>` +
-        (doc.reasonable ? `<div class="it-reasonable"><strong>Reasonable values:</strong> ${doc.reasonable}</div>` : '');
+      infoTipEl.innerHTML = html;
 
       infoTipEl.classList.add('visible');
       infoTipEl.setAttribute('aria-hidden', 'false');
@@ -6044,6 +6185,32 @@
 
       infoTipEl.style.left = `${Math.round(left)}px`;
       infoTipEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function showInfoTooltip(anchor, key) {
+      const doc = TOOLTIP_DOCS[key];
+      if (!doc || !infoTipEl) return;
+      const html =
+        `<div class="it-title">${doc.title}</div>` +
+        `<div class="it-sec"><strong>What it is:</strong> ${doc.what}</div>` +
+        `<div class="it-sec"><strong>Influences:</strong> ${doc.influences}</div>` +
+        (doc.reasonable ? `<div class="it-reasonable"><strong>Reasonable values:</strong> ${doc.reasonable}</div>` : '');
+      positionAndRevealInfoTooltip(anchor, html);
+    }
+
+    function showSdReliefTooltip(anchor, calKey) {
+      const cal = lastSim && lastSim.calibrations ? lastSim.calibrations[calKey] : null;
+      if (!cal || !cal.reliefValveEngaged) return;
+      const maxHitNote = cal.clampedSd === 'max'
+        ? ` Even with every question set to identical difficulty (σ_b = 0.00), the widest physically possible SD at this mean is ${cal.effectiveSd.toFixed(2)}, so the model clamps there.`
+        : '';
+      const html =
+        `<div class="it-title">High standard deviation — question spread adjusted</div>` +
+        `<div class="it-sec"><strong>What’s happening:</strong> Because multiple-choice tests have both a guessing floor and a maximum score, a normal mix of easy and hard questions (σ_b = ${cal.defaultSigmaB.toFixed(2)}) can only spread scores up to an SD of ${cal.defaultSdMax.toFixed(2)} at this mean — below your ${cal.targetSd.toFixed(2)} setting.</div>` +
+        `<div class="it-sec"><strong>What the simulator is doing:</strong> To let you explore this wider spread instead of stopping early, the engine automatically narrowed the question-bank difficulty spread from σ_b = ${cal.defaultSigmaB.toFixed(2)} down to ${cal.sigmaB.toFixed(2)} (making questions more uniform in difficulty).${maxHitNote}</div>` +
+        `<div class="it-sec"><strong>Effect on scores:</strong> Expect a more polarized, two-peaked (bimodal) distribution, with more candidates clustered near the guessing floor and near the top score rather than in the middle.</div>` +
+        `<div class="it-reasonable"><strong>When is this realistic?</strong> On a standard exam taken by a broadly continuous pool of candidates, an SD this high is usually unrealistic — mixed item difficulties, time pressure, and guessing naturally keep scores closer to the center. It becomes plausible mainly if you expect a sharply split candidate pool (for instance, heavily prepared sitters or domain specialists alongside a large wave of casual, under-prepared applicants).</div>`;
+      positionAndRevealInfoTooltip(anchor, html);
     }
 
     function hideInfoTooltip() {
@@ -6079,6 +6246,31 @@
         });
       });
 
+      document.querySelectorAll('button.sd-relief-badge[data-sd-badge]').forEach(el => {
+        const calKey = el.dataset.sdBadge;
+        el.addEventListener('mouseenter', () => showSdReliefTooltip(el, calKey));
+        el.addEventListener('mouseleave', () => {
+          if (activeTipAnchor === el) hideInfoTooltip();
+        });
+        el.addEventListener('focus', () => showSdReliefTooltip(el, calKey));
+        el.addEventListener('blur', () => {
+          if (activeTipAnchor === el) hideInfoTooltip();
+        });
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          if (activeTipAnchor === el && infoTipEl.classList.contains('visible')) {
+            hideInfoTooltip();
+          } else {
+            showSdReliefTooltip(el, calKey);
+          }
+        });
+      });
+
+      document.addEventListener('touchstart', e => {
+        if (activeTipAnchor && !activeTipAnchor.contains(e.target) && !infoTipEl.contains(e.target)) {
+          hideInfoTooltip();
+        }
+      }, { passive: true });
       window.addEventListener('scroll', hideInfoTooltip, { passive: true });
       window.addEventListener('keydown', e => {
         if (e.key === 'Escape') hideInfoTooltip();

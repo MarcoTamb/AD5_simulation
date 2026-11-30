@@ -173,8 +173,8 @@ This decomposition gives three important psychometric consequences built directl
 
 This is the share of score variance explained by true ability rather than question-level luck/guessing.
 
-**2. Irreducible SD Floor** ($`\sigma_{\min}`$) **and Finite SD Ceiling** ($`\sigma_{\max}`$):
-Even if discrimination approaches zero ($`a_k \to 0.05`$), random binomial coin-flip noise $`\sum P_i(1 - P_i)`$ prevents the test SD from dropping below $`\sigma_{\min} > 0`$. Conversely, even at $`a_k = 3.50`$, the discrete bounds $`[0, N_k]`$ and guessing floor $`c`$ impose a maximum achievable SD $`\sigma_{\max}`$. Whenever your SD slider goes outside $`[\sigma_{\min}, \sigma_{\max}]`$, the engine clamps to the nearest feasible value and displays an explicit clamp notice next to the slider.
+**2. Irreducible SD Floor** ($`\sigma_{\min}`$) **and High-SD Relief Valve:**
+Even if discrimination approaches zero ($`a_k \to 0.05`$), random binomial coin-flip noise $`\sum P_i(1 - P_i)`$ prevents the test SD from dropping below $`\sigma_{\min} > 0`$, so very low SD settings clamp to $`\sigma_{\min}`$. At the high-SD end, if a requested SD exceeds what the default question-bank spread ($`\sigma_b = 0.75`$ or `0.85`) can reach at $`a_k = 3.50`$, an automatic **relief valve** narrows $`\sigma_b`$ toward `0` (making questions more uniform in difficulty) to unlock wider SDs, displaying an amber **High standard deviation** badge underneath the slider whose hover tooltip explains the trade-off (a more polarized, bimodal score distribution). Only if the target SD exceeds even the $`\sigma_b = 0`$ ceiling does the model clamp to that absolute maximum.
 
 **3. Spearman Attenuation of Observed Correlations:**
 Because observed test scores include binomial measurement error, the observed Pearson correlation between two tests is always smaller than their underlying latent ability correlation:
@@ -529,10 +529,10 @@ Inside `<script id="app-ui">`:
 
 ## Automated Verification & Test Suite
 
-Run `npm test` to execute all **20 tests** in [`src/simulation/ad5Engine.test.ts`](./src/simulation/ad5Engine.test.ts). The suite extracts `<script id="irt-engine">` directly from `index.html`, runs it inside a Node.js `vm` context, and verifies:
+Run `npm test` to execute all **21 tests** in [`src/simulation/ad5Engine.test.ts`](./src/simulation/ad5Engine.test.ts). The suite extracts `<script id="irt-engine">` directly from `index.html`, runs it inside a Node.js `vm` context, and verifies:
 
 - Official EPSO constants and exact Preliminary/Final scoring equations.
-- 3PL IRT moment matching, SD feasibility clamping, accurate `sdMax` reporting, and extreme low-$`a`$ bracket handling (`solveBBarForMean`).
+- 3PL IRT moment matching, SD feasibility clamping, automatic high-SD $`\sigma_b`$ relief valve, accurate `sdMax` reporting, and extreme low-$`a`$ bracket handling (`solveBBarForMean`).
 - Unconfounded dual 10-item normal quantile grids for Num+Abs and smooth high-SD (`SD = 5.0`) Part 1 quadrature without aliasing.
 - Exact normal-CDF `essayMoments`, `calibrateEssay` convergence, and clamped SD detection.
 - Bidirectional Joint Pass Rate solver agreement with `computePart1Exact` and bound clamping.

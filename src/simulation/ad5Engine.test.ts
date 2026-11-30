@@ -31,6 +31,10 @@ interface Calibrated3PL {
   effectiveSd: number;
   sdMin: number;
   sdMax: number;
+  defaultSdMax: number;
+  sigmaB: number;
+  defaultSigmaB: number;
+  reliefValveEngaged: boolean;
   clampedSd: 'min' | 'max' | null;
   a: number;
   bBar: number;
@@ -989,6 +993,61 @@ test('Part 2 score distribution histograms separately track passed (ranked) and 
   assert.ok(Math.abs(fPassSum + fFailSum - E.CONSTANTS.N_PRELIM) < 5.0);
   assert.ok(fFailSum > 0, 'Expected some marked candidates failing EUFTE < 5.0');
 });
+
+test('High-SD automatic sigmaB relief valve unlocks wider SDs cleanly, clamps only beyond sigmaB=0, and leaves low/normal SDs untouched', () => {
+  // 1. Normal Baseline stays strictly at default sigmaB with reliefValveEngaged === false
+  const normalEuk = E.calibrate3PL('euk', 17.5, 5.0, 15);
+  assert.equal(normalEuk.reliefValveEngaged, false);
+  assert.equal(normalEuk.sigmaB, 0.75);
+  assert.equal(normalEuk.defaultSigmaB, 0.75);
+  assert.equal(normalEuk.clampedSd, null);
+
+  // 2. Low-SD clamp must NOT engage the relief valve
+  const lowVerbal = E.calibrate3PL('verbal', 10.5, 1.0, 10);
+  assert.equal(lowVerbal.reliefValveEngaged, false);
+  assert.equal(lowVerbal.sigmaB, 0.75);
+  assert.equal(lowVerbal.clampedSd, 'min');
+
+  // 3. High SD above defaultSdMax (~7.66 for EUK at 17.5) engages relief valve and hits 9.0 without clamping
+  const highEuk = E.calibrate3PL('euk', 17.5, 9.0, 15);
+  assert.equal(highEuk.reliefValveEngaged, true);
+  assert.equal(highEuk.clampedSd, null);
+  assert.equal(highEuk.a, 3.5);
+  assert.ok(highEuk.sigmaB > 0 && highEuk.sigmaB < highEuk.defaultSigmaB, `Unexpected relief sigmaB: ${highEuk.sigmaB}`);
+  assert.ok(highEuk.defaultSdMax < 8.0 && highEuk.sdMax > 9.5);
+  assert.ok(Math.abs(highEuk.effectiveMean - 17.5) < 0.02);
+  assert.ok(Math.abs(highEuk.effectiveSd - 9.0) < 0.02, `Expected effectiveSd ~ 9.0, got ${highEuk.effectiveSd}`);
+
+  // Digital Skills at mean=36.0, SD=8.0 (defaultSdMax ~6.30, sigmaB=0 ceiling ~8.91)
+  const highDig = E.calibrate3PL('dig', 36.0, 8.0, 20);
+  assert.equal(highDig.reliefValveEngaged, true);
+  assert.equal(highDig.clampedSd, null);
+  assert.ok(highDig.sigmaB > 0 && highDig.sigmaB < 0.75);
+  assert.ok(Math.abs(highDig.effectiveSd - 8.0) < 0.02);
+
+  // Verbal at mean=16.0, SD=5.0 (defaultSdMax ~4.43, sigmaB=0 ceiling ~5.96)
+  const highVerbal = E.calibrate3PL('verbal', 16.0, 5.0, 10);
+  assert.equal(highVerbal.reliefValveEngaged, true);
+  assert.equal(highVerbal.clampedSd, null);
+  assert.ok(highVerbal.sigmaB > 0 && highVerbal.sigmaB < 0.75);
+  assert.ok(Math.abs(highVerbal.effectiveSd - 5.0) < 0.02);
+
+  // 4. Extreme SD beyond even sigmaB=0 ceiling (Verbal mean=6.5, SD=5.0 -> ceiling ~4.83) engages relief valve AND clamps to max
+  const extremeVerbal = E.calibrate3PL('verbal', 6.5, 5.0, 10);
+  assert.equal(extremeVerbal.reliefValveEngaged, true);
+  assert.equal(extremeVerbal.sigmaB, 0.0);
+  assert.equal(extremeVerbal.clampedSd, 'max');
+  assert.ok(extremeVerbal.effectiveSd > 4.75 && extremeVerbal.effectiveSd < 4.90);
+  assert.ok(extremeVerbal.defaultSdMax < 3.8);
+
+  // 5. Full simulation with high-SD EUK (9.0) reproduces the wider SD on the active Part 2 sitter pool
+  const simHighEuk = E.runSimulation({ ...E.PRESETS.baseline, eukSd: 9.0 });
+  assert.ok(
+    Math.abs(simHighEuk.part2PoolStats.eukSd - 9.0) < 0.25,
+    `Expected Part 2 EUK pool SD near 9.0, got ${simHighEuk.part2PoolStats.eukSd}`
+  );
+});
+
 
 
 
