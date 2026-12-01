@@ -7,6 +7,7 @@ import vm from 'node:vm';
 interface EnginePreset {
   name: string;
   scope?: 'all' | 'part1' | 'part2';
+  p2Anchor?: 'active' | 'preselection';
   vMean: number;
   vSd: number;
   naMean: number;
@@ -39,6 +40,7 @@ interface LatentMixtureInfo {
   mu1: number;
   sw: number;
   kappa: number;
+  hermite?: Float64Array;
 }
 
 interface Calibrated3PL {
@@ -50,6 +52,9 @@ interface Calibrated3PL {
   sigmaB: number;
   defaultSigmaB: number;
   reliefValveEngaged: boolean;
+  reliefMode: 'none' | 'polarization' | 'polarization+sigmaB';
+  reliefGap: number;
+  reliefPrepSharePct: number;
   clampedSd: 'min' | 'max' | null;
   a: number;
   bBar: number;
@@ -57,6 +62,14 @@ interface Calibrated3PL {
 }
 
 interface SimulationResult {
+  p2Anchor: 'active' | 'preselection';
+  calibrations: {
+    vCal: Calibrated3PL;
+    naCal: Calibrated3PL;
+    eukCal: Calibrated3PL;
+    digCal: Calibrated3PL;
+    essayCal: { effectiveMean: number; effectiveSd: number; clampedSd: 'min' | 'max' | null };
+  };
   estPart1Passers: number;
   estPart2Sitters: number;
   pEukPass: number;
@@ -64,7 +77,9 @@ interface SimulationResult {
   pDigPass: number;
   estDigPassers: number;
   estPart2McqPassers: number;
+  estMarkedEssaysExAequo: number;
   estMarkedEssayPassers: number;
+  estReserveListExAequo: number;
   baselinePasserOdds: number;
   baselinePart2Odds: number;
   part2PoolStats: {
@@ -81,6 +96,12 @@ interface SimulationResult {
     essay: Array<{ score: number; sitters: number; marked: number }>;
   };
   matrixAdjusted: boolean;
+  targetCorrVP2: {
+    euk: number;
+    dig: number;
+    essay: number;
+    naDig: number;
+  };
   mixtures: {
     euk: LatentMixtureInfo;
     dig: LatentMixtureInfo;
@@ -88,6 +109,13 @@ interface SimulationResult {
   realizedCorrVP2: {
     euk: number;
     dig: number;
+    essay: number;
+    eukDig: number;
+  };
+  diagnostics: {
+    zVInputMean: number;
+    zVInputSd: number;
+    zVInputSkew: number;
   };
   prelimCutoff: number;
   finalCutoff: number;
@@ -151,7 +179,10 @@ interface SimulationResult {
     passEssay: boolean;
     prelimScore: number;
     finalScore: number;
+    prelimMargin: number;
+    finalMargin: number;
     clearsPrelimGate: boolean;
+    wouldClearFinalIfMarked: boolean;
     blockedAtGateWithStrongEssay: boolean;
     verdict: string;
     percentiles: {
@@ -171,16 +202,32 @@ interface AD5EngineApi {
     N_PRELIM: number;
     V_MEAN_MIN: number;
     NA_MEAN_MIN: number;
+    A_MAX: number;
+    SIGMA_B_MIN: number;
+    NA_SUBTEST_RHO: number;
   };
   PART1_KEYS: readonly string[];
   PART2_KEYS: readonly string[];
   PRESETS: Record<string, EnginePreset>;
-  TEST_SPECS: Record<string, { nItems: number; sigmaB: number; bOffsets: Float64Array; c: Float64Array; cSum: number }>;
+  TEST_SPECS: Record<
+    string,
+    {
+      nItems: number;
+      sigmaB: number;
+      bOffsets: Float64Array;
+      c: Float64Array;
+      d: Float64Array;
+      cSum: number;
+      dSum: number;
+      subtestRho: number;
+    }
+  >;
   calcPrelimScore: (v: number, euk: number, dig: number) => number;
   calcFinalScore: (v: number, euk: number, dig: number, essay: number) => number;
   normCdf: (z: number) => number;
   buildLatentMixture: (prepSharePct: number, gap: number) => LatentMixtureInfo;
   mapNormalToMixture: (z: number, mix: LatentMixtureInfo) => number;
+  invertCopulaCorr: (targetRho: number, mixA: LatentMixtureInfo | null, mixB: LatentMixtureInfo | null) => number;
   calibrate3PL: (key: string, mean: number, sd: number, passMark: number, mix?: LatentMixtureInfo) => Calibrated3PL;
   computePart1Exact: (
     vCal: Calibrated3PL,
@@ -602,8 +649,12 @@ test('Part 2 subtest distributions and Personal Score Tester percentiles are exa
       `${name} sitter sum ${totalSitters} != estPart2Sitters ${sim.estPart2Sitters}`
     );
     assert.ok(
-      Math.abs(totalMarked - E.CONSTANTS.N_PRELIM) < 5.0,
-      `${name} marked sum ${totalMarked} != N_PRELIM (${E.CONSTANTS.N_PRELIM})`
+      Math.abs(totalMarked - sim.estMarkedEssaysExAequo) < 1e-3,
+      `${name} marked sum ${totalMarked} != estMarkedEssaysExAequo (${sim.estMarkedEssaysExAequo})`
+    );
+    assert.ok(
+      sim.estMarkedEssaysExAequo >= E.CONSTANTS.N_PRELIM - 1.0,
+      `Expected ex aequo marked sum (${sim.estMarkedEssaysExAequo}) >= N_PRELIM (${E.CONSTANTS.N_PRELIM})`
     );
   }
 
@@ -645,18 +696,18 @@ test('Part 2 subtest distributions and Personal Score Tester percentiles are exa
   assert.ok(lowEv.percentiles.digPart2 < midEv.percentiles.digPart2 && midEv.percentiles.digPart2 < highEv.percentiles.digPart2);
   assert.ok(lowEv.percentiles.essayPart2 < midEv.percentiles.essayPart2 && midEv.percentiles.essayPart2 < highEv.percentiles.essayPart2);
 
-  // Est. in Reserve List per Verbal score matches Part 2 sitters * condRlOdds and sums near 1,490
+  // Est. in Reserve List per Verbal score matches Part 2 sitters * condRlOdds and sums tightly to estReserveListExAequo
   let totalEstRl = 0;
   for (const row of sim.verbalBreakdown) {
     const expected = row.estPassers * (1 - row.noShowRate) * row.condRlOdds;
     assert.ok(Math.abs(row.estInReserveList - expected) < 1e-9);
     assert.ok(Math.abs(row.estPart2Sitters - row.estPassers * (1 - row.noShowRate)) < 1e-9);
-    assert.ok(Math.abs(row.shareOfReserveList - row.estInReserveList / E.CONSTANTS.N_RL) < 1e-12);
+    assert.ok(Math.abs(row.shareOfReserveList - row.estInReserveList / sim.estReserveListExAequo) < 1e-12);
     totalEstRl += row.estInReserveList;
   }
   assert.ok(
-    Math.abs(totalEstRl - E.CONSTANTS.N_RL) < 75,
-    `Sum of estInReserveList (${totalEstRl.toFixed(1)}) drifted too far from N_RL (${E.CONSTANTS.N_RL})`
+    Math.abs(totalEstRl - sim.estReserveListExAequo) / sim.estReserveListExAequo < 0.015,
+    `Sum of estInReserveList (${totalEstRl.toFixed(1)}) drifted >1.5% from estReserveListExAequo (${sim.estReserveListExAequo.toFixed(1)})`
   );
 });
 
@@ -957,7 +1008,7 @@ test('calibrateEssay surfaces clamping metadata and digBench85 matches strictly-
   }
 });
 
-test('4x4 Part 2 sitter Cholesky decouples rhoVN from PSD projection and preserves baseline Part 1 pass rate & RL sum', () => {
+test('5x5 latent Cholesky decouples rhoVN from Part 2 PSD projection and preserves baseline Part 1 pass rate & RL sum', () => {
   // Non-PSD Part 2 correlation combination must trigger matrixAdjusted without altering Part 1 exact results
   const nonPsdPart2 = {
     ...E.PRESETS.baseline,
@@ -976,19 +1027,19 @@ test('4x4 Part 2 sitter Cholesky decouples rhoVN from PSD projection and preserv
   assert.equal(simNonPsd.part1.obsCorrVN, simBase.part1.obsCorrVN);
   assert.equal(simNonPsd.estPart1Passers, simBase.estPart1Passers);
 
-  // Baseline Part 1 pass rate ~42.4% and sum(estInReserveList) close to 1,490
+  // Baseline Part 1 pass rate ~42.5% and sum(estInReserveList) within 1.5% of estReserveListExAequo
   assert.ok(
-    Math.abs(simBase.part1.pJointPass - 0.424) < 0.01,
+    Math.abs(simBase.part1.pJointPass - 0.425) < 0.01,
     `Baseline Part 1 pass rate drifted: ${(simBase.part1.pJointPass * 100).toFixed(2)}%`
   );
   const rlSum = simBase.verbalBreakdown.reduce((acc, r) => acc + r.estInReserveList, 0);
   assert.ok(
-    Math.abs(rlSum - E.CONSTANTS.N_RL) < 75,
-    `Baseline sum(estInReserveList)=${rlSum.toFixed(1)} drifted from 1,490`
+    Math.abs(rlSum - simBase.estReserveListExAequo) / simBase.estReserveListExAequo < 0.015,
+    `Baseline sum(estInReserveList)=${rlSum.toFixed(1)} drifted >1.5% from ${simBase.estReserveListExAequo.toFixed(1)}`
   );
 });
 
-test('Part 2 score distribution histograms separately track passed (ranked) and failed-pass-mark candidates with exact conservation', () => {
+test('Part 2 score distribution histograms separately track passed (ranked) and failed-pass-mark candidates with exact ex aequo conservation', () => {
   const sim = E.runSimulation(E.PRESETS.baseline);
   const { binMin, binMax, binCount, prelimBins, prelimFailBins, finalBins, finalFailBins } = sim.histograms;
 
@@ -1025,16 +1076,21 @@ test('Part 2 score distribution histograms separately track passed (ranked) and 
   }
   assert.ok(failBelow50 > 0 && failAbove50 > 0, 'Expected failed-MCQ candidates both below and above 50');
 
-  // Exact conservation on Final stage (Top 2,235 marked essays split into EUFTE >= 5.0 and EUFTE < 5.0)
+  // Exact conservation on Final stage (ex aequo marked essays split into EUFTE >= 5.0 and EUFTE < 5.0)
   assert.ok(Math.abs(fPassSum - sim.estMarkedEssayPassers) < 1e-6);
-  assert.ok(Math.abs(fPassSum + fFailSum - E.CONSTANTS.N_PRELIM) < 5.0);
+  assert.ok(Math.abs(fPassSum + fFailSum - sim.estMarkedEssaysExAequo) < 1e-3);
+  assert.ok(sim.estMarkedEssaysExAequo >= E.CONSTANTS.N_PRELIM - 1.0);
   assert.ok(fFailSum > 0, 'Expected some marked candidates failing EUFTE < 5.0');
 });
 
-test('High-SD automatic sigmaB relief valve unlocks wider SDs cleanly, clamps only beyond sigmaB=0, and leaves low/normal SDs untouched', () => {
+test('High-SD two-stage relief valve (A_MAX=2.40) engages latent polarization before sigmaB>=0.35 narrowing and leaves normal SDs untouched', () => {
+  assert.equal(E.CONSTANTS.A_MAX, 2.4);
+  assert.equal(E.CONSTANTS.SIGMA_B_MIN, 0.35);
+
   // 1. Normal Baseline stays strictly at default sigmaB with reliefValveEngaged === false
   const normalEuk = E.calibrate3PL('euk', 17.5, 5.0, 15);
   assert.equal(normalEuk.reliefValveEngaged, false);
+  assert.equal(normalEuk.reliefMode, 'none');
   assert.equal(normalEuk.sigmaB, 0.75);
   assert.equal(normalEuk.defaultSigmaB, 0.75);
   assert.equal(normalEuk.clampedSd, null);
@@ -1045,39 +1101,35 @@ test('High-SD automatic sigmaB relief valve unlocks wider SDs cleanly, clamps on
   assert.equal(lowVerbal.sigmaB, 0.75);
   assert.equal(lowVerbal.clampedSd, 'min');
 
-  // 3. High SD above defaultSdMax (~7.66 for EUK at 17.5) engages relief valve and hits 9.0 without clamping
+  // 3. Stage 1 (polarization only): Verbal mean=16.0, SD=4.8 stays at default sigmaB=0.75 with a=2.40 and g>0
+  const stage1Verbal = E.calibrate3PL('verbal', 16.0, 4.8, 10);
+  assert.equal(stage1Verbal.reliefValveEngaged, true);
+  assert.equal(stage1Verbal.reliefMode, 'polarization');
+  assert.equal(stage1Verbal.clampedSd, null);
+  assert.equal(stage1Verbal.a, 2.4);
+  assert.equal(stage1Verbal.sigmaB, 0.75);
+  assert.ok(stage1Verbal.reliefGap > 0 && stage1Verbal.reliefGap <= 4.5);
+  assert.ok(Math.abs(stage1Verbal.effectiveSd - 4.8) < 0.03);
+
+  // 4. Stage 2 (polarization + sigmaB>=0.35): EUK mean=17.5, SD=9.0 reaches 9.0 without dropping sigmaB below 0.35
   const highEuk = E.calibrate3PL('euk', 17.5, 9.0, 15);
   assert.equal(highEuk.reliefValveEngaged, true);
+  assert.equal(highEuk.reliefMode, 'polarization+sigmaB');
   assert.equal(highEuk.clampedSd, null);
-  assert.equal(highEuk.a, 3.5);
-  assert.ok(highEuk.sigmaB > 0 && highEuk.sigmaB < highEuk.defaultSigmaB, `Unexpected relief sigmaB: ${highEuk.sigmaB}`);
-  assert.ok(highEuk.defaultSdMax < 8.0 && highEuk.sdMax > 9.5);
+  assert.equal(highEuk.a, 2.4);
+  assert.ok(highEuk.reliefGap >= 4.49);
+  assert.ok(highEuk.sigmaB >= 0.35 && highEuk.sigmaB < highEuk.defaultSigmaB, `Unexpected relief sigmaB: ${highEuk.sigmaB}`);
   assert.ok(Math.abs(highEuk.effectiveMean - 17.5) < 0.02);
-  assert.ok(Math.abs(highEuk.effectiveSd - 9.0) < 0.02, `Expected effectiveSd ~ 9.0, got ${highEuk.effectiveSd}`);
+  assert.ok(Math.abs(highEuk.effectiveSd - 9.0) < 0.03, `Expected effectiveSd ~ 9.0, got ${highEuk.effectiveSd}`);
 
-  // Digital Skills at mean=36.0, SD=8.0 (defaultSdMax ~6.30, sigmaB=0 ceiling ~8.91)
-  const highDig = E.calibrate3PL('dig', 36.0, 8.0, 20);
-  assert.equal(highDig.reliefValveEngaged, true);
-  assert.equal(highDig.clampedSd, null);
-  assert.ok(highDig.sigmaB > 0 && highDig.sigmaB < 0.75);
-  assert.ok(Math.abs(highDig.effectiveSd - 8.0) < 0.02);
+  // 5. Extreme SD beyond g=4.5 and sigmaB=0.35 ceiling (Digital mean=36.0, SD=8.5) clamps cleanly at sigmaB=0.35
+  const extremeDig = E.calibrate3PL('dig', 36.0, 8.5, 20);
+  assert.equal(extremeDig.reliefValveEngaged, true);
+  assert.equal(extremeDig.sigmaB, 0.35);
+  assert.equal(extremeDig.clampedSd, 'max');
+  assert.ok(extremeDig.effectiveSd > extremeDig.defaultSdMax + 1.0 && extremeDig.effectiveSd < 8.0);
 
-  // Verbal at mean=16.0, SD=5.0 (defaultSdMax ~4.43, sigmaB=0 ceiling ~5.96)
-  const highVerbal = E.calibrate3PL('verbal', 16.0, 5.0, 10);
-  assert.equal(highVerbal.reliefValveEngaged, true);
-  assert.equal(highVerbal.clampedSd, null);
-  assert.ok(highVerbal.sigmaB > 0 && highVerbal.sigmaB < 0.75);
-  assert.ok(Math.abs(highVerbal.effectiveSd - 5.0) < 0.02);
-
-  // 4. Extreme SD beyond even sigmaB=0 ceiling (Verbal mean=6.5, SD=5.0 -> ceiling ~4.83) engages relief valve AND clamps to max
-  const extremeVerbal = E.calibrate3PL('verbal', 6.5, 5.0, 10);
-  assert.equal(extremeVerbal.reliefValveEngaged, true);
-  assert.equal(extremeVerbal.sigmaB, 0.0);
-  assert.equal(extremeVerbal.clampedSd, 'max');
-  assert.ok(extremeVerbal.effectiveSd > 4.75 && extremeVerbal.effectiveSd < 4.90);
-  assert.ok(extremeVerbal.defaultSdMax < 3.8);
-
-  // 5. Full simulation with high-SD EUK (9.0) reproduces the wider SD on the active Part 2 sitter pool
+  // 6. Full simulation with high-SD EUK (9.0) reproduces the wider SD on the active Part 2 sitter pool
   const simHighEuk = E.runSimulation({ ...E.PRESETS.baseline, eukSd: 9.0 });
   assert.ok(
     Math.abs(simHighEuk.part2PoolStats.eukSd - 9.0) < 0.25,
@@ -1085,11 +1137,17 @@ test('High-SD automatic sigmaB relief valve unlocks wider SDs cleanly, clamps on
   );
 });
 
-test('Gaussian-copula two-group mixture polarization defaults to 0 across presets, preserves Verbal correlation via kappa compensation, and yields bimodal shape with top drop-off', () => {
-  // 1. All built-in presets default to zero polarization
+test('Gaussian-copula two-group mixture polarization defaults to 0 outside highVarEuk, preserves differentiated Verbal couplings via Hermite inversion, and yields bimodal shape with top drop-off', () => {
+  // 1. All built-in presets except highVarEuk default to zero polarization; highVarEuk uses g=3.0, w=30%
   for (const [key, preset] of Object.entries(E.PRESETS)) {
-    assert.equal(preset.eukPolar, 0.0, `Expected ${key}.eukPolar === 0`);
-    assert.equal(preset.digPolar, 0.0, `Expected ${key}.digPolar === 0`);
+    if (key === 'highVarEuk') {
+      assert.equal(preset.eukPolar, 3.0);
+      assert.equal(preset.eukPrepShare, 30);
+      assert.equal(preset.digPolar, 0.0);
+    } else {
+      assert.equal(preset.eukPolar, 0.0, `Expected ${key}.eukPolar === 0`);
+      assert.equal(preset.digPolar, 0.0, `Expected ${key}.digPolar === 0`);
+    }
   }
 
   // 2. Exact identity at polarization = 0 (regardless of prepShare)
@@ -1109,7 +1167,7 @@ test('Gaussian-copula two-group mixture polarization defaults to 0 across preset
   assert.equal(zeroPolarDiffShare.realizedCorrVP2.euk, baseSim.realizedCorrVP2.euk);
   assert.equal(zeroPolarDiffShare.realizedCorrVP2.dig, baseSim.realizedCorrVP2.dig);
 
-  // 3. Active EUK + Digital polarization preserves Mean/SD targets, keeps sigmaB=0.75, and preserves Verbal correlation via kappa compensation
+  // 3. Active EUK + Digital polarization preserves Mean/SD targets, keeps sigmaB=0.75, and matches differentiated Verbal couplings
   const polarParams = {
     ...E.PRESETS.highVarEuk,
     eukPolar: 3.5,
@@ -1141,19 +1199,26 @@ test('Gaussian-copula two-group mixture polarization defaults to 0 across preset
     `Expected polarized Dig SD ~6.5, got ${polarSim.part2PoolStats.digSd}`
   );
 
-  // Realized latent correlation with Verbal matches rhoVP2 (0.45) tightly thanks to kappa compensation
+  // Realized latent correlations with Verbal match differentiated 5x5 targets (EUK = 1.0*rVP2, Dig = 0.80*rVP2, Essay = 1.12*rVP2)
   assert.ok(
-    Math.abs(polarSim.realizedCorrVP2.euk - polarParams.rhoVP2) < 0.025,
-    `Expected realized Corr(thV, thEuk) near ${polarParams.rhoVP2}, got ${polarSim.realizedCorrVP2.euk}`
+    Math.abs(polarSim.realizedCorrVP2.euk - polarSim.targetCorrVP2.euk) < 0.02,
+    `Expected realized Corr(zV, thEuk) near ${polarSim.targetCorrVP2.euk}, got ${polarSim.realizedCorrVP2.euk}`
   );
   assert.ok(
-    Math.abs(polarSim.realizedCorrVP2.dig - polarParams.rhoVP2) < 0.025,
-    `Expected realized Corr(thV, thDig) near ${polarParams.rhoVP2}, got ${polarSim.realizedCorrVP2.dig}`
+    Math.abs(polarSim.realizedCorrVP2.dig - polarSim.targetCorrVP2.dig) < 0.02,
+    `Expected realized Corr(zV, thDig) near ${polarSim.targetCorrVP2.dig}, got ${polarSim.realizedCorrVP2.dig}`
+  );
+  assert.ok(
+    Math.abs(polarSim.realizedCorrVP2.essay - polarSim.targetCorrVP2.essay) < 0.02,
+    `Expected realized Corr(zV, thEss) near ${polarSim.targetCorrVP2.essay}, got ${polarSim.realizedCorrVP2.essay}`
   );
 
-  // RL total still conserves ~1,490 across Verbal 10..20 (verifying per-Verbal conditional loop uses the same mixture)
+  // RL total still conserves estReserveListExAequo within 1.5% under polarization
   const rlSum = polarSim.verbalBreakdown.reduce((acc, row) => acc + row.estInReserveList, 0);
-  assert.ok(Math.abs(rlSum - 1490) < 60, `Expected RL sum near 1,490 under polarization, got ${rlSum}`);
+  assert.ok(
+    Math.abs(rlSum - polarSim.estReserveListExAequo) / polarSim.estReserveListExAequo < 0.015,
+    `Expected RL sum (${rlSum.toFixed(1)}) within 1.5% of ${polarSim.estReserveListExAequo.toFixed(1)}`
+  );
 
   // 4. Bimodal EUK score profile: lower casual peak (~8-11), middle valley (~16-20), upper specialist peak (~23-27), AND top drop-off at 30/30
   const eukBars = polarSim.part2SubCharts.euk;
@@ -1174,6 +1239,195 @@ test('Gaussian-copula two-group mixture polarization defaults to 0 across preset
   assert.equal(decoded.params.digPolar, 3.0);
   assert.equal(decoded.params.digPrepShare, 35);
 });
+
+test('Exact PIT transforms skewed active-sitter Verbal trait into standard Normal input (|mean|<0.02, |sd-1|<0.02, |skew|<0.05)', () => {
+  const scenarios = [
+    E.PRESETS.baseline,
+    E.PRESETS.lowPassRate,
+    { ...E.PRESETS.harshFatigue, rhoNoShowV: -0.60, attrition: 45 }
+  ];
+  for (const sc of scenarios) {
+    const sim = E.runSimulation(sc);
+    assert.equal(sim.p2Anchor, 'active');
+    assert.ok(
+      Math.abs(sim.diagnostics.zVInputMean) < 0.02,
+      `PIT mean drifted (${sim.diagnostics.zVInputMean}) in ${sc.name}`
+    );
+    assert.ok(
+      Math.abs(sim.diagnostics.zVInputSd - 1.0) < 0.02,
+      `PIT SD drifted (${sim.diagnostics.zVInputSd}) in ${sc.name}`
+    );
+    assert.ok(
+      Math.abs(sim.diagnostics.zVInputSkew) < 0.05,
+      `PIT skew exceeded 0.05 (${sim.diagnostics.zVInputSkew}) in ${sc.name}`
+    );
+  }
+});
+
+test('6-term Hermite copula inversion accurately preserves bivariate mixture correlation without kappa*kappa overshoot', () => {
+  const mixA = E.buildLatentMixture(30, 3.5);
+  const mixB = E.buildLatentMixture(25, 3.5);
+  assert.ok(mixA.hermite && mixA.hermite.length === 6);
+  assert.ok(Math.abs(mixA.hermite[0] - mixA.kappa) < 1e-12);
+
+  // At high target rho = 0.80 with two skewed mixtures, exact Hermite inversion must sit strictly below naive rho/(kA*kB)
+  const naive = 0.80 / (mixA.kappa * mixB.kappa);
+  const exactC = E.invertCopulaCorr(0.80, mixA, mixB);
+  assert.ok(exactC < naive - 0.01, `Expected Hermite inversion (${exactC}) strictly below naive overshoot (${naive})`);
+
+  // End-to-end simulation check with both EUK and Digital strongly polarized at rhoEukDig = 0.45 and 0.72
+  for (const targetRho of [0.45, 0.72]) {
+    const sim = E.runSimulation({
+      ...E.PRESETS.baseline,
+      rhoEukDig: targetRho,
+      eukPolar: 3.5,
+      eukPrepShare: 30,
+      digPolar: 3.5,
+      digPrepShare: 25
+    });
+    assert.ok(
+      Math.abs(sim.realizedCorrVP2.eukDig - targetRho) <= 0.015,
+      `Expected realized Corr(thEuk, thDig) within 0.015 of ${targetRho}, got ${sim.realizedCorrVP2.eukDig}`
+    );
+  }
+});
+
+test('5x5 differentiated loadings and Pre-Selection Pool anchoring fix comparative statics and round-trip via pa=pre URL', () => {
+  // 1. Differentiated 5x5 loadings: rho(V, Essay) > rho(V, EUK) > rho(V, Dig)
+  const baseSim = E.runSimulation(E.PRESETS.baseline);
+  assert.ok(baseSim.targetCorrVP2.essay > baseSim.targetCorrVP2.euk);
+  assert.ok(baseSim.targetCorrVP2.euk > baseSim.targetCorrVP2.dig);
+  assert.ok(baseSim.realizedCorrVP2.essay > baseSim.realizedCorrVP2.euk);
+  assert.ok(baseSim.realizedCorrVP2.euk > baseSim.realizedCorrVP2.dig);
+
+  // 2. Pre-Selection mode lifts active Part 2 sitter averages organically above unselected sliders
+  const preUniform = E.runSimulation({ ...E.PRESETS.baseline, p2Anchor: 'preselection', rhoNoShowV: 0.0 });
+  const preSelective = E.runSimulation({ ...E.PRESETS.baseline, p2Anchor: 'preselection', rhoNoShowV: -0.55 });
+  const preHarderP1 = E.runSimulation({ ...E.PRESETS.baseline, p2Anchor: 'preselection', vMean: 9.2, naMean: 9.2 });
+
+  assert.equal(preSelective.p2Anchor, 'preselection');
+  assert.ok(
+    preSelective.part2PoolStats.eukMean > E.PRESETS.baseline.eukMean + 0.8,
+    `Expected Pre-Selection active EUK mean (${preSelective.part2PoolStats.eukMean}) well above slider (17.5)`
+  );
+  assert.ok(
+    preSelective.part2PoolStats.digMean > E.PRESETS.baseline.digMean + 0.8,
+    `Expected Pre-Selection active Dig mean (${preSelective.part2PoolStats.digMean}) well above slider (25.8)`
+  );
+  assert.ok(
+    preSelective.part2PoolStats.essayMean > E.PRESETS.baseline.essayMean + 0.2,
+    `Expected Pre-Selection active Essay mean (${preSelective.part2PoolStats.essayMean}) above slider (5.5)`
+  );
+
+  // Comparative statics: stronger selective attrition lifts active Part 2 sitter averages and cutoffs
+  assert.ok(preSelective.part2PoolStats.eukMean > preUniform.part2PoolStats.eukMean + 0.25);
+  assert.ok(preSelective.prelimCutoff > preUniform.prelimCutoff + 0.8);
+  assert.ok(preSelective.finalCutoff > preUniform.finalCutoff + 0.6);
+
+  // Harder Part 1 selects stronger latent survivors, lifting realized active Part 2 sitter averages even further
+  assert.ok(preHarderP1.part2PoolStats.eukMean > preUniform.part2PoolStats.eukMean + 0.3);
+
+  // 3. URL backward compatibility: Active omits pa; Pre-Selection encodes pa=pre and decodes cleanly
+  assert.equal(E.encodeScenarioParams({ ...E.PRESETS.baseline, p2Anchor: 'active' }), '');
+  const preQs = E.encodeScenarioParams({ ...E.PRESETS.baseline, p2Anchor: 'preselection' });
+  assert.equal(preQs, 'pa=pre');
+  const decodedPre = E.decodeScenarioParams(`?${preQs}`);
+  assert.equal(decodedPre.hasOverrides, true);
+  assert.equal(decodedPre.params.p2Anchor, 'preselection');
+  const summaryPre = E.formatScenarioSummary({ ...E.PRESETS.baseline, p2Anchor: 'preselection' }, preSelective);
+  assert.ok(summaryPre.includes('Pre-Selection Anchored'));
+});
+
+test('Rao-Blackwellized essay and shared 6,000-draw CRN yield smooth monotonic condRlOdds across v=10..20 and tight <=1.5% RL sum conservation', () => {
+  for (const key of ['baseline', 'ceilingCrunch', 'highVarEuk'] as const) {
+    const sim = E.runSimulation({ ...E.PRESETS.baseline, ...E.PRESETS[key] });
+    // Strict non-decreasing monotonicity across ALL Verbal scores 10..20 (including low v=10..12)
+    for (let i = 1; i < sim.verbalBreakdown.length; i++) {
+      const prev = sim.verbalBreakdown[i - 1];
+      const curr = sim.verbalBreakdown[i];
+      assert.ok(
+        curr.condRlOdds >= prev.condRlOdds - 1e-6,
+        `Non-monotonic condRlOdds in ${key} at v=${curr.v}: ${curr.condRlOdds} < ${prev.condRlOdds}`
+      );
+    }
+    const rlSum = sim.verbalBreakdown.reduce((acc, r) => acc + r.estInReserveList, 0);
+    const relErr = Math.abs(rlSum - sim.estReserveListExAequo) / sim.estReserveListExAequo;
+    assert.ok(
+      relErr <= 0.015,
+      `${key}: sum(estInReserveList)=${rlSum.toFixed(1)} deviated ${(relErr * 100).toFixed(2)}% from estReserveListExAequo=${sim.estReserveListExAequo.toFixed(1)}`
+    );
+  }
+});
+
+test('EPSO ex aequo tie-handling is consistent across runSimulation, verbalBreakdown, and evaluatePersonalScore', () => {
+  const sim = E.runSimulation(E.PRESETS.baseline);
+  assert.equal(sim.prelimUndersubscribed, false);
+  assert.equal(sim.finalUndersubscribed, false);
+  assert.ok(sim.estMarkedEssaysExAequo >= E.CONSTANTS.N_PRELIM - 1e-6);
+  assert.ok(sim.estReserveListExAequo >= E.CONSTANTS.N_RL - 1e-6);
+  assert.equal(sim.finalTieKeepFrac, 1.0);
+
+  // Construct an integer (v, euk, dig) whose Preliminary score equals prelimCutoff (or tightest >=)
+  // prelimScore = 2*v + euk + 0.75*dig is a multiple of 0.25, so exact prelimCutoff is always achievable!
+  let foundExactPrelim = false;
+  for (let v = 10; v <= 20 && !foundExactPrelim; v++) {
+    for (let euk = 15; euk <= 30 && !foundExactPrelim; euk++) {
+      for (let dig = 20; dig <= 40 && !foundExactPrelim; dig++) {
+        if (Math.abs(E.calcPrelimScore(v, euk, dig) - sim.prelimCutoff) < 1e-9) {
+          const evAtCut = sim.evaluatePersonalScore(v, euk, dig, 9.5);
+          assert.equal(evAtCut.clearsPrelimGate, true, 'Exact prelimCutoff score must clear gate under ex aequo');
+          if (dig > 20) {
+            const evBelow = sim.evaluatePersonalScore(v, euk, dig - 1, 9.5);
+            assert.equal(evBelow.clearsPrelimGate, false, 'Score strictly below prelimCutoff must not clear gate');
+          }
+          foundExactPrelim = true;
+        }
+      }
+    }
+  }
+  assert.ok(foundExactPrelim, `Could not construct exact prelimCutoff=${sim.prelimCutoff}`);
+});
+
+test('4PL upper asymptotes, bidimensional Num+Abs (rho=0.55), and highVarEuk two-group preset behave as specified', () => {
+  // 1. 4PL upper asymptotes & bidimensional Num+Abs parameters
+  assert.equal(E.TEST_SPECS.verbal.d[0], 1.0);
+  assert.equal(E.TEST_SPECS.euk.d[0], 1.0);
+  assert.equal(E.TEST_SPECS.na.subtestRho, 0.55);
+  for (let i = 0; i < 10; i++) {
+    assert.equal(E.TEST_SPECS.na.d[i], 1.0);
+    assert.equal(E.TEST_SPECS.na.d[i + 10], 0.95);
+  }
+  for (let i = 0; i < 40; i++) {
+    assert.equal(E.TEST_SPECS.dig.d[i], 0.97);
+  }
+
+  // 2. Bidimensional Num+Abs (rho=0.55, d_Abs=0.95, sigmaB=0.85) has lower ceiling SD at A_MAX
+  //    and requires strictly steeper item discrimination a than unidimensional Verbal at identical (10.5, 3.4) moments
+  const vCal = E.calibrate3PL('verbal', 10.5, 3.4, 10);
+  const naCal = E.calibrate3PL('na', 10.5, 3.4, 10);
+  assert.ok(
+    naCal.defaultSdMax < vCal.defaultSdMax - 0.15,
+    `Expected bidimensional NA defaultSdMax (${naCal.defaultSdMax.toFixed(3)}) < Verbal (${vCal.defaultSdMax.toFixed(3)})`
+  );
+  assert.ok(
+    naCal.a > vCal.a + 0.05,
+    `Expected bidimensional NA required a (${naCal.a.toFixed(3)}) > Verbal (${vCal.a.toFixed(3)}) at identical (10.5, 3.4)`
+  );
+
+  // 3. PRESETS.highVarEuk uses genuine two-group mixture (g=3.0, w=30%) with realistic sigmaB=0.75 and NO relief valve
+  const hvSim = E.runSimulation(E.PRESETS.highVarEuk);
+  assert.equal(hvSim.calibrations.eukCal.reliefValveEngaged, false);
+  assert.equal(hvSim.calibrations.eukCal.sigmaB, 0.75);
+  assert.ok(hvSim.calibrations.eukCal.a < E.CONSTANTS.A_MAX);
+  // Genuine top drop-off at 30/30 (no ceiling spike!)
+  const eukBars = hvSim.part2SubCharts.euk;
+  const upperPeak = Math.max(eukBars[22].sitters, eukBars[23].sitters, eukBars[24].sitters, eukBars[25].sitters, eukBars[26].sitters);
+  assert.ok(
+    eukBars[30].sitters < upperPeak * 0.65,
+    `Expected realistic top drop-off at 30/30 (${eukBars[30].sitters}) vs upper peak (${upperPeak})`
+  );
+});
+
 
 
 
