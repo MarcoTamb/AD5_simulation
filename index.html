@@ -734,6 +734,30 @@
       gap: 16px 28px;
     }
 
+    .adv-subhead {
+      margin-top: 18px;
+      margin-bottom: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .adv-subhead-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .adv-subhead-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
     .psd-status {
       margin-top: 12px;
       font-size: 12.5px;
@@ -2132,7 +2156,7 @@
       </div>
 
       <details class="accordion" id="accPart2">
-        <summary>Part 2 Advanced: Latent Correlations &amp; Verbal Coupling (4×4 Part 2 Sitter Matrix)</summary>
+        <summary>Part 2 Advanced: Latent Correlations, Pool Polarization &amp; Verbal Coupling</summary>
         <div class="accordion-body">
           <div class="corr-grid">
             <div class="control-block">
@@ -2165,6 +2189,45 @@
                 <span class="control-val" id="valRhoVP2">0.45</span>
               </div>
               <input type="range" id="slRhoVP2" min="0.00" max="0.75" step="0.01" value="0.45" />
+            </div>
+          </div>
+
+          <div class="adv-subhead">
+            <span class="adv-subhead-title">Pool Polarization (Two-Group Mixture via Gaussian Copula)</span>
+            <span class="adv-subhead-note">0.0 = standard bell curve · preserves ρ<sub>V,P2</sub><sup>θ</sup> &amp; hard-item top drop-off</span>
+          </div>
+
+          <div class="corr-grid">
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slEukPolar" class="control-label">EU Knowledge Polarization (Gap g<sub>EUK</sub>)</label>
+                <span class="control-val" id="valEukPolar">0.0 (Off)</span>
+              </div>
+              <input type="range" id="slEukPolar" min="0.0" max="4.5" step="0.1" value="0.0" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slDigPolar" class="control-label">Digital Skills Polarization (Gap g<sub>Dig</sub>)</label>
+                <span class="control-val" id="valDigPolar">0.0 (Off)</span>
+              </div>
+              <input type="range" id="slDigPolar" min="0.0" max="4.5" step="0.1" value="0.0" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slEukPrepShare" class="control-label">EU Knowledge Prepared Share (w<sub>EUK</sub>)</label>
+                <span class="control-val" id="valEukPrepShare">30% (inactive)</span>
+              </div>
+              <input type="range" id="slEukPrepShare" min="10" max="90" step="5" value="30" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slDigPrepShare" class="control-label">Digital Skills Prepared Share (w<sub>Dig</sub>)</label>
+                <span class="control-val" id="valDigPrepShare">30% (inactive)</span>
+              </div>
+              <input type="range" id="slDigPrepShare" min="10" max="90" step="5" value="30" />
             </div>
           </div>
 
@@ -2377,7 +2440,7 @@
           <div class="doc-content">
             <ul>
               <li><strong>No-show functional form &amp; non-Verbal dropout drivers:</strong> Selective Part 2 attrition is modeled as a smooth probit function that depends only on observed Part 1 Verbal score (ρ<sub>NS,V</sub>), not on Part 2 preparation level or Language 2 confidence. Real-world dropout behavior may show sharp psychological cliff effects around perceived contender cutoffs, and lower-Verbal sitters who still choose to attend may self-select on stronger L2 fluency or Part 2 readiness—weakening the effective Verbal ↔ Part 2 link. If you expect strong self-selection among lower-Verbal sitters, you can approximate it by <strong>lowering the Verbal ↔ Part 2 Latent Coupling (ρ<sub>V,P2</sub><sup>θ</sup>) slider slightly</strong>.</li>
-              <li><strong>Bimodal EU Knowledge preparation:</strong> Knowing one's Part 1 Verbal score before Part 2 creates a motivation split: high-Verbal contenders aggressively drill the published EUK source list, while low-Verbal passers invest less study time. This can produce heavier upper tails or bimodal EUK scores than a single unimodal normal latent trait.</li>
+              <li><strong>Bimodal Part 2 preparation &amp; pool polarization:</strong> Knowing one's Part 1 Verbal score before Part 2—or sitting alongside institutional specialists—can split candidates into heavily prepared and casual subgroups. By default all scenarios use a single bell-shaped latent trait (polarization = 0.0), but you can turn on optional two-group Gaussian-copula mixtures for EU Knowledge and Digital Skills inside <strong>Part 2 Advanced</strong> to model a casual hump, a distinct prepared-minority peak, and a realistic top drop-off while preserving ρ<sub>V,P2</sub><sup>θ</sup>.</li>
               <li><strong>Language-pair heterogeneity (L1 vs. L2):</strong> Verbal Reasoning is taken in Language 1, whereas EUK, Digital Skills, and EUFTE are taken in Language 2. Differences in L2 fluency introduce extra variance across candidates that is independent of L1 Verbal ability.</li>
               <li><strong>Eligibility checks &amp; tie-breaking:</strong> Administrative disqualifications (diploma, citizenship, language declarations) and EPSO's exact tie-handling rule at ranks 2,235 and 1,490 are omitted from the simulation.</li>
             </ul>
@@ -2479,7 +2542,8 @@
       'eukMean', 'eukSd',
       'digMean', 'digSd',
       'essayMean', 'essaySd',
-      'rhoEukDig', 'rhoEukEssay', 'rhoDigEssay', 'rhoVP2'
+      'rhoEukDig', 'rhoEukEssay', 'rhoDigEssay', 'rhoVP2',
+      'eukPolar', 'eukPrepShare', 'digPolar', 'digPrepShare'
     ]);
 
     const DEFAULT_PART1 = Object.freeze({
@@ -2494,7 +2558,9 @@
       eukMean: 17.5, eukSd: 5.0,
       digMean: 25.8, digSd: 6.5,
       essayMean: 5.5, essaySd: 1.5,
-      rhoEukDig: 0.45, rhoEukEssay: 0.42, rhoDigEssay: 0.28, rhoVP2: 0.45
+      rhoEukDig: 0.45, rhoEukEssay: 0.42, rhoDigEssay: 0.28, rhoVP2: 0.45,
+      eukPolar: 0.0, eukPrepShare: 30,
+      digPolar: 0.0, digPrepShare: 30
     });
 
     const PRESETS = Object.freeze({
@@ -2808,8 +2874,112 @@
     };
 
     const GH41_TVALS = new Float64Array(41);
+    const GH41_TVALS_1 = new Float64Array(41);
 
-    function irtMoments(spec, a, bBar) {
+    // =========================================================================
+    // 3b. Two-Group Latent Ability Mixture (Gaussian Copula)
+    // =========================================================================
+    const MIX_Z_MIN = -6.0;
+    const MIX_Z_MAX = 6.0;
+    const MIX_Z_N = 1201;
+    const MIX_Z_STEP = (MIX_Z_MAX - MIX_Z_MIN) / (MIX_Z_N - 1);
+    const MIX_Z_INV_STEP = 1.0 / MIX_Z_STEP;
+    const mixtureCache = new Map();
+
+    function solveMixtureQuantileFromZ(z, w, mu0, mu1, sw) {
+      const invSw = 1.0 / sw;
+      const w0 = 1.0 - w;
+      const upper = z > 0;
+      const target = upper ? normCdf(-z) : normCdf(z);
+      let lo = Math.min(mu0, mu1) - 8.0 * sw;
+      let hi = Math.max(mu0, mu1) + 8.0 * sw;
+      let x = Math.min(hi - 1e-6, Math.max(lo + 1e-6, z));
+
+      for (let iter = 0; iter < 36; iter++) {
+        const u0 = (x - mu0) * invSw;
+        const u1 = (x - mu1) * invSw;
+        const pdf = (w0 * normPdf(u0) + w * normPdf(u1)) * invSw;
+        let diff;
+        let next;
+        if (upper) {
+          const surv = w0 * normCdf(-u0) + w * normCdf(-u1);
+          diff = surv - target;
+          if (Math.abs(diff) < 1e-12 || hi - lo < 1e-9) return x;
+          if (diff > 0) lo = x;
+          else hi = x;
+          next = pdf > 1e-14 ? x + diff / pdf : 0.5 * (lo + hi);
+        } else {
+          const cdf = w0 * normCdf(u0) + w * normCdf(u1);
+          diff = cdf - target;
+          if (Math.abs(diff) < 1e-12 || hi - lo < 1e-9) return x;
+          if (diff < 0) lo = x;
+          else hi = x;
+          next = pdf > 1e-14 ? x - diff / pdf : 0.5 * (lo + hi);
+        }
+        if (next <= lo || next >= hi || !Number.isFinite(next)) {
+          next = 0.5 * (lo + hi);
+        }
+        x = next;
+      }
+      return 0.5 * (lo + hi);
+    }
+
+    function buildLatentMixture(prepSharePct, gap) {
+      const g = Number.isFinite(gap) ? Math.max(0.0, Math.min(4.5, gap)) : 0.0;
+      const wPct = Number.isFinite(prepSharePct) ? Math.max(10, Math.min(90, prepSharePct)) : 30;
+      const w = wPct / 100.0;
+      if (g <= 1e-6) {
+        return {
+          active: false,
+          key: 'norm',
+          w,
+          g: 0.0,
+          mu0: 0.0,
+          mu1: 0.0,
+          sw: 1.0,
+          kappa: 1.0,
+          table: null
+        };
+      }
+      const key = `${wPct.toFixed(1)}|${g.toFixed(2)}`;
+      if (mixtureCache.has(key)) {
+        return mixtureCache.get(key);
+      }
+      const sw = 1.0 / Math.sqrt(1.0 + w * (1.0 - w) * g * g);
+      const mu0 = -w * g * sw;
+      const mu1 = (1.0 - w) * g * sw;
+      const table = new Float64Array(MIX_Z_N);
+      for (let i = 0; i < MIX_Z_N; i++) {
+        const z = MIX_Z_MIN + i * MIX_Z_STEP;
+        table[i] = solveMixtureQuantileFromZ(z, w, mu0, mu1, sw);
+      }
+      const mixObj = { active: true, key, w, g, mu0, mu1, sw, kappa: 1.0, table };
+      // Exact Stein's-Lemma Pearson ratio kappa = E[Z * F_mix^-1(Phi(Z))] via GH41
+      let kappa = 0.0;
+      for (let q = 0; q < GH41.n; q++) {
+        const zq = GH41.x[q];
+        kappa += GH41.w[q] * zq * mapNormalToMixture(zq, mixObj);
+      }
+      mixObj.kappa = Math.min(1.0, Math.max(0.5, kappa));
+      if (mixtureCache.size > 200) {
+        mixtureCache.clear();
+      }
+      mixtureCache.set(key, mixObj);
+      return mixObj;
+    }
+
+    function mapNormalToMixture(z, mix) {
+      if (!mix || !mix.active) return z;
+      if (z <= MIX_Z_MIN) return mix.table[0] + (z - MIX_Z_MIN) * mix.sw;
+      if (z >= MIX_Z_MAX) return mix.table[MIX_Z_N - 1] + (z - MIX_Z_MAX) * mix.sw;
+      const pos = (z - MIX_Z_MIN) * MIX_Z_INV_STEP;
+      const idx = pos | 0;
+      if (idx >= MIX_Z_N - 1) return mix.table[MIX_Z_N - 1];
+      const frac = pos - idx;
+      return mix.table[idx] * (1.0 - frac) + mix.table[idx + 1] * frac;
+    }
+
+    function irtMoments(spec, a, bBar, mix) {
       const D = CONSTANTS.IRT_D;
       const Da = D * a;
       const nItems = spec.nItems;
@@ -2821,6 +2991,56 @@
 
       let mean = 0;
       let errVar = 0;
+
+      if (mix && mix.active) {
+        const w0 = 1.0 - mix.w;
+        const w1 = mix.w;
+        const mu0 = mix.mu0;
+        const mu1 = mix.mu1;
+        const sw = mix.sw;
+        for (let q = 0; q < qN; q++) {
+          const zq = ghX[q];
+          const wq = ghW[q];
+          const th0 = mu0 + sw * zq;
+          const th1 = mu1 + sw * zq;
+          let t0 = 0, v0 = 0, t1 = 0, v1 = 0;
+          for (let i = 0; i < nItems; i++) {
+            const bi = bBar + bOff[i];
+            const ci = cArr[i];
+            const oneMinusC = 1.0 - ci;
+            const z0 = Da * (th0 - bi);
+            const l0 = z0 > 30 ? 1.0 : (z0 < -30 ? 0.0 : 1.0 / (1.0 + Math.exp(-z0)));
+            const p0 = ci + oneMinusC * l0;
+            t0 += p0;
+            v0 += p0 * (1.0 - p0);
+
+            const z1 = Da * (th1 - bi);
+            const l1 = z1 > 30 ? 1.0 : (z1 < -30 ? 0.0 : 1.0 / (1.0 + Math.exp(-z1)));
+            const p1 = ci + oneMinusC * l1;
+            t1 += p1;
+            v1 += p1 * (1.0 - p1);
+          }
+          GH41_TVALS[q] = t0;
+          GH41_TVALS_1[q] = t1;
+          mean += wq * (w0 * t0 + w1 * t1);
+          errVar += wq * (w0 * v0 + w1 * v1);
+        }
+        let trueVar = 0;
+        for (let q = 0; q < qN; q++) {
+          const d0 = GH41_TVALS[q] - mean;
+          const d1 = GH41_TVALS_1[q] - mean;
+          trueVar += ghW[q] * (w0 * d0 * d0 + w1 * d1 * d1);
+        }
+        const obsVar = trueVar + errVar;
+        return {
+          mean,
+          trueVar,
+          errVar,
+          obsVar,
+          obsSd: Math.sqrt(Math.max(1e-12, obsVar)),
+          reliability: obsVar > 1e-12 ? trueVar / obsVar : 0
+        };
+      }
 
       for (let q = 0; q < qN; q++) {
         const th = ghX[q];
@@ -2859,7 +3079,7 @@
     }
 
     // Fast safeguarded Newton-Raphson for bBar matching targetMean (converges in ~4-5 steps)
-    function solveBBarForMean(spec, a, targetMean) {
+    function solveBBarForMean(spec, a, targetMean, mix) {
       const Da = CONSTANTS.IRT_D * a;
       const nItems = spec.nItems;
       const bOff = spec.bOffsets;
@@ -2868,6 +3088,12 @@
       const ghX = GH41.x;
       const ghW = GH41.w;
       const qN = GH41.n;
+      const useMix = Boolean(mix && mix.active);
+      const w0 = useMix ? (1.0 - mix.w) : 1.0;
+      const w1 = useMix ? mix.w : 0.0;
+      const mu0 = useMix ? mix.mu0 : 0.0;
+      const mu1 = useMix ? mix.mu1 : 0.0;
+      const sw = useMix ? mix.sw : 1.0;
 
       const bound = Math.max(12.0, 10.0 / Math.max(0.05, Da));
       let lo = -bound;
@@ -2881,23 +3107,49 @@
       for (let iter = 0; iter < 24; iter++) {
         let mean = 0;
         let deriv = 0;
-        for (let q = 0; q < qN; q++) {
-          const th = ghX[q];
-          const w = ghW[q];
-          let t = 0;
-          let dt = 0;
-          for (let i = 0; i < nItems; i++) {
-            const z = Da * (th - (x + bOff[i]));
-            let L;
-            if (z > 30) L = 1.0;
-            else if (z < -30) L = 0.0;
-            else L = 1.0 / (1.0 + Math.exp(-z));
-            const oneMinusC = 1.0 - cArr[i];
-            t += cArr[i] + oneMinusC * L;
-            dt += oneMinusC * L * (1.0 - L);
+        if (useMix) {
+          for (let q = 0; q < qN; q++) {
+            const zq = ghX[q];
+            const wq = ghW[q];
+            const th0 = mu0 + sw * zq;
+            const th1 = mu1 + sw * zq;
+            let t0 = 0, dt0 = 0, t1 = 0, dt1 = 0;
+            for (let i = 0; i < nItems; i++) {
+              const bi = x + bOff[i];
+              const ci = cArr[i];
+              const oneMinusC = 1.0 - ci;
+              const z0 = Da * (th0 - bi);
+              const l0 = z0 > 30 ? 1.0 : (z0 < -30 ? 0.0 : 1.0 / (1.0 + Math.exp(-z0)));
+              t0 += ci + oneMinusC * l0;
+              dt0 += oneMinusC * l0 * (1.0 - l0);
+
+              const z1 = Da * (th1 - bi);
+              const l1 = z1 > 30 ? 1.0 : (z1 < -30 ? 0.0 : 1.0 / (1.0 + Math.exp(-z1)));
+              t1 += ci + oneMinusC * l1;
+              dt1 += oneMinusC * l1 * (1.0 - l1);
+            }
+            mean += wq * (w0 * t0 + w1 * t1);
+            deriv -= wq * Da * (w0 * dt0 + w1 * dt1);
           }
-          mean += w * t;
-          deriv -= w * Da * dt;
+        } else {
+          for (let q = 0; q < qN; q++) {
+            const th = ghX[q];
+            const w = ghW[q];
+            let t = 0;
+            let dt = 0;
+            for (let i = 0; i < nItems; i++) {
+              const z = Da * (th - (x + bOff[i]));
+              let L;
+              if (z > 30) L = 1.0;
+              else if (z < -30) L = 0.0;
+              else L = 1.0 / (1.0 + Math.exp(-z));
+              const oneMinusC = 1.0 - cArr[i];
+              t += cArr[i] + oneMinusC * L;
+              dt += oneMinusC * L * (1.0 - L);
+            }
+            mean += w * t;
+            deriv -= w * Da * dt;
+          }
         }
         const diff = mean - targetMean;
         if (Math.abs(diff) < 1e-6) return x;
@@ -2984,18 +3236,18 @@
 
     const calibrationCache = new Map();
 
-    function calibrate3PLParamsOnly(testKey, targetMean, targetSd) {
+    function calibrate3PLParamsOnly(testKey, targetMean, targetSd, mix) {
       const spec = TEST_SPECS[testKey];
       const defaultSigmaB = spec.sigmaB;
       const minFeasibleMean = spec.cSum + 0.15;
       const maxFeasibleMean = spec.nItems - 0.15;
       const clampedMean = Math.min(maxFeasibleMean, Math.max(minFeasibleMean, targetMean));
 
-      const bAtMinA = solveBBarForMean(spec, CONSTANTS.A_MIN, clampedMean);
-      const momMin = irtMoments(spec, CONSTANTS.A_MIN, bAtMinA);
+      const bAtMinA = solveBBarForMean(spec, CONSTANTS.A_MIN, clampedMean, mix);
+      const momMin = irtMoments(spec, CONSTANTS.A_MIN, bAtMinA, mix);
 
-      const bAtMaxA = solveBBarForMean(spec, CONSTANTS.A_MAX, clampedMean);
-      const momMax = irtMoments(spec, CONSTANTS.A_MAX, bAtMaxA);
+      const bAtMaxA = solveBBarForMean(spec, CONSTANTS.A_MAX, clampedMean, mix);
+      const momMax = irtMoments(spec, CONSTANTS.A_MAX, bAtMaxA, mix);
 
       if (targetSd <= momMin.obsSd) {
         return {
@@ -3009,8 +3261,8 @@
       if (targetSd > momMax.obsSd) {
         // High-SD relief valve: narrow item difficulty spread sigmaB in [0, defaultSigmaB] at a = A_MAX
         const specZero = makeScaledItemSpec(spec, 0.0);
-        const bAtZero = solveBBarForMean(specZero, CONSTANTS.A_MAX, clampedMean);
-        const momZero = irtMoments(specZero, CONSTANTS.A_MAX, bAtZero);
+        const bAtZero = solveBBarForMean(specZero, CONSTANTS.A_MAX, clampedMean, mix);
+        const momZero = irtMoments(specZero, CONSTANTS.A_MAX, bAtZero, mix);
 
         if (targetSd >= momZero.obsSd) {
           return {
@@ -3038,8 +3290,8 @@
             nextSig = 0.5 * (loSig + hiSig);
           }
           const candSpec = makeScaledItemSpec(spec, nextSig);
-          const nb = solveBBarForMean(candSpec, CONSTANTS.A_MAX, clampedMean);
-          const nm = irtMoments(candSpec, CONSTANTS.A_MAX, nb);
+          const nb = solveBBarForMean(candSpec, CONSTANTS.A_MAX, clampedMean, mix);
+          const nm = irtMoments(candSpec, CONSTANTS.A_MAX, nb, mix);
           solvedSpec = candSpec;
           solvedSigmaB = nextSig;
           solvedBBar = nb;
@@ -3077,8 +3329,8 @@
         } else {
           nextA = 0.5 * (loA + hiA);
         }
-        const nb = solveBBarForMean(spec, nextA, clampedMean);
-        const nm = irtMoments(spec, nextA, nb);
+        const nb = solveBBarForMean(spec, nextA, clampedMean, mix);
+        const nm = irtMoments(spec, nextA, nb, mix);
         a = nextA;
         bBar = nb;
         moments = nm;
@@ -3100,12 +3352,13 @@
       };
     }
 
-    function calibrate3PL(testKey, targetMean, targetSd, passMark) {
-      const cacheKey = `${testKey}|${targetMean.toFixed(4)}|${targetSd.toFixed(4)}`;
+    function calibrate3PL(testKey, targetMean, targetSd, passMark, mix) {
+      const mixKey = mix && mix.active ? mix.key : 'norm';
+      const cacheKey = `${testKey}|${targetMean.toFixed(4)}|${targetSd.toFixed(4)}|${mixKey}`;
       if (calibrationCache.has(cacheKey)) {
         return calibrationCache.get(cacheKey);
       }
-      const p = calibrate3PLParamsOnly(testKey, targetMean, targetSd);
+      const p = calibrate3PLParamsOnly(testKey, targetMean, targetSd, mix);
       const table = buildPoissonBinomialTable(p.spec, p.a, p.bBar, passMark);
       const res = {
         testKey,
@@ -3732,11 +3985,13 @@
     // 7. Full Simulation Runner
     // =========================================================================
     function runSimulation(params) {
-      // 1. Calibrate all 4 MCQ 3PL models + Essay model
+      // 1. Build optional two-group latent mixtures (Gaussian copula) and calibrate all 4 MCQ 3PL models + Essay
+      const eukMix = buildLatentMixture(params.eukPrepShare, params.eukPolar);
+      const digMix = buildLatentMixture(params.digPrepShare, params.digPolar);
       const vCal = calibrate3PL('verbal', params.vMean, params.vSd, CONSTANTS.VERBAL_PASS);
       const naCal = calibrate3PL('na', params.naMean, params.naSd, CONSTANTS.NA_PASS);
-      const eukCal = calibrate3PL('euk', params.eukMean, params.eukSd, CONSTANTS.EUK_PASS);
-      const digCal = calibrate3PL('dig', params.digMean, params.digSd, CONSTANTS.DIG_PASS);
+      const eukCal = calibrate3PL('euk', params.eukMean, params.eukSd, CONSTANTS.EUK_PASS, eukMix);
+      const digCal = calibrate3PL('dig', params.digMean, params.digSd, CONSTANTS.DIG_PASS, digMix);
       const essayCal = calibrateEssay(params.essayMean, params.essaySd);
 
       // 2. Exact 2D Part 1 Quadrature
@@ -3791,14 +4046,24 @@
         margThVCdf[SAMP_V_N - 1] = 1.0;
       }
 
-      // 4. Construct 4x4 active Part 2 sitter latent correlation matrix & Cholesky
-      // Order: [0: thV_std, 1: EUK, 2: Dig, 3: Essay] (decoupled from Part 1 rhoVN)
+      // 4. Construct 4x4 active Part 2 sitter Gaussian-copula correlation matrix & Cholesky
+      // Order: [0: thV_std, 1: Z_EUK, 2: Z_Dig, 3: Essay] (decoupled from Part 1 rhoVN)
+      // Compensate by Stein's-Lemma kappa so realized latent Pearson Corr(thV_std, thEuk/thDig) matches sliders;
+      // when polarization = 0, kappa === 1.0 and entries are bit-for-bit identical to the standard Gaussian model.
       const rVP2 = params.rhoVP2;
+      const kEuk = eukMix.kappa;
+      const kDig = digMix.kappa;
+      const clampR = r => Math.max(-0.98, Math.min(0.98, r));
+      const cVEuk = eukMix.active ? clampR(rVP2 / kEuk) : rVP2;
+      const cVDig = digMix.active ? clampR(rVP2 / kDig) : rVP2;
+      const cEukDig = (eukMix.active || digMix.active) ? clampR(params.rhoEukDig / (kEuk * kDig)) : params.rhoEukDig;
+      const cEukEss = eukMix.active ? clampR(params.rhoEukEssay / kEuk) : params.rhoEukEssay;
+      const cDigEss = digMix.active ? clampR(params.rhoDigEssay / kDig) : params.rhoDigEssay;
       const rawCorr = [
-        [1.0,  rVP2,               rVP2,               rVP2],
-        [rVP2, 1.0,                params.rhoEukDig,   params.rhoEukEssay],
-        [rVP2, params.rhoEukDig,   1.0,                params.rhoDigEssay],
-        [rVP2, params.rhoEukEssay, params.rhoDigEssay, 1.0]
+        [1.0,   cVEuk,   cVDig,   rVP2],
+        [cVEuk, 1.0,     cEukDig, cEukEss],
+        [cVDig, cEukDig, 1.0,     cDigEss],
+        [rVP2,  cEukEss, cDigEss, 1.0]
       ];
       const { L, wasAdjusted: matrixAdjusted } = ensurePsdAndCholesky(rawCorr);
 
@@ -3838,6 +4103,8 @@
       let sumEukObs = 0, sumEukObs2 = 0;
       let sumDigObs = 0, sumDigObs2 = 0;
       let sumEssObs = 0, sumEssObs2 = 0;
+      let sumThEuk = 0, sumThEuk2 = 0, sumThVEuk = 0;
+      let sumThDig = 0, sumThDig2 = 0, sumThVDig = 0;
 
       for (let k = 0; k < MAIN_N; k++) {
         const vScore = mainVScores[k];
@@ -3846,9 +4113,14 @@
         const z3 = m.z3[k];
         const z4 = m.z4[k];
 
-        const thEuk = L10 * thVStd + L11 * z2;
-        const thDig = L20 * thVStd + L21 * z2 + L22 * z3;
+        const zEuk = L10 * thVStd + L11 * z2;
+        const zDig = L20 * thVStd + L21 * z2 + L22 * z3;
+        const thEuk = eukMix.active ? mapNormalToMixture(zEuk, eukMix) : zEuk;
+        const thDig = digMix.active ? mapNormalToMixture(zDig, digMix) : zDig;
         const thEss = L30 * thVStd + L31 * z2 + L32 * z3 + L33 * z4;
+
+        sumThEuk += thEuk; sumThEuk2 += thEuk * thEuk; sumThVEuk += thVStd * thEuk;
+        sumThDig += thDig; sumThDig2 += thDig * thDig; sumThVDig += thVStd * thDig;
 
         const eukScore = sampleFromCdfTable(eukCal.table, thEuk, m.uEuk[k]);
         const digScore = sampleFromCdfTable(digCal.table, thDig, m.uDig[k]);
@@ -4102,8 +4374,10 @@
           const z3 = cBank.z3[k];
           const z4 = cBank.z4[k];
 
-          const thEuk = L10 * thVStd + L11 * z2;
-          const thDig = L20 * thVStd + L21 * z2 + L22 * z3;
+          const zEuk = L10 * thVStd + L11 * z2;
+          const zDig = L20 * thVStd + L21 * z2 + L22 * z3;
+          const thEuk = eukMix.active ? mapNormalToMixture(zEuk, eukMix) : zEuk;
+          const thDig = digMix.active ? mapNormalToMixture(zDig, digMix) : zDig;
           const thEss = L30 * thVStd + L31 * z2 + L32 * z3 + L33 * z4;
 
           const eukScore = sampleFromCdfTable(eukCal.table, thEuk, cBank.uEuk[k]);
@@ -4345,6 +4619,14 @@
         baselinePasserOdds,
         baselinePart2Odds,
         matrixAdjusted,
+        mixtures: {
+          euk: { active: eukMix.active, w: eukMix.w, g: eukMix.g, mu0: eukMix.mu0, mu1: eukMix.mu1, sw: eukMix.sw, kappa: eukMix.kappa },
+          dig: { active: digMix.active, w: digMix.w, g: digMix.g, mu0: digMix.mu0, mu1: digMix.mu1, sw: digMix.sw, kappa: digMix.kappa }
+        },
+        realizedCorrVP2: {
+          euk: (sumThVEuk / MAIN_N) / Math.sqrt(Math.max(1e-12, sumThEuk2 / MAIN_N - (sumThEuk / MAIN_N) * (sumThEuk / MAIN_N))),
+          dig: (sumThVDig / MAIN_N) / Math.sqrt(Math.max(1e-12, sumThDig2 / MAIN_N - (sumThDig / MAIN_N) * (sumThDig / MAIN_N)))
+        },
         prelimCutoff,
         finalCutoff,
         prelimUndersubscribed,
@@ -4391,7 +4673,11 @@
       { key: 'rhoEukDig', code: 'red', min: 0.0, max: 0.85, decimals: 2 },
       { key: 'rhoEukEssay', code: 'ref', min: 0.0, max: 0.85, decimals: 2 },
       { key: 'rhoDigEssay', code: 'rdf', min: 0.0, max: 0.85, decimals: 2 },
-      { key: 'rhoVP2', code: 'rvp', min: 0.0, max: 0.75, decimals: 2 }
+      { key: 'rhoVP2', code: 'rvp', min: 0.0, max: 0.75, decimals: 2 },
+      { key: 'eukPolar', code: 'ep', min: 0.0, max: 4.5, decimals: 1 },
+      { key: 'eukPrepShare', code: 'ew', min: 10, max: 90, decimals: 0 },
+      { key: 'digPolar', code: 'dp', min: 0.0, max: 4.5, decimals: 1 },
+      { key: 'digPrepShare', code: 'dw', min: 10, max: 90, decimals: 0 }
     ]);
 
     function fmtCompactNum(val, decimals) {
@@ -4582,6 +4868,11 @@
       lines.push(
         `Part 2 Correlations: ρ(EUK,Dig)=${params.rhoEukDig.toFixed(2)} | ρ(EUK,E)=${params.rhoEukEssay.toFixed(2)} | ρ(Dig,E)=${params.rhoDigEssay.toFixed(2)} | ρ(V,P2)=${params.rhoVP2.toFixed(2)}`
       );
+      if ((params.eukPolar || 0) > 0 || (params.digPolar || 0) > 0) {
+        lines.push(
+          `Part 2 Pool Polarization: EUK gap=${(params.eukPolar || 0).toFixed(1)} (${Math.round(params.eukPrepShare ?? 30)}% prepared) | Digital gap=${(params.digPolar || 0).toFixed(1)} (${Math.round(params.digPrepShare ?? 30)}% prepared)`
+        );
+      }
       if (shareUrl) {
         lines.push(`Link: ${shareUrl}`);
       }
@@ -4599,6 +4890,8 @@
       calcFinalScore,
       normInv,
       normCdf,
+      buildLatentMixture,
+      mapNormalToMixture,
       calibrate3PL,
       essayMoments,
       calibrateEssay,
@@ -4673,6 +4966,10 @@
       $('slRhoEukEssay').value = state.rhoEukEssay;
       $('slRhoDigEssay').value = state.rhoDigEssay;
       $('slRhoVP2').value = state.rhoVP2;
+      $('slEukPolar').value = state.eukPolar;
+      $('slEukPrepShare').value = state.eukPrepShare;
+      $('slDigPolar').value = state.digPolar;
+      $('slDigPrepShare').value = state.digPrepShare;
     }
 
     function syncPresetButtons() {
@@ -4831,6 +5128,12 @@
       $('valRhoEukEssay').textContent = state.rhoEukEssay.toFixed(2);
       $('valRhoDigEssay').textContent = state.rhoDigEssay.toFixed(2);
       $('valRhoVP2').textContent = state.rhoVP2.toFixed(2);
+      const fmtPolar = g => g <= 1e-6 ? '0.0 (Off)' : `${g.toFixed(1)} SD${g >= 2.3 ? ' (Bimodal)' : ' (Skewed)'}`;
+      const fmtPrepShare = (w, g) => g <= 1e-6 ? `${Math.round(w)}% (inactive)` : `${Math.round(w)}% / ${Math.round(100 - w)}%`;
+      $('valEukPolar').textContent = fmtPolar(state.eukPolar);
+      $('valEukPrepShare').textContent = fmtPrepShare(state.eukPrepShare, state.eukPolar);
+      $('valDigPolar').textContent = fmtPolar(state.digPolar);
+      $('valDigPrepShare').textContent = fmtPrepShare(state.digPrepShare, state.digPolar);
 
       const psdEl = $('psdStatusText');
       if (sim.matrixAdjusted) {
@@ -5821,6 +6124,10 @@
     bindStateSlider('slRhoEukEssay', 'rhoEukEssay');
     bindStateSlider('slRhoDigEssay', 'rhoDigEssay');
     bindStateSlider('slRhoVP2', 'rhoVP2');
+    bindStateSlider('slEukPolar', 'eukPolar');
+    bindStateSlider('slEukPrepShare', 'eukPrepShare', true);
+    bindStateSlider('slDigPolar', 'digPolar');
+    bindStateSlider('slDigPrepShare', 'digPrepShare', true);
 
     // Bidirectional Joint Pass Rate Slider
     $('slPassRate').addEventListener('input', e => {
@@ -6108,8 +6415,32 @@
       slRhoVP2: {
         title: 'Verbal ↔ Part 2 Latent Coupling (ρ_V,P2)',
         what: 'Latent correlation between Part 1 Verbal Reasoning ability (Language 1) and all three Part 2 tests (Language 2).',
-        influences: 'Both Part 2 cutoffs (higher coupling means top Verbal scorers also excel in Part 2, pushing cutoffs higher) and the gap between Sitters Conditional RL Odds and Sitters RL Odds (No P1 Corr).',
+        influences: 'Both Part 2 cutoffs (higher coupling means top Verbal scorers also excel in Part 2, pushing cutoffs higher) and the gap between Sitters Conditional RL Odds and Sitters RL Odds (No P1 Corr). Preserved via Stein’s-Lemma κ compensation even when Pool Polarization is turned on.',
         reasonable: '0.30 – 0.55 (baseline 0.45). General cognitive ability and study discipline connect Part 1 and Part 2, but switching to Language 2 plus heavy Part 2-specific preparation keeps coupling moderate. Below 0.20 treats Part 1 as nearly uninformative for Part 2; above 0.65 lets top Verbal scorers dominate Part 2 almost automatically.'
+      },
+      slEukPolar: {
+        title: 'EU Knowledge Pool Polarization (Gap g_EUK)',
+        what: 'Splits the Part 2 sitter pool into two latent EU Knowledge subgroups (casual/under-prepared vs. prepared specialists) measured in within-group SDs, linked to Verbal and other tests via a Gaussian copula.',
+        influences: 'At 0.0, latent ability is a standard bell curve (identical to default). Above ~2.3, EUK develops a casual lower hump plus a prepared-minority upper peak while keeping σ_b = 0.75 hard-item drop-off at 29–30/30 and preserving ρ_V,P2.',
+        reasonable: '0.0 (standard bell curve) or 2.5–3.8 to model institutional specialists alongside casual sitters.'
+      },
+      slEukPrepShare: {
+        title: 'EU Knowledge Prepared Share (w_EUK)',
+        what: 'Percentage of active Part 2 sitters belonging to the upper (prepared / specialist) EU Knowledge group when Polarization > 0.',
+        influences: 'Lower shares (20–35%) concentrate the casual majority in the lower hump and place a smaller specialist cohort in the upper peak. Has no effect while Gap g_EUK = 0.0.',
+        reasonable: '20%–40% if prepared specialists are a minority of Part 2 sitters.'
+      },
+      slDigPolar: {
+        title: 'Digital Skills Pool Polarization (Gap g_Dig)',
+        what: 'Splits Part 2 sitters into two latent Digital Skills subgroups (casual/generalists vs. prepared/technical sitters) measured in within-group SDs, linked via a Gaussian copula.',
+        influences: 'At 0.0, latent ability is a standard bell curve (identical to default). Higher values create a two-group Digital Skills distribution while preserving hard-item top drop-off and ρ_V,P2.',
+        reasonable: '0.0 (standard bell curve) or 2.0–3.5 if you expect a sharp specialist/generalist split.'
+      },
+      slDigPrepShare: {
+        title: 'Digital Skills Prepared Share (w_Dig)',
+        what: 'Percentage of active Part 2 sitters belonging to the upper (prepared / technical) Digital Skills group when Polarization > 0.',
+        influences: 'Controls the relative size of the upper vs. lower Digital Skills subgroup. Has no effect while Gap g_Dig = 0.0.',
+        reasonable: '25%–50% depending on how broad digital proficiency is in the pool.'
       },
 
       // Section 3 Table columns

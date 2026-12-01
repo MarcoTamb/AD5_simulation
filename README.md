@@ -387,6 +387,8 @@ https://marcotamb.github.io/AD5_simulation/?vm=11.5&nm=9.8&at=41&em=14.3
 | `at` | Part 2 Attrition (%) | `0–60` | `ref` | EUK ↔ EUFTE ($`\rho_{\text{EUK},E}^\theta`$) | `0.00–0.85` |
 | `rns` | No-Show ↔ Verbal ($`\rho_{\text{NS},V}`$) | `-0.80–0.00` | `rdf` | Digital ↔ EUFTE ($`\rho_{\text{Dig},E}^\theta`$) | `0.00–0.85` |
 | `em` | EUK Mean ($`\mu_{\text{EUK}}`$) | `10.0–25.0` | `rvp` | Verbal ↔ Part 2 ($`\rho_{V,\text{P2}}^\theta`$) | `0.00–0.75` |
+| `ep` | EUK Pool Polarization Gap ($`g_{\text{EUK}}`$) | `0.0–4.5` | `ew` | EUK Prepared Share ($`w_{\text{EUK}}`$) | `10–90%` |
+| `dp` | Digital Pool Polarization Gap ($`g_{\text{Dig}}`$) | `0.0–4.5` | `dw` | Digital Prepared Share ($`w_{\text{Dig}}`$) | `10–90%` |
 | `es` | EUK SD ($`\sigma_{\text{EUK}}`$) | `2.5–10.0` | | | |
 
 Links work with either query parameters (`?vm=...`) or hash parameters (`#vm=...`), and out-of-range or malformed values are safely clamped or ignored.
@@ -530,7 +532,7 @@ Inside `<script id="app-ui">`:
 
 ## Automated Verification & Test Suite
 
-Run `npm test` to execute all **21 tests** in [`src/simulation/ad5Engine.test.ts`](./src/simulation/ad5Engine.test.ts). The suite extracts `<script id="irt-engine">` directly from `index.html`, runs it inside a Node.js `vm` context, and verifies:
+Run `npm test` to execute all **22 tests** in [`src/simulation/ad5Engine.test.ts`](./src/simulation/ad5Engine.test.ts). The suite extracts `<script id="irt-engine">` directly from `index.html`, runs it inside a Node.js `vm` context, and verifies:
 
 - Official EPSO constants and exact Preliminary/Final scoring equations.
 - 3PL IRT moment matching, SD feasibility clamping, automatic high-SD $`\sigma_b`$ relief valve, accurate `sdMax` reporting, and extreme low-$`a`$ bracket handling (`solveBBarForMean`).

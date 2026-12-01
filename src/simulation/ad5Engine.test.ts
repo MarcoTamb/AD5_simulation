@@ -24,6 +24,21 @@ interface EnginePreset {
   rhoEukEssay: number;
   rhoDigEssay: number;
   rhoVP2: number;
+  eukPolar: number;
+  eukPrepShare: number;
+  digPolar: number;
+  digPrepShare: number;
+}
+
+interface LatentMixtureInfo {
+  active: boolean;
+  key?: string;
+  w: number;
+  g: number;
+  mu0: number;
+  mu1: number;
+  sw: number;
+  kappa: number;
 }
 
 interface Calibrated3PL {
@@ -66,6 +81,14 @@ interface SimulationResult {
     essay: Array<{ score: number; sitters: number; marked: number }>;
   };
   matrixAdjusted: boolean;
+  mixtures: {
+    euk: LatentMixtureInfo;
+    dig: LatentMixtureInfo;
+  };
+  realizedCorrVP2: {
+    euk: number;
+    dig: number;
+  };
   prelimCutoff: number;
   finalCutoff: number;
   prelimUndersubscribed: boolean;
@@ -156,7 +179,9 @@ interface AD5EngineApi {
   calcPrelimScore: (v: number, euk: number, dig: number) => number;
   calcFinalScore: (v: number, euk: number, dig: number, essay: number) => number;
   normCdf: (z: number) => number;
-  calibrate3PL: (key: string, mean: number, sd: number, passMark: number) => Calibrated3PL;
+  buildLatentMixture: (prepSharePct: number, gap: number) => LatentMixtureInfo;
+  mapNormalToMixture: (z: number, mix: LatentMixtureInfo) => number;
+  calibrate3PL: (key: string, mean: number, sd: number, passMark: number, mix?: LatentMixtureInfo) => Calibrated3PL;
   computePart1Exact: (
     vCal: Calibrated3PL,
     naCal: Calibrated3PL,
@@ -290,7 +315,7 @@ test('Baseline simulation produces realistic ~42.5% Part 1 pass rate, attenuated
 
 test('All Part 1 and Part 2 presets hit calibrated pass-rate regimes, scopes, PSD compliance, and cutoff ordering', () => {
   assert.deepEqual([...E.PART1_KEYS], ['vMean', 'vSd', 'naMean', 'naSd', 'rhoVN']);
-  assert.equal(E.PART2_KEYS.length, 12);
+  assert.equal(E.PART2_KEYS.length, 16);
 
   const baseSim = E.runSimulation(E.PRESETS.baseline);
   const vEasierSim = E.runSimulation(E.PRESETS.jppVerbalEasier);
@@ -1059,6 +1084,97 @@ test('High-SD automatic sigmaB relief valve unlocks wider SDs cleanly, clamps on
     `Expected Part 2 EUK pool SD near 9.0, got ${simHighEuk.part2PoolStats.eukSd}`
   );
 });
+
+test('Gaussian-copula two-group mixture polarization defaults to 0 across presets, preserves Verbal correlation via kappa compensation, and yields bimodal shape with top drop-off', () => {
+  // 1. All built-in presets default to zero polarization
+  for (const [key, preset] of Object.entries(E.PRESETS)) {
+    assert.equal(preset.eukPolar, 0.0, `Expected ${key}.eukPolar === 0`);
+    assert.equal(preset.digPolar, 0.0, `Expected ${key}.digPolar === 0`);
+  }
+
+  // 2. Exact identity at polarization = 0 (regardless of prepShare)
+  const baseSim = E.runSimulation(E.PRESETS.baseline);
+  const zeroPolarDiffShare = E.runSimulation({
+    ...E.PRESETS.baseline,
+    eukPolar: 0.0,
+    eukPrepShare: 70,
+    digPolar: 0.0,
+    digPrepShare: 15
+  });
+  assert.equal(baseSim.mixtures.euk.active, false);
+  assert.equal(baseSim.mixtures.dig.active, false);
+  assert.equal(baseSim.mixtures.euk.kappa, 1.0);
+  assert.equal(zeroPolarDiffShare.prelimCutoff, baseSim.prelimCutoff);
+  assert.equal(zeroPolarDiffShare.finalCutoff, baseSim.finalCutoff);
+  assert.equal(zeroPolarDiffShare.realizedCorrVP2.euk, baseSim.realizedCorrVP2.euk);
+  assert.equal(zeroPolarDiffShare.realizedCorrVP2.dig, baseSim.realizedCorrVP2.dig);
+
+  // 3. Active EUK + Digital polarization preserves Mean/SD targets, keeps sigmaB=0.75, and preserves Verbal correlation via kappa compensation
+  const polarParams = {
+    ...E.PRESETS.highVarEuk,
+    eukPolar: 3.5,
+    eukPrepShare: 30,
+    digPolar: 3.0,
+    digPrepShare: 35
+  };
+  const polarSim = E.runSimulation(polarParams);
+  assert.equal(polarSim.mixtures.euk.active, true);
+  assert.equal(polarSim.mixtures.dig.active, true);
+  assert.ok(polarSim.mixtures.euk.kappa > 0.90 && polarSim.mixtures.euk.kappa < 1.0);
+  assert.ok(polarSim.mixtures.dig.kappa > 0.90 && polarSim.mixtures.dig.kappa < 1.0);
+
+  // Mean and SD on the active Part 2 sitter pool stay tightly calibrated to sliders
+  assert.ok(
+    Math.abs(polarSim.part2PoolStats.eukMean - 14.5) < 0.25,
+    `Expected polarized EUK mean ~14.5, got ${polarSim.part2PoolStats.eukMean}`
+  );
+  assert.ok(
+    Math.abs(polarSim.part2PoolStats.eukSd - 7.0) < 0.25,
+    `Expected polarized EUK SD ~7.0, got ${polarSim.part2PoolStats.eukSd}`
+  );
+  assert.ok(
+    Math.abs(polarSim.part2PoolStats.digMean - 25.8) < 0.30,
+    `Expected polarized Dig mean ~25.8, got ${polarSim.part2PoolStats.digMean}`
+  );
+  assert.ok(
+    Math.abs(polarSim.part2PoolStats.digSd - 6.5) < 0.30,
+    `Expected polarized Dig SD ~6.5, got ${polarSim.part2PoolStats.digSd}`
+  );
+
+  // Realized latent correlation with Verbal matches rhoVP2 (0.45) tightly thanks to kappa compensation
+  assert.ok(
+    Math.abs(polarSim.realizedCorrVP2.euk - polarParams.rhoVP2) < 0.025,
+    `Expected realized Corr(thV, thEuk) near ${polarParams.rhoVP2}, got ${polarSim.realizedCorrVP2.euk}`
+  );
+  assert.ok(
+    Math.abs(polarSim.realizedCorrVP2.dig - polarParams.rhoVP2) < 0.025,
+    `Expected realized Corr(thV, thDig) near ${polarParams.rhoVP2}, got ${polarSim.realizedCorrVP2.dig}`
+  );
+
+  // RL total still conserves ~1,490 across Verbal 10..20 (verifying per-Verbal conditional loop uses the same mixture)
+  const rlSum = polarSim.verbalBreakdown.reduce((acc, row) => acc + row.estInReserveList, 0);
+  assert.ok(Math.abs(rlSum - 1490) < 60, `Expected RL sum near 1,490 under polarization, got ${rlSum}`);
+
+  // 4. Bimodal EUK score profile: lower casual peak (~8-11), middle valley (~16-20), upper specialist peak (~23-27), AND top drop-off at 30/30
+  const eukBars = polarSim.part2SubCharts.euk;
+  const lowPeak = Math.max(eukBars[8].sitters, eukBars[9].sitters, eukBars[10].sitters, eukBars[11].sitters);
+  const midValley = Math.min(eukBars[16].sitters, eukBars[17].sitters, eukBars[18].sitters, eukBars[19].sitters);
+  const upperPeak = Math.max(eukBars[23].sitters, eukBars[24].sitters, eukBars[25].sitters, eukBars[26].sitters, eukBars[27].sitters);
+  const score30 = eukBars[30].sitters;
+  assert.ok(lowPeak > midValley * 1.5, `Expected casual lower peak (${lowPeak}) above middle valley (${midValley})`);
+  assert.ok(upperPeak > midValley * 1.15, `Expected prepared upper peak (${upperPeak}) above middle valley (${midValley})`);
+  assert.ok(score30 < upperPeak * 0.75, `Expected top drop-off at 30/30 (${score30}) below upper peak (${upperPeak})`);
+
+  // 5. Compact URL sharing round-trips ep/ew/dp/dw cleanly
+  const qs = E.encodeScenarioParams(polarParams);
+  assert.ok(qs.includes('ep=3.5') && qs.includes('dp=3') && qs.includes('dw=35'), `Expected polarization params in query: ${qs}`);
+  const decoded = E.decodeScenarioParams(qs);
+  assert.equal(decoded.params.eukPolar, 3.5);
+  assert.equal(decoded.params.eukPrepShare, 30);
+  assert.equal(decoded.params.digPolar, 3.0);
+  assert.equal(decoded.params.digPrepShare, 35);
+});
+
 
 
 
