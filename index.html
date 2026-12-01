@@ -1803,7 +1803,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">EPSO AD5 2026 Simulator</a>
+      <a href="#top" id="brandReset" class="brand" title="Reset all sliders to default baseline">EPSO AD5 2026 Simulator</a>
       <nav class="topnav" aria-label="Primary sections">
         <a href="#part1">Part 1 Reasoning</a>
         <a href="#part2">Part 2 Ranking</a>
@@ -1836,7 +1836,7 @@
       <div class="presets-stack">
         <div class="presets-row" role="group" aria-label="Part 1 Scenario presets">
           <span class="presets-label">Part 1 Scenarios:</span>
-          <button type="button" class="preset-btn active" data-preset="baseline" title="Resets Part 1 &amp; Part 2 to baseline: ~42.6% joint pass (equal ~60% Verbal &amp; Num+Abs pass rates, σ = 3.4) with 32% Part 2 attrition (ρ = −0.36)">Baseline (JPP, same weighting)</button>
+          <button type="button" class="preset-btn active" data-preset="baseline" title="Part 1 only: ~42.6% joint pass (equal ~60% Verbal &amp; Num+Abs pass rates, σ = 3.4, ρ = 0.65)">Baseline (JPP, same weighting)</button>
           <button type="button" class="preset-btn" data-preset="jppVerbalEasier" title="Part 1 only: ~42.8% joint pass with easier Verbal (~71% pass) and tougher Num+Abs (~52% pass)">JPP rate &amp; Verbal easier</button>
           <button type="button" class="preset-btn" data-preset="jppNaEasier" title="Part 1 only: ~42.4% joint pass with tougher Verbal (~51% pass) and easier Num+Abs (~71% pass)">JPP rate &amp; NA easier</button>
           <button type="button" class="preset-btn" data-preset="lowPassRate" title="Part 1 only: ~33.2% joint pass rate (equal ~51–52% Verbal &amp; Num+Abs pass rates, ρ = 0.62)">Low pass rate</button>
@@ -2615,7 +2615,7 @@
     const PRESETS = Object.freeze({
       baseline: Object.freeze(Object.assign({
         name: 'Baseline (JPP, same weighting)',
-        scope: 'all'
+        scope: 'part1'
       }, DEFAULT_PART1, DEFAULT_PART2)),
       jppVerbalEasier: Object.freeze(Object.assign({
         name: 'JPP rate & Verbal easier',
@@ -5499,7 +5499,8 @@
     const C = E.CONSTANTS;
 
     const state = Object.assign({}, E.PRESETS.baseline);
-    const personal = { v: 16, euk: 23, dig: 30, essay: 6.5 };
+    const DEFAULT_PERSONAL = Object.freeze({ v: 16, euk: 23, dig: 30, essay: 6.5 });
+    const personal = Object.assign({}, DEFAULT_PERSONAL);
     let activePart1Preset = 'baseline';
     let activePart2Preset = 'part2Baseline';
     let part2Stage = 'prelim'; // 'prelim' | 'final'
@@ -5566,7 +5567,7 @@
         const p = E.PRESETS[key];
         const isActive = p && (
           (p.scope === 'part2' && key === activePart2Preset) ||
-          ((p.scope === 'all' || p.scope === 'part1') && key === activePart1Preset)
+          (p.scope === 'part1' && key === activePart1Preset)
         );
         btn.classList.toggle('active', Boolean(isActive));
       });
@@ -5599,7 +5600,7 @@
     let kpiSensCache = null;
     let urlSyncTimer = null;
 
-    function syncUrlBarNow() {
+    function syncUrlBarNow(clearHash = false) {
       if (urlSyncTimer) {
         clearTimeout(urlSyncTimer);
         urlSyncTimer = null;
@@ -5607,7 +5608,7 @@
       try {
         const qs = E.encodeScenarioParams(state);
         const rawHash = window.location.hash || '';
-        const cleanHash = rawHash.includes('=') ? '' : rawHash;
+        const cleanHash = (clearHash || rawHash.includes('=')) ? '' : rawHash;
         const nextUrl = window.location.pathname + (qs ? `?${qs}` : '') + cleanHash;
         const currUrl = window.location.pathname + (window.location.search || '') + rawHash;
         if (nextUrl !== currUrl) {
@@ -6837,17 +6838,26 @@
     $('btnAnchorPre').addEventListener('click', () => setPart2Anchor('preselection'));
 
     // Scoped Presets & Full Baseline Reset
+    function resetAllSliders() {
+      const base = E.PRESETS.baseline;
+      E.PART1_KEYS.forEach(k => { state[k] = base[k]; });
+      E.PART2_KEYS.forEach(k => { state[k] = base[k]; });
+      state.p2Anchor = base.p2Anchor || 'active';
+      Object.assign(personal, DEFAULT_PERSONAL);
+      activePart1Preset = 'baseline';
+      activePart2Preset = 'part2Baseline';
+      passRateClampNote = '';
+      syncControlsFromState();
+      syncPersonalInputs();
+      syncPresetButtons();
+      syncUrlBarNow(true);
+      scheduleUpdate();
+    }
+
     function applyPreset(key) {
       const p = E.PRESETS[key];
       if (!p) return;
-      if (p.scope === 'all') {
-        E.PART1_KEYS.forEach(k => { state[k] = p[k]; });
-        E.PART2_KEYS.forEach(k => { state[k] = p[k]; });
-        state.p2Anchor = p.p2Anchor || 'active';
-        activePart1Preset = 'baseline';
-        activePart2Preset = 'part2Baseline';
-        passRateClampNote = '';
-      } else if (p.scope === 'part1') {
+      if (p.scope === 'part1') {
         E.PART1_KEYS.forEach(k => { state[k] = p[k]; });
         activePart1Preset = key;
         passRateClampNote = '';
@@ -6864,6 +6874,15 @@
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
     });
+
+    const brandResetEl = $('brandReset');
+    if (brandResetEl) {
+      brandResetEl.addEventListener('click', e => {
+        e.preventDefault();
+        resetAllSliders();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     // Odds Table row click -> load Verbal into Personal Score Tester
     function selectVerbalFromTable(v) {

@@ -101,7 +101,7 @@ Computed for candidates whose essay was marked (Top `2,235`) AND who pass the es
 Presets are split into **Part 1** and **Part 2** scopes so you can combine them freely.
 
 ### Part 1 Scenarios
-All Part 1 presets use equal Verbal and Num+Abs standard deviations ($`\sigma_V = \sigma_{\text{NA}} = 3.4`$). Clicking **Baseline (JPP, same weighting)** resets both Part 1 and Part 2 to the default baseline.
+All Part 1 presets use equal Verbal and Num+Abs standard deviations ($`\sigma_V = \sigma_{\text{NA}} = 3.4`$) and update Part 1 only without altering Part 2. Click **EPSO AD5 2026 Simulator** in the top navigation bar at any time to reset all sliders to the default baseline.
 
 | Preset | $`\mu_V`$ | $`\mu_{\text{NA}}`$ | $`\sigma_V = \sigma_{\text{NA}}`$ | $`\rho_{VN}^\theta`$ | Approx. Part 1 Pass Rate | What It Represents |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |

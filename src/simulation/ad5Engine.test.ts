@@ -323,7 +323,7 @@ test('3PL IRT calibration matches target mean/SD and clamps infeasible SDs clean
 test('Baseline simulation produces realistic ~42.5% Part 1 pass rate, attenuated r_obs, exact PSD matrix, and monotonic RL odds', () => {
   assert.equal(E.PRESETS.baseline.attrition, 32);
   assert.equal(E.PRESETS.baseline.rhoNoShowV, -0.36);
-  assert.equal(E.PRESETS.baseline.scope, 'all');
+  assert.equal(E.PRESETS.baseline.scope, 'part1');
   const sim = E.runSimulation(E.PRESETS.baseline);
 
   // Naturally positive-definite 5x5 correlation matrix
@@ -383,6 +383,7 @@ test('All Part 1 and Part 2 presets hit calibrated pass-rate regimes, scopes, PS
   }
 
   // Scopes & natural PSD
+  assert.equal(E.PRESETS.baseline.scope, 'part1');
   assert.equal(E.PRESETS.jppVerbalEasier.scope, 'part1');
   assert.equal(E.PRESETS.jppNaEasier.scope, 'part1');
   assert.equal(E.PRESETS.lowPassRate.scope, 'part1');
