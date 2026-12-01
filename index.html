@@ -746,6 +746,12 @@
       gap: 6px;
     }
 
+    .adv-subhead:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
     .adv-subhead-title {
       font-size: 12.5px;
       font-weight: 700;
@@ -774,31 +780,6 @@
     .psd-adjusted {
       color: var(--amber);
       font-weight: 600;
-    }
-
-    .anchor-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .anchor-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .realized-sitter-note {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--emerald);
-      margin-top: 2px;
     }
 
     /* Chart Blocks */
@@ -2073,7 +2054,6 @@
               </span>
               <span class="reliability-inline" id="irtParamsEUK"><span data-tip="irtA" tabindex="0">a = <span id="irtAEUK">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBEUK">—</span></span><span id="irtGWrapEUK" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGEUK">—</span></span></span><span id="irtSbWrapEUK" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbEUK">—</span></span></span></span>
             </div>
-            <div class="realized-sitter-note" id="realizedEukNote" hidden></div>
           </div>
           <div class="mini-chart-block">
             <div class="mini-chart-head">
@@ -2116,7 +2096,6 @@
               </span>
               <span class="reliability-inline" id="irtParamsDig"><span data-tip="irtA" tabindex="0">a = <span id="irtADig">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBDig">—</span></span><span id="irtGWrapDig" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGDig">—</span></span></span><span id="irtSbWrapDig" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbDig">—</span></span></span></span>
             </div>
-            <div class="realized-sitter-note" id="realizedDigNote" hidden></div>
           </div>
           <div class="mini-chart-block">
             <div class="mini-chart-head">
@@ -2156,7 +2135,6 @@
               <span id="clampEssaySd" class="clamp-note"></span>
               <span class="reliability-inline" id="markedEssayMean">Top 2,235 marked mean: —</span>
             </div>
-            <div class="realized-sitter-note" id="realizedEssayNote" hidden></div>
           </div>
           <div class="mini-chart-block">
             <div class="mini-chart-head">
@@ -2184,53 +2162,8 @@
       </div>
 
       <details class="accordion" id="accPart2">
-        <summary>Part 2 Advanced: Pool Anchoring, Latent Correlations &amp; Pool Polarization</summary>
+        <summary>Part 2 Advanced: Pool Polarization &amp; Latent Correlations</summary>
         <div class="accordion-body">
-          <div class="anchor-row">
-            <div class="anchor-meta">
-              <span class="adv-subhead-title" data-tip="p2Anchor" tabindex="0">Part 2 Pool Anchoring</span>
-              <span class="adv-subhead-note" id="anchorModeNote">Sliders pin active Part 2 sitter moments (exact PIT); switch to Pre-Selection for comparative statics.</span>
-            </div>
-            <div class="segmented" role="tablist" aria-label="Part 2 Pool Anchoring mode">
-              <button type="button" class="seg-btn active" id="btnAnchorActive" role="tab" aria-selected="true">Active Part 2 Sitters (Fixed Sliders)</button>
-              <button type="button" class="seg-btn" id="btnAnchorPre" role="tab" aria-selected="false">Pre-Selection Pool (Selection-Adjusted)</button>
-            </div>
-          </div>
-
-          <div class="corr-grid">
-            <div class="control-block">
-              <div class="control-header">
-                <label for="slRhoEukDig" class="control-label">EU Knowledge ↔ Digital Skills (ρ<sub>EUK,Dig</sub><sup>θ</sup>)</label>
-                <span class="control-val" id="valRhoEukDig">0.45</span>
-              </div>
-              <input type="range" id="slRhoEukDig" min="0.00" max="0.85" step="0.01" value="0.45" />
-            </div>
-
-            <div class="control-block">
-              <div class="control-header">
-                <label for="slRhoEukEssay" class="control-label">EU Knowledge ↔ EUFTE Essay (ρ<sub>EUK,E</sub><sup>θ</sup>)</label>
-                <span class="control-val" id="valRhoEukEssay">0.42</span>
-              </div>
-              <input type="range" id="slRhoEukEssay" min="0.00" max="0.85" step="0.01" value="0.42" />
-            </div>
-
-            <div class="control-block">
-              <div class="control-header">
-                <label for="slRhoDigEssay" class="control-label">Digital Skills ↔ EUFTE Essay (ρ<sub>Dig,E</sub><sup>θ</sup>)</label>
-                <span class="control-val" id="valRhoDigEssay">0.28</span>
-              </div>
-              <input type="range" id="slRhoDigEssay" min="0.00" max="0.85" step="0.01" value="0.28" />
-            </div>
-
-            <div class="control-block">
-              <div class="control-header">
-                <label for="slRhoVP2" class="control-label">Verbal ↔ Part 2 Latent Coupling (ρ<sub>V,P2</sub><sup>θ</sup>)</label>
-                <span class="control-val" id="valRhoVP2">0.45</span>
-              </div>
-              <input type="range" id="slRhoVP2" min="0.00" max="0.75" step="0.01" value="0.45" />
-            </div>
-          </div>
-
           <div class="adv-subhead">
             <span class="adv-subhead-title">Pool Polarization (Two-Group Mixture via Gaussian Copula)</span>
             <span class="adv-subhead-note">0.0 = standard bell curve · exact 6-term Hermite copula preserves correlations &amp; top drop-off</span>
@@ -2267,6 +2200,45 @@
                 <span class="control-val" id="valDigPrepShare">30% (inactive)</span>
               </div>
               <input type="range" id="slDigPrepShare" min="10" max="90" step="5" value="30" />
+            </div>
+          </div>
+
+          <div class="adv-subhead">
+            <span class="adv-subhead-title">Latent Correlations (5×5 Gaussian-Copula Matrix)</span>
+            <span class="adv-subhead-note">Active Part 2 Sitters (exact PIT) · Differentiated Verbal coupling: Essay 1.12× · EUK 1.00× · Digital 0.80× + Num+Abs → Digital</span>
+          </div>
+
+          <div class="corr-grid">
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slRhoEukDig" class="control-label">EU Knowledge ↔ Digital Skills (ρ<sub>EUK,Dig</sub><sup>θ</sup>)</label>
+                <span class="control-val" id="valRhoEukDig">0.45</span>
+              </div>
+              <input type="range" id="slRhoEukDig" min="0.00" max="0.85" step="0.01" value="0.45" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slRhoEukEssay" class="control-label">EU Knowledge ↔ EUFTE Essay (ρ<sub>EUK,E</sub><sup>θ</sup>)</label>
+                <span class="control-val" id="valRhoEukEssay">0.42</span>
+              </div>
+              <input type="range" id="slRhoEukEssay" min="0.00" max="0.85" step="0.01" value="0.42" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slRhoDigEssay" class="control-label">Digital Skills ↔ EUFTE Essay (ρ<sub>Dig,E</sub><sup>θ</sup>)</label>
+                <span class="control-val" id="valRhoDigEssay">0.28</span>
+              </div>
+              <input type="range" id="slRhoDigEssay" min="0.00" max="0.85" step="0.01" value="0.28" />
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slRhoVP2" class="control-label">Verbal ↔ Part 2 Latent Coupling (ρ<sub>V,P2</sub><sup>θ</sup>)</label>
+                <span class="control-val" id="valRhoVP2">0.45</span>
+              </div>
+              <input type="range" id="slRhoVP2" min="0.00" max="0.75" step="0.01" value="0.45" />
             </div>
           </div>
 
@@ -2468,15 +2440,10 @@
         </details>
 
         <details class="doc-item">
-          <summary>3. 5×5 Latent Matrix, Exact PIT, Hermite Copula Inversion, Pool Anchoring &amp; EPSO Ex Aequo</summary>
+          <summary>3. 5×5 Latent Matrix, Exact PIT, Hermite Copula Inversion &amp; EPSO Ex Aequo</summary>
           <div class="doc-content">
             <p>Observed test scores contain measurement error, so observed correlations are strictly lower than underlying latent correlations (r<sub>obs</sub> ≈ ρ<sub>θ</sub> · √(α<sub>1</sub> · α<sub>2</sub>)). Part 1 pass rates and Verbal distributions are solved deterministically on a unified <strong>101 × 61 midpoint grid</strong> over [−4.2, +4.2] (<code>computePart1Exact</code>), shared identically by Part 2 sampling and per-Verbal Bayesian posteriors so the sum of Est. in Reserve List tracks the simulated Reserve List total cleanly.</p>
-            <p>Verbal-correlated Part 2 attrition uses a probit liability L = ρ<sub>NS,V</sub>·Z<sub>V</sub> + √(1 − ρ<sub>NS,V</sub><sup>2</sup>)·ε calibrated via exact bisection so the passer-weighted no-show rate equals your slider. Part 2 traits are then generated via a <strong>5×5 Gaussian-copula correlation matrix</strong> over (θ<sub>V</sub>, θ<sub>NA</sub>, Z<sub>EUK</sub>, Z<sub>Dig</sub>, θ<sub>E</sub>) with differentiated Verbal couplings scaled from ρ<sub>V,P2</sub><sup>θ</sup>—strongest for EUFTE Essay (1.12×, capped at 0.85), baseline for EU Knowledge (1.00×), and lighter for Digital Skills (0.80×) alongside a direct partial θ<sub>NA</sub> → Digital loading. When optional two-group Pool Polarization mixtures are enabled (such as in the <em>High-Variance EU Knowledge</em> preset, g = 3.0, w = 30%), the engine precomputes 6 probabilists' Hermite coefficients per mixture and runs exact <strong>6-term Hermite copula inversion</strong> (<code>invertCopulaCorr</code>) so bivariate Pearson correlations remain accurate without overshooting or premature PSD projection.</p>
-            <p>Inside <strong>Part 2 Advanced</strong>, you can switch between two <strong>Part 2 Pool Anchoring</strong> modes:</p>
-            <ul>
-              <li><strong>Active Part 2 Sitters (Fixed Sliders — default):</strong> Applies an exact <strong>Probability Integral Transform (PIT)</strong> z<sub>V</sub> = Φ<sup>−1</sup>(F<sub>sitter</sub>(θ<sub>V</sub>)) to map the skewed post-selection active sitter Verbal trait onto an exact N(0, 1) rank-normal before Cholesky multiplication, keeping realized Part 2 sitter means and SDs pinned directly to your sliders.</li>
-              <li><strong>Pre-Selection Pool (Selection-Adjusted):</strong> Calibrates Part 2 traits on the unselected Part 1 sitter pool (θ<sub>V</sub>, θ<sub>NA</sub>) ~ N(0, 1) and feeds the exact post-selection draws (θ<sub>V</sub>, Z<sub>1</sub> | X<sub>V</sub> &ge; 10, X<sub>NA</sub> &ge; 10, Attended) through the 5×5 Cholesky factor. Increasing selective attrition or tightening Part 1 therefore organically lifts realized active Part 2 sitter means (displayed beneath each Part 2 slider) without paradoxically penalizing a fixed high-Verbal candidate's expected Part 2 score.</li>
-            </ul>
+            <p>Verbal-correlated Part 2 attrition uses a probit liability L = ρ<sub>NS,V</sub>·Z<sub>V</sub> + √(1 − ρ<sub>NS,V</sub><sup>2</sup>)·ε calibrated via exact bisection so the passer-weighted no-show rate equals your slider. Part 2 traits are anchored to the <strong>active Part 2 sitter pool</strong> via an exact <strong>Probability Integral Transform (PIT)</strong> z<sub>V</sub> = Φ<sup>−1</sup>(F<sub>sitter</sub>(θ<sub>V</sub>)) that maps the skewed post-selection active sitter Verbal trait onto an exact N(0, 1) rank-normal before multiplication by the <strong>5×5 Gaussian-copula Cholesky factor</strong> over (θ<sub>V</sub>, θ<sub>NA</sub>, Z<sub>EUK</sub>, Z<sub>Dig</sub>, θ<sub>E</sub>), keeping realized Part 2 sitter means and SDs pinned directly to your sliders. Verbal couplings scale proportionally from ρ<sub>V,P2</sub><sup>θ</sup>—strongest for EUFTE Essay (1.12×, capped at 0.85), baseline for EU Knowledge (1.00×), and lighter for Digital Skills (0.80×) alongside a direct partial θ<sub>NA</sub> → Digital loading. When optional two-group Pool Polarization mixtures are enabled (such as in the <em>High-Variance EU Knowledge</em> preset, g = 3.0, w = 30%), the engine precomputes 6 probabilists' Hermite coefficients per mixture and runs exact <strong>6-term Hermite copula inversion</strong> (<code>invertCopulaCorr</code>) so bivariate Pearson correlations remain accurate without overshooting or premature PSD projection.</p>
             <p>Cutoff estimation uses <strong>40,000 Latin-Hypercube CRN draws</strong>, while Section 3 per-Verbal odds reuse a single <strong>shared 6,000-draw 6D Halton QMC CRN bank</strong> across Verbal 10–20 with Rao-Blackwellized essays for smooth monotonicity even at 10–12/20. Both the Top 2,235 Preliminary gate and Top 1,490 Final cutoff apply EPSO's <strong>ex aequo</strong> tie rule: every eligible candidate scoring &ge; cutoff is admitted, and expanded ex aequo totals are surfaced in the KPI strip whenever ties occur.</p>
           </div>
         </details>
@@ -4466,30 +4433,8 @@
       return Math.min(1.0 - 1e-7, Math.max(1e-7, u));
     }
 
-    // Sample Z_1 from exact conditional CDF F(Z_1 | theta_V, X_NA >= 10) interpolated across THETA_GRID
-    function sampleCondZ1(condZ1Cdf, thV, u) {
-      const { idx, frac } = gridPosition(thV);
-      const off0 = idx * Z1_GRID_N;
-      const off1 = (idx + 1) * Z1_GRID_N;
-      const omf = 1.0 - frac;
-      let lo = 0;
-      let hi = Z1_GRID_N - 1;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        const cMid = condZ1Cdf[off0 + mid] * omf + condZ1Cdf[off1 + mid] * frac;
-        if (cMid < u) lo = mid + 1;
-        else hi = mid;
-      }
-      const cPrev = lo === 0 ? 0 : (condZ1Cdf[off0 + lo - 1] * omf + condZ1Cdf[off1 + lo - 1] * frac);
-      const cCurr = condZ1Cdf[off0 + lo] * omf + condZ1Cdf[off1 + lo] * frac;
-      const f = (cCurr - cPrev) > 1e-12 ? (u - cPrev) / (cCurr - cPrev) : 0.5;
-      return Z1_GRID[lo] + (f - 0.5) * Z1_STEP;
-    }
-
     // Reusable buffers for active Part 2 sitter simulation, sorting & histograms
     const mainVScores = new Uint8Array(CRN.main.N);
-    const mainThV = new Float64Array(CRN.main.N);
-    const mainZ1 = new Float64Array(CRN.main.N);
     const mainPrelimScores = new Float64Array(CRN.main.N);
     const mainFinalScores = new Float64Array(CRN.main.N);
     const mainEligibleMask = new Uint8Array(CRN.main.N);
@@ -4497,14 +4442,12 @@
     const mainDigScores = new Uint8Array(CRN.main.N);
     const mainEssayScores = new Float64Array(CRN.main.N);
     const mainEssayMuCond = new Float64Array(CRN.main.N);
-    const condZ1CdfBuf = new Float64Array(THETA_GRID_N * Z1_GRID_N);
 
     // =========================================================================
     // 7. Full Simulation Runner
     // =========================================================================
     function runSimulation(params) {
-      const p2Anchor = params.p2Anchor === 'preselection' ? 'preselection' : 'active';
-      const isPreSelection = p2Anchor === 'preselection';
+      const p2Anchor = 'active';
 
       // 1. Build optional two-group latent mixtures (Gaussian copula) and calibrate all 4 MCQ 4PL models + Essay
       const userEukMix = buildLatentMixture(params.eukPrepShare, params.eukPolar);
@@ -4549,8 +4492,8 @@
       }
       const part2SitterVMean = part2VWeightSum > 1e-12 ? part2VMeanNum / part2VWeightSum : part1.passVMean;
 
-      // 3. Build exact marginal CDF of z_V and conditional CDF of Z_1 | (z_V, X_NA >= 10)
-      //    on the unified 101-pt THETA_GRID x 61-pt Z1_GRID (identical support to computePart1Exact)
+      // 3. Build exact marginal CDF of z_V on the unified 101-pt THETA_GRID x 61-pt Z1_GRID
+      //    (identical support to computePart1Exact)
       const rVN = params.rhoVN;
       const cVN = (vMixAct || naMixAct) ? invertCopulaCorr(rVN, vMix, naMix) : rVN;
       const sqrt1mCVN2 = Math.sqrt(Math.max(0, 1.0 - cVN * cVN));
@@ -4561,21 +4504,11 @@
       for (let i = 0; i < THETA_GRID_N; i++) {
         const zV = THETA_GRID[i];
         const thV = vMixAct ? mapNormalToMixture(zV, vMix) : zV;
-        const rowOff = i * Z1_GRID_N;
         let zSum = 0;
         for (let j = 0; j < Z1_GRID_N; j++) {
           const zNA = cVN * zV + sqrt1mCVN2 * Z1_GRID[j];
           const thNA = naMixAct ? mapNormalToMixture(zNA, naMix) : zNA;
-          const wj = Z1_W[j] * interpPassProb(naCal.table, thNA);
-          zSum += wj;
-          condZ1CdfBuf[rowOff + j] = zSum;
-        }
-        if (zSum > 1e-15) {
-          const invZ = 1.0 / zSum;
-          for (let j = 0; j < Z1_GRID_N; j++) condZ1CdfBuf[rowOff + j] *= invZ;
-          condZ1CdfBuf[rowOff + Z1_GRID_N - 1] = 1.0;
-        } else {
-          for (let j = 0; j < Z1_GRID_N; j++) condZ1CdfBuf[rowOff + j] = (j + 1) / Z1_GRID_N;
+          zSum += Z1_W[j] * interpPassProb(naCal.table, thNA);
         }
         pNAPassAtVGrid[i] = zSum;
         const wV = THETA_GRID_W[i] * interpAttendPassProb(vCal.table, thV, attendByV) * zSum;
@@ -4637,18 +4570,14 @@
       const invSEssayCond = 1.0 / sEssayCond;
       const essaySdSqrtR = essaySd * sqrtR;
 
-      // Pass 1: Sample active Part 2 sitter latent (zV, z1) & Verbal score
+      // Pass 1: Sample active Part 2 sitter Verbal score
       for (let k = 0; k < MAIN_N; k++) {
         const zV = sampleContinuousFromCdf(margThVCdf, 0, THETA_GRID_N, THETA_GRID, m.uThV[k]);
         const thV = vMixAct ? mapNormalToMixture(zV, vMix) : zV;
-        mainThV[k] = zV;
         mainVScores[k] = sampleVerbalGivenAttend(vCal.table, thV, attendByV, m.uVScore[k]);
-        if (isPreSelection) {
-          mainZ1[k] = sampleCondZ1(condZ1CdfBuf, zV, m.uZ1[k]);
-        }
       }
 
-      // Pass 2: Generate correlated Part 2 scores using exact PIT (Active mode) or raw (zV, z1) (Pre-Selection mode)
+      // Pass 2: Generate correlated Part 2 scores using exact PIT (Active Part 2 Sitters)
       let eligibleMcqCount = 0;
       const eukFreq = new Int32Array(31);
       const digFreq = new Int32Array(41);
@@ -4664,8 +4593,8 @@
 
       for (let k = 0; k < MAIN_N; k++) {
         const vScore = mainVScores[k];
-        const zVIn = isPreSelection ? mainThV[k] : m.zVNorm[k];
-        const z1In = isPreSelection ? mainZ1[k] : m.z1Norm[k];
+        const zVIn = m.zVNorm[k];
+        const z1In = m.z1Norm[k];
         const z2 = m.z2[k];
         const z3 = m.z3[k];
         const z4 = m.z4[k];
@@ -4901,7 +4830,7 @@
       };
 
       // 7. Shared 6,000-draw CRN bank across integer Verbal scores v in {10..20}
-      //    Unified 101-pt THETA_GRID posterior + exact PIT (Active) or raw (Pre-Selection)
+      //    Unified 101-pt THETA_GRID posterior + exact PIT (Active Sitters)
       //    + exact Rao-Blackwellized analytical EUFTE essay probability + EPSO ex aequo rule
       const verbalBreakdown = [];
       const postCdf = new Float64Array(THETA_GRID_N);
@@ -4945,16 +4874,9 @@
 
         for (let k = 0; k < cN; k++) {
           const zVDraw = sampleContinuousFromCdf(postCdf, 0, THETA_GRID_N, THETA_GRID, cBank.uThV[k]);
-          let zVIn;
-          let z1In;
-          if (isPreSelection) {
-            zVIn = zVDraw;
-            z1In = sampleCondZ1(condZ1CdfBuf, zVDraw, cBank.uZ1[k]);
-          } else {
-            const uSitter = interpCdfOnGrid(margThVCdf, THETA_GRID_N, THETA_MIN, THETA_STEP, zVDraw);
-            zVIn = normInv(uSitter);
-            z1In = cBank.z1Norm[k];
-          }
+          const uSitter = interpCdfOnGrid(margThVCdf, THETA_GRID_N, THETA_MIN, THETA_STEP, zVDraw);
+          const zVIn = normInv(uSitter);
+          const z1In = cBank.z1Norm[k];
 
           const z2 = cBank.z2[k];
           const z3 = cBank.z3[k];
@@ -5268,9 +5190,6 @@
           parts.push(`${spec.code}=${encodeURIComponent(valStr)}`);
         }
       }
-      if (params.p2Anchor === 'preselection') {
-        parts.push('pa=pre');
-      }
       return parts.join('&');
     }
 
@@ -5398,13 +5317,7 @@
             const code = safeDecode(pair.slice(0, eq).trim());
             const valDecoded = safeDecode(pair.slice(eq + 1).trim());
             if (code === 'pa') {
-              if (valDecoded === 'pre' || valDecoded === '1' || valDecoded === 'preselection') {
-                params.p2Anchor = 'preselection';
-                hasOverrides = true;
-              } else if (valDecoded === 'active' || valDecoded === '0') {
-                params.p2Anchor = 'active';
-                hasOverrides = true;
-              }
+              // Legacy URL parameter ignored (Active Sitters is the sole anchoring mode)
               continue;
             }
             const spec = byCode[code];
@@ -5432,9 +5345,8 @@
       const matched = matchActivePresets(params);
       const p1Name = matched.activePart1Preset ? PRESETS[matched.activePart1Preset].name : 'Custom Part 1';
       const p2Name = matched.activePart2Preset ? PRESETS[matched.activePart2Preset].name : 'Custom Part 2';
-      const anchorTag = params.p2Anchor === 'preselection' ? ' · Pre-Selection Anchored' : '';
       const lines = [
-        `EPSO AD5 2026 Simulator Scenario (${p1Name} | ${p2Name}${anchorTag})`
+        `EPSO AD5 2026 Simulator Scenario (${p1Name} | ${p2Name})`
       ];
       if (sim && sim.part1) {
         lines.push(
@@ -5554,11 +5466,6 @@
       $('slEukPrepShare').value = state.eukPrepShare;
       $('slDigPolar').value = state.digPolar;
       $('slDigPrepShare').value = state.digPrepShare;
-      const isPre = state.p2Anchor === 'preselection';
-      $('btnAnchorActive').classList.toggle('active', !isPre);
-      $('btnAnchorActive').setAttribute('aria-selected', String(!isPre));
-      $('btnAnchorPre').classList.toggle('active', isPre);
-      $('btnAnchorPre').setAttribute('aria-selected', String(isPre));
     }
 
     function syncPresetButtons() {
@@ -5730,31 +5637,7 @@
       $('p1ChartPasserSummary').textContent =
         `Est. Part 1 Passers: ${fmtInt(sim.estPart1Passers)} (Passer Verbal μ = ${sim.part1.passVMean.toFixed(2)}, σ = ${sim.part1.passVSd.toFixed(2)})`;
 
-      // Part 2 Readouts & Pool Anchoring display
-      const isPreSel = sim.p2Anchor === 'preselection';
-      $('p2AnchorMeta').textContent = isPreSel
-        ? 'Sliders calibrate the pre-selection Part 1 pool · Part 1 pass & selective attrition lift active Part 2 sitter scores organically'
-        : 'Sliders set the active Part 2 sitter-pool distribution · Top 2,235 selection lifts marked EUFTE scores organically';
-      $('anchorModeNote').textContent = isPreSel
-        ? 'Pre-Selection mode: Part 1 pass + selective attrition shift active Part 2 sitter averages upward organically.'
-        : 'Active Sitters mode: Exact PIT rank-normal keeps active Part 2 sitter moments pinned directly to your sliders.';
-
-      const rEukEl = $('realizedEukNote');
-      const rDigEl = $('realizedDigNote');
-      const rEssEl = $('realizedEssayNote');
-      if (isPreSel) {
-        rEukEl.textContent = `Realized active sitters: μ = ${sim.part2PoolStats.eukMean.toFixed(2)}, σ = ${sim.part2PoolStats.eukSd.toFixed(2)}`;
-        rDigEl.textContent = `Realized active sitters: μ = ${sim.part2PoolStats.digMean.toFixed(2)}, σ = ${sim.part2PoolStats.digSd.toFixed(2)}`;
-        rEssEl.textContent = `Realized active sitters: μ = ${sim.part2PoolStats.essayMean.toFixed(2)}, σ = ${sim.part2PoolStats.essaySd.toFixed(2)}`;
-        rEukEl.hidden = false;
-        rDigEl.hidden = false;
-        rEssEl.hidden = false;
-      } else {
-        rEukEl.hidden = true;
-        rDigEl.hidden = true;
-        rEssEl.hidden = true;
-      }
-
+      // Part 2 Readouts
       $('valAttrition').textContent = `${state.attrition}% · ${fmtInt(sim.estPart2Sitters)} active Part 2 sitters`;
       const rhoNoShowLabel = Math.abs(state.rhoNoShowV) < 1e-6 ? '0.00' : state.rhoNoShowV.toFixed(2);
       $('valRhoNoShowV').textContent = rhoNoShowLabel;
@@ -6825,24 +6708,12 @@
       scheduleUpdate();
     });
 
-    // Part 2 Pool Anchoring Toggle
-    function setPart2Anchor(mode) {
-      const next = mode === 'preselection' ? 'preselection' : 'active';
-      if (state.p2Anchor === next) return;
-      state.p2Anchor = next;
-      syncControlsFromState();
-      syncUrlBarNow();
-      scheduleUpdate();
-    }
-    $('btnAnchorActive').addEventListener('click', () => setPart2Anchor('active'));
-    $('btnAnchorPre').addEventListener('click', () => setPart2Anchor('preselection'));
-
     // Scoped Presets & Full Baseline Reset
     function resetAllSliders() {
       const base = E.PRESETS.baseline;
       E.PART1_KEYS.forEach(k => { state[k] = base[k]; });
       E.PART2_KEYS.forEach(k => { state[k] = base[k]; });
-      state.p2Anchor = base.p2Anchor || 'active';
+      state.p2Anchor = 'active';
       Object.assign(personal, DEFAULT_PERSONAL);
       activePart1Preset = 'baseline';
       activePart2Preset = 'part2Baseline';
@@ -7066,34 +6937,34 @@
       // Part 2 test sliders
       slEukMean: {
         title: 'EU Knowledge Mean (μ_EUK)',
-        what: 'Average EU Knowledge score (out of 30, pass ≥ 15, taken in Language 2) across active Part 2 sitters (or the unselected Part 1 pool when Pre-Selection Pool anchoring is enabled in Part 2 Advanced).',
+        what: 'Average EU Knowledge score (out of 30, pass ≥ 15, taken in Language 2) across all active Part 2 sitters.',
         influences: 'Part 2 MCQ pass rate, Preliminary (30% weight) and Final (25% weight) cutoffs, and how high an EUK score is needed to offset a lower Verbal score.'
       },
       slEukSd: {
         title: 'EU Knowledge Standard Deviation (σ_EUK)',
-        what: 'How widely EU Knowledge scores are spread across active Part 2 sitters (or the unselected Part 1 pool in Pre-Selection Pool anchoring mode).',
+        what: 'How widely EU Knowledge scores are spread across all active Part 2 sitters.',
         influences: 'The thickness of the 24–30/30 upper tail. A wider SD raises Top 2,235 and Top 1,490 cutoffs and increases how much EUK separates contenders.',
         reasonable: '4.5 – 6.0 (baseline 5.0). Because EUK is a study-dependent knowledge test in L2 drawn from published sources, preparation varies widely (α ≈ 0.67–0.84 across 4.5–6.0; 0.75 at baseline 5.0). To model a sharply split specialist vs. casual pool (SD > 6.5), enable Pool Polarization in Part 2 Advanced before raising SD high.'
       },
       slDigMean: {
         title: 'Digital Skills Mean (μ_Dig)',
-        what: 'Average Digital Skills score (out of 40, pass ≥ 20, 30 min speeded in Language 2) across active Part 2 sitters (or the unselected Part 1 pool in Pre-Selection Pool anchoring mode).',
+        what: 'Average Digital Skills score (out of 40, pass ≥ 20, 30 min speeded in Language 2) across all active Part 2 sitters.',
         influences: 'Part 2 MCQ pass rate, the 85th-percentile Digital Skills benchmark in the Section 3 table, and both Preliminary (30% weight) and Final (25% weight) cutoffs.'
       },
       slDigSd: {
         title: 'Digital Skills Standard Deviation (σ_Dig)',
-        what: 'How widely Digital Skills scores (out of 40) are spread across active Part 2 sitters (or the unselected Part 1 pool in Pre-Selection Pool anchoring mode).',
+        what: 'How widely Digital Skills scores (out of 40) are spread across all active Part 2 sitters.',
         influences: 'How many candidates score 33–40/40, the 85th-percentile benchmark, and how strongly Digital Skills moves candidates across the Top 2,235 and Top 1,490 cutoffs.',
         reasonable: '5.0 – 7.0 (baseline 6.5). On a 40-item speeded test covering tools, data, and security in L2, raw-point spread is naturally wider than on 20–30 item tests (α ≈ 0.66–0.85 across 5.0–7.0; 0.82 at baseline 6.5). If you expect a sharp specialist vs. novice gap (SD > 7.5), enable Pool Polarization in Part 2 Advanced before raising SD high.'
       },
       slEssayMean: {
         title: 'EUFTE Essay Pool Mean (μ_E)',
-        what: 'Average EUFTE written essay score (0–10 in 0.5 steps, pass ≥ 5.0) across the full active Part 2 sitter pool (or unselected Part 1 pool in Pre-Selection mode)—before Top 2,235 selection lifts the marked average.',
+        what: 'Average EUFTE written essay score (0–10 in 0.5 steps, pass ≥ 5.0) across all active Part 2 sitters—before Top 2,235 selection lifts the marked average.',
         influences: 'The essay pass rate among the Top 2,235 marked candidates and the Final Top 1,490 cutoff (15% Final weight; does not affect the Top 2,235 Preliminary gate).'
       },
       slEssaySd: {
         title: 'EUFTE Essay Pool Standard Deviation (σ_E)',
-        what: 'Spread of EUFTE essay scores across the full active Part 2 sitter pool (or unselected Part 1 pool in Pre-Selection mode), combining true writing skill with inter-rater error at reliability r_E = 0.70.',
+        what: 'Spread of EUFTE essay scores across all active Part 2 sitters, combining true writing skill with inter-rater error at reliability r_E = 0.70.',
         influences: 'How much a strong essay (7.5–9.0/10) can swing Final rankings among the Top 2,235 marked candidates, and how many marked candidates fail the 5.0/10 pass mark.',
         reasonable: '1.2 – 1.8 (baseline 1.5). Structured rubric-graded essays on a 0–10 scale typically cluster between 4.0 and 7.5 with SD around 1.3–1.7. Below 1.0 implies very tight central grading where essays barely change ranks; above 2.2 implies unusually wide use of the extremes.'
       },
@@ -7101,19 +6972,19 @@
       // Part 2 latent correlation sliders
       slRhoEukDig: {
         title: 'EU Knowledge ↔ Digital Skills (ρ_EUK,Dig)',
-        what: 'Latent correlation between EU Knowledge and Digital Skills abilities in the calibrated Part 2 pool (active sitters by default, or unselected Part 1 pool in Pre-Selection mode).',
+        what: 'Latent correlation between EU Knowledge and Digital Skills abilities among active Part 2 sitters.',
         influences: 'How often the same candidates score high on both Part 2 MCQs simultaneously—higher correlation raises both Top 2,235 and Top 1,490 cutoffs because strong scores stack together.',
         reasonable: '0.30 – 0.55 (baseline 0.45). Both are L2 MCQ tests influenced by general diligence, test-taking speed, and L2 comprehension, but cover separate knowledge domains. Below 0.20 treats them as nearly independent; above 0.65 implies almost identical rankings on both.'
       },
       slRhoEukEssay: {
         title: 'EU Knowledge ↔ EUFTE Essay (ρ_EUK,E)',
-        what: 'Latent correlation between EU Knowledge and EUFTE essay writing ability in the calibrated Part 2 pool (active sitters by default, or unselected Part 1 pool in Pre-Selection mode).',
+        what: 'Latent correlation between EU Knowledge and EUFTE essay writing ability among active Part 2 sitters.',
         influences: 'How much higher the Top 2,235 marked essay average rises above the full-pool mean, and how much the Final Top 1,490 cutoff climbs.',
         reasonable: '0.35 – 0.55 (baseline 0.42). Both reward EU policy literacy, institutional knowledge, and L2 fluency—so moderate positive correlation is expected—though essay drafting and structure are distinct enough to keep it below ~0.60.'
       },
       slRhoDigEssay: {
         title: 'Digital Skills ↔ EUFTE Essay (ρ_Dig,E)',
-        what: 'Latent correlation between Digital Skills and EUFTE essay writing ability in the calibrated Part 2 pool (active sitters by default, or unselected Part 1 pool in Pre-Selection mode).',
+        what: 'Latent correlation between Digital Skills and EUFTE essay writing ability among active Part 2 sitters.',
         influences: 'Secondary upward selection on marked essay scores among candidates who reach the Top 2,235 via strong Digital Skills, modestly affecting the Final Top 1,490 cutoff.',
         reasonable: '0.15 – 0.40 (baseline 0.28). Typically the weakest Part 2 pair because technical/digital proficiency and formal policy drafting overlap mainly through general analytical skill and L2 reading speed.'
       },
@@ -7125,25 +6996,25 @@
       },
       slEukPolar: {
         title: 'EU Knowledge Pool Polarization (Gap g_EUK)',
-        what: 'Splits the calibrated EU Knowledge pool into two latent subgroups (casual/under-prepared vs. prepared specialists) measured in within-group SDs, linked to Verbal and other tests via a Gaussian copula.',
+        what: 'Splits active Part 2 sitters into two latent EU Knowledge subgroups (casual/under-prepared vs. prepared specialists) measured in within-group SDs, linked to Verbal and other tests via a Gaussian copula.',
         influences: 'At 0.0, latent ability is a standard bell curve (identical to default). Above ~2.3, EUK develops a casual lower hump plus a prepared-minority upper peak while keeping σ_b = 0.75 hard-item drop-off at 29–30/30 and preserving ρ_V,P2.',
         reasonable: '0.0 (standard bell curve, default in Baseline) or 2.5–3.8 to model institutional specialists alongside casual sitters (enabled at 3.0 in the High-Variance EU Knowledge preset).'
       },
       slEukPrepShare: {
         title: 'EU Knowledge Prepared Share (w_EUK)',
-        what: 'Percentage of the calibrated EU Knowledge pool belonging to the upper (prepared / specialist) subgroup when Polarization > 0.',
+        what: 'Percentage of active Part 2 sitters belonging to the upper (prepared / specialist) EU Knowledge subgroup when Polarization > 0.',
         influences: 'Lower shares (20–35%) concentrate the casual majority in the lower hump and place a smaller specialist cohort in the upper peak. Has no effect while Gap g_EUK = 0.0.',
         reasonable: '20%–40% if prepared specialists are a minority of Part 2 sitters (30% in the High-Variance EU Knowledge preset).'
       },
       slDigPolar: {
         title: 'Digital Skills Pool Polarization (Gap g_Dig)',
-        what: 'Splits the calibrated Digital Skills pool into two latent subgroups (casual/generalists vs. prepared/technical sitters) measured in within-group SDs, linked via a Gaussian copula.',
+        what: 'Splits active Part 2 sitters into two latent Digital Skills subgroups (casual/generalists vs. prepared/technical sitters) measured in within-group SDs, linked via a Gaussian copula.',
         influences: 'At 0.0, latent ability is a standard bell curve (identical to default). Higher values create a two-group Digital Skills distribution while preserving hard-item top drop-off and ρ_V,P2.',
         reasonable: '0.0 (standard bell curve in all built-in presets) or 2.0–3.5 if you expect a sharp specialist/generalist split.'
       },
       slDigPrepShare: {
         title: 'Digital Skills Prepared Share (w_Dig)',
-        what: 'Percentage of the calibrated Digital Skills pool belonging to the upper (prepared / technical) subgroup when Polarization > 0.',
+        what: 'Percentage of active Part 2 sitters belonging to the upper (prepared / technical) Digital Skills subgroup when Polarization > 0.',
         influences: 'Controls the relative size of the upper vs. lower Digital Skills subgroup. Has no effect while Gap g_Dig = 0.0.',
         reasonable: '25%–50% depending on how broad digital proficiency is in the pool.'
       },
@@ -7207,7 +7078,7 @@
         influences: 'Adds 1.50 points per mark (up to 15/100) to your Final score—but is only marked if your Preliminary score finishes in the Top 2,235.'
       },
 
-      // Visible 4PL IRT Parameters, Pool Anchoring & Reliability readouts
+      // Visible 4PL IRT Parameters & Reliability readouts
       irtA: {
         title: 'Item Discrimination (a)',
         what: 'Controls how sharply each question separates stronger candidates from weaker ones in the 4PL model (capped at a_max = 2.40). Automatically solved to match your target SD.',
@@ -7243,12 +7114,6 @@
         what: 'The proportion of observed score variance driven by true underlying ability rather than item-level guessing and luck (analogous to Cronbach’s alpha).',
         influences: 'Higher α means observed scores track true ability closely and cross-test correlations stay strong; lower α means more random noise attenuating observed correlations and softening cutoffs.',
         reasonable: '0.60–0.85 for 20–40 item multiple-choice tests (Baseline: α_V = 0.62, α_NA = 0.64 on bidimensional Num+Abs with ρ_N,A = 0.55, α_EUK = 0.75, α_Dig = 0.82).'
-      },
-      p2Anchor: {
-        title: 'Part 2 Pool Anchoring',
-        what: 'Controls which candidate population your Part 2 Mean and SD sliders calibrate: either the Active Part 2 Sitters (default, via exact PIT rank-normal) or the unselected Pre-Selection Part 1 Pool.',
-        influences: 'In Active mode, Part 2 sitter averages always stay pinned to your sliders. In Pre-Selection mode, Part 1 pass filtering and selective attrition organically lift active Part 2 sitter scores—fixing comparative statics so tougher Part 1 or higher selective attrition never penalizes a fixed high-Verbal candidate.',
-        reasonable: 'Use Active Sitters when setting Part 2 averages directly from expected sitter scores; use Pre-Selection Pool for strict comparative-statics experiments.'
       }
     });
 
@@ -7581,7 +7446,7 @@
       if (!decoded.hasOverrides) return false;
       E.PART1_KEYS.forEach(k => { state[k] = decoded.params[k]; });
       E.PART2_KEYS.forEach(k => { state[k] = decoded.params[k]; });
-      state.p2Anchor = decoded.params.p2Anchor || 'active';
+      state.p2Anchor = 'active';
       activePart1Preset = decoded.activePart1Preset;
       activePart2Preset = decoded.activePart2Preset;
       passRateClampNote = '';
@@ -7594,7 +7459,7 @@
         if (decoded.hasOverrides) {
           E.PART1_KEYS.forEach(k => { state[k] = decoded.params[k]; });
           E.PART2_KEYS.forEach(k => { state[k] = decoded.params[k]; });
-          state.p2Anchor = decoded.params.p2Anchor || 'active';
+          state.p2Anchor = 'active';
           activePart1Preset = decoded.activePart1Preset;
           activePart2Preset = decoded.activePart2Preset;
           passRateClampNote = '';
@@ -7610,7 +7475,7 @@
         const base = E.PRESETS.baseline;
         E.PART1_KEYS.forEach(k => { state[k] = base[k]; });
         E.PART2_KEYS.forEach(k => { state[k] = base[k]; });
-        state.p2Anchor = base.p2Anchor || 'active';
+        state.p2Anchor = 'active';
         activePart1Preset = 'baseline';
         activePart2Preset = 'part2Baseline';
         passRateClampNote = '';

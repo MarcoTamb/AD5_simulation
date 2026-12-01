@@ -7,7 +7,7 @@ import vm from 'node:vm';
 interface EnginePreset {
   name: string;
   scope?: 'all' | 'part1' | 'part2';
-  p2Anchor?: 'active' | 'preselection';
+  p2Anchor?: 'active';
   vMean: number;
   vSd: number;
   naMean: number;
@@ -62,7 +62,7 @@ interface Calibrated3PL {
 }
 
 interface SimulationResult {
-  p2Anchor: 'active' | 'preselection';
+  p2Anchor: 'active';
   calibrations: {
     vCal: Calibrated3PL;
     naCal: Calibrated3PL;
@@ -1293,50 +1293,31 @@ test('6-term Hermite copula inversion accurately preserves bivariate mixture cor
   }
 });
 
-test('5x5 differentiated loadings and Pre-Selection Pool anchoring fix comparative statics and round-trip via pa=pre URL', () => {
+test('5x5 differentiated loadings, Active Sitters PIT anchoring, and legacy pa URL compatibility', () => {
   // 1. Differentiated 5x5 loadings: rho(V, Essay) > rho(V, EUK) > rho(V, Dig)
   const baseSim = E.runSimulation(E.PRESETS.baseline);
+  assert.equal(baseSim.p2Anchor, 'active');
   assert.ok(baseSim.targetCorrVP2.essay > baseSim.targetCorrVP2.euk);
   assert.ok(baseSim.targetCorrVP2.euk > baseSim.targetCorrVP2.dig);
   assert.ok(baseSim.realizedCorrVP2.essay > baseSim.realizedCorrVP2.euk);
   assert.ok(baseSim.realizedCorrVP2.euk > baseSim.realizedCorrVP2.dig);
 
-  // 2. Pre-Selection mode lifts active Part 2 sitter averages organically above unselected sliders
-  const preUniform = E.runSimulation({ ...E.PRESETS.baseline, p2Anchor: 'preselection', rhoNoShowV: 0.0 });
-  const preSelective = E.runSimulation({ ...E.PRESETS.baseline, p2Anchor: 'preselection', rhoNoShowV: -0.55 });
-  const preHarderP1 = E.runSimulation({ ...E.PRESETS.baseline, p2Anchor: 'preselection', vMean: 9.2, naMean: 9.2 });
+  // 2. Active Sitters mode pins realized Part 2 sitter moments directly to sliders across attrition/Part 1 shifts
+  const selectiveSim = E.runSimulation({ ...E.PRESETS.baseline, rhoNoShowV: -0.55 });
+  const harderP1Sim = E.runSimulation({ ...E.PRESETS.baseline, vMean: 9.2, naMean: 9.2 });
+  for (const s of [baseSim, selectiveSim, harderP1Sim]) {
+    assert.equal(s.p2Anchor, 'active');
+    assert.ok(Math.abs(s.part2PoolStats.eukMean - E.PRESETS.baseline.eukMean) <= 0.12);
+    assert.ok(Math.abs(s.part2PoolStats.digMean - E.PRESETS.baseline.digMean) <= 0.15);
+    assert.ok(Math.abs(s.part2PoolStats.essayMean - E.PRESETS.baseline.essayMean) <= 0.05);
+  }
 
-  assert.equal(preSelective.p2Anchor, 'preselection');
-  assert.ok(
-    preSelective.part2PoolStats.eukMean > E.PRESETS.baseline.eukMean + 0.8,
-    `Expected Pre-Selection active EUK mean (${preSelective.part2PoolStats.eukMean}) well above slider (17.5)`
-  );
-  assert.ok(
-    preSelective.part2PoolStats.digMean > E.PRESETS.baseline.digMean + 0.8,
-    `Expected Pre-Selection active Dig mean (${preSelective.part2PoolStats.digMean}) well above slider (25.8)`
-  );
-  assert.ok(
-    preSelective.part2PoolStats.essayMean > E.PRESETS.baseline.essayMean + 0.2,
-    `Expected Pre-Selection active Essay mean (${preSelective.part2PoolStats.essayMean}) above slider (5.5)`
-  );
-
-  // Comparative statics: stronger selective attrition lifts active Part 2 sitter averages and cutoffs
-  assert.ok(preSelective.part2PoolStats.eukMean > preUniform.part2PoolStats.eukMean + 0.25);
-  assert.ok(preSelective.prelimCutoff > preUniform.prelimCutoff + 0.8);
-  assert.ok(preSelective.finalCutoff > preUniform.finalCutoff + 0.6);
-
-  // Harder Part 1 selects stronger latent survivors, lifting realized active Part 2 sitter averages even further
-  assert.ok(preHarderP1.part2PoolStats.eukMean > preUniform.part2PoolStats.eukMean + 0.3);
-
-  // 3. URL backward compatibility: Active omits pa; Pre-Selection encodes pa=pre and decodes cleanly
-  assert.equal(E.encodeScenarioParams({ ...E.PRESETS.baseline, p2Anchor: 'active' }), '');
-  const preQs = E.encodeScenarioParams({ ...E.PRESETS.baseline, p2Anchor: 'preselection' });
-  assert.equal(preQs, 'pa=pre');
-  const decodedPre = E.decodeScenarioParams(`?${preQs}`);
-  assert.equal(decodedPre.hasOverrides, true);
-  assert.equal(decodedPre.params.p2Anchor, 'preselection');
-  const summaryPre = E.formatScenarioSummary({ ...E.PRESETS.baseline, p2Anchor: 'preselection' }, preSelective);
-  assert.ok(summaryPre.includes('Pre-Selection Anchored'));
+  // 3. URL encoding never emits pa, and legacy ?pa=pre links safely decode to Active Sitters mode
+  assert.equal(E.encodeScenarioParams(E.PRESETS.baseline), '');
+  const decodedLegacy = E.decodeScenarioParams('?pa=pre&em=18.5');
+  assert.equal(decodedLegacy.hasOverrides, true);
+  assert.equal(decodedLegacy.params.p2Anchor, 'active');
+  assert.equal(decodedLegacy.params.eukMean, 18.5);
 });
 
 test('Rao-Blackwellized essay and shared 6,000-draw CRN yield smooth monotonic condRlOdds across v=10..20 and tight <=1.5% RL sum conservation', () => {

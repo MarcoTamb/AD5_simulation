@@ -18,7 +18,7 @@ An interactive, 100% client-side psychometric simulator for exploring pass rates
    - [4.3 EUFTE Constructed-Response Essay Model](#43-eufte-constructed-response-essay-model)
    - [4.4 Exact 2D Part 1 Selection & Bidirectional Pass-Rate Solver](#44-exact-2d-part-1-selection--bidirectional-pass-rate-solver)
    - [4.5 Selective Part 2 Attrition (Probit No-Show Model)](#45-selective-part-2-attrition-probit-no-show-model)
-   - [4.6 5×5 Latent Correlation Model, Exact PIT, Hermite Copula & Pool Anchoring](#46-55-latent-correlation-model-exact-pit-hermite-copula--pool-anchoring)
+   - [4.6 5×5 Latent Correlation Model, Exact PIT & Hermite Copula](#46-55-latent-correlation-model-exact-pit--hermite-copula)
    - [4.7 Cutoffs, EPSO Ex Aequo Tie-Handling, Rao-Blackwellized Odds & Percentiles](#47-cutoffs-epso-ex-aequo-tie-handling-rao-blackwellized-odds--percentiles)
 5. [Sharing Scenarios with Compact URLs](#sharing-scenarios-with-compact-urls)
 6. [Model Limitations & Disclaimer](#model-limitations--disclaimer)
@@ -275,20 +275,17 @@ Given your overall **Part 2 Attrition** slider $`p_{\text{NS}}`$, 60-step bisect
 
 ---
 
-### 4.6 5×5 Latent Correlation Model, Exact PIT, Hermite Copula & Pool Anchoring
+### 4.6 5×5 Latent Correlation Model, Exact PIT & Hermite Copula
 
 To couple Part 1 reasoning to Part 2 performance realistically without distorting Gaussian-copula marginals or forcing uniform correlations across disparate tests, the simulator constructs a **5×5 latent Gaussian-copula correlation matrix** over $`(\theta_V, \theta_{\text{NA}}, Z_{\text{EUK}}, Z_{\text{Dig}}, \theta_E)`$:
 
+- **Active Part 2 Sitters Anchoring via Exact PIT:** Active Part 2 sitters' post-selection Verbal ability $`\theta_V`$ is right-skewed. Rather than linearly standardizing $`\theta_V`$ (which would distort Gaussian-copula inputs), the engine applies an **exact Probability Integral Transform (PIT)** $`z_V = \Phi^{-1}(F_{\text{sitter}}(\theta_V))`$ (using stratified `normInv(uThV)` in Pass 1 and exact `normInv(interpCdfOnGrid(margThVCdf, zVDraw))` in Section 3) so $`z_V \sim \mathcal{N}(0, 1)`$ exactly before Cholesky multiplication—keeping realized active Part 2 sitter means and SDs pinned cleanly to your sliders.
 - **Differentiated Verbal Couplings (derived from $`\rho_{V,\text{P2}}^\theta`$):**
   - $`\rho(V, \text{EUFTE}) = \min(0.85,\, 1.12\,\rho_{V,\text{P2}}^\theta)`$ (strongest link: verbal comprehension & formal drafting)
   - $`\rho(V, \text{EUK}) = \rho_{V,\text{P2}}^\theta`$
   - $`\rho(V, \text{Dig}) = 0.80\,\rho_{V,\text{P2}}^\theta`$ (lighter Verbal link), paired with a **direct partial $`\theta_{\text{NA}} \to \text{Digital}`$ loading** $`\rho_{\text{NA,Dig}} = \rho_{VN}\,\rho_{V,\text{Dig}} + \sqrt{1 - \rho_{VN}^2}\,\min(0.28, 0.35\,\rho_{V,\text{P2}}^\theta)`$
 - **Exact 6-Term Hermite Copula Inversion (`invertCopulaCorr`):** Whenever two-group **Pool Polarization** mixtures are enabled on EUK and/or Digital Skills, `buildLatentMixture` precomputes the first 6 probabilists' Hermite coefficients $`a_m = \mathbb{E}[He_m(Z)\,g(Z)]`$ via `GH41`, and safeguarded Newton-Raphson solves $`\sum_{m=1}^{6} \frac{a_m b_m}{m!} c^m = \rho_{\text{target}}`$ for the exact underlying Gaussian correlation $`c`$. This eliminates the overshoot of a first-order $`\kappa_A \kappa_B`$ approximation when both mixtures are active.
 - **Nearest-PSD Projection (`ensurePsdAndCholesky`):** If an extreme slider combination makes the 5×5 matrix non-PSD, Jacobi eigendecomposition floors eigenvalues at `1e-5`, rescales diagonals to `1`, and factorizes $`\Sigma = L L^\top`$.
-
-#### Two Part 2 Pool Anchoring Modes (Part 2 Advanced)
-1. **Active Part 2 Sitters (Fixed Sliders — default):** Active Part 2 sitters' post-selection Verbal ability $`\theta_V`$ is right-skewed. Rather than linearly standardizing $`\theta_V`$ (which would distort Gaussian-copula inputs), the engine applies an **exact Probability Integral Transform (PIT)** $`z_V = \Phi^{-1}(F_{\text{sitter}}(\theta_V))`$ (using stratified `normInv(uThV)` in Pass 1 and exact `normInv(interpCdfOnGrid(margThVCdf, zVDraw))` in Section 3) so $`z_V \sim \mathcal{N}(0, 1)`$ exactly before Cholesky multiplication—keeping realized active Part 2 sitter means and SDs pinned cleanly to your sliders.
-2. **Pre-Selection Pool (Selection-Adjusted):** Calibrates Part 2 traits on the unselected Part 1 sitter distribution $`(\theta_V, \theta_{\text{NA}}) \sim \mathcal{N}(0, 1)`$ and feeds exact post-selection conditional draws $`(z_V, Z_1 \mid X_V \ge 10, X_{\text{NA}} \ge 10, \text{Attended})`$ through the 5×5 Cholesky factor. Making Part 1 harder or increasing selective attrition organically lifts realized active Part 2 sitter means (displayed underneath each Part 2 slider) without lowering a fixed high-Verbal candidate's expected Part 2 scores.
 
 ---
 
@@ -321,7 +318,7 @@ All `40,000` main draws (Latin-Hypercube stratified across `[0, 1)`) and the sha
 
 ## Sharing Scenarios with Compact URLs
 
-The browser address bar stays synced automatically via `history.replaceState` as you adjust sliders, presets, or anchoring modes (encoding only non-default parameters so you can copy the URL directly at any time). Click **Share Scenario** in the top navigation bar to:
+The browser address bar stays synced automatically via `history.replaceState` as you adjust sliders or presets (encoding only non-default parameters so you can copy the URL directly at any time). Click **Share Scenario** in the top navigation bar to:
 - Copy a **compact shareable link** pointing to `https://marcotamb.github.io/AD5_simulation/?...` that restores your exact slider configuration when opened by anyone.
 - Copy a **plain-text summary** of all assumptions and key results (Part 1 pass rate, active Part 2 sitters, Preliminary & Final cutoffs, and Reserve List odds by Verbal score) to paste into forums, Telegram/WhatsApp groups, or notes.
 
@@ -344,9 +341,9 @@ https://marcotamb.github.io/AD5_simulation/?vm=11.5&nm=9.8&at=41&em=14.3
 | `em` | EUK Mean ($`\mu_{\text{EUK}}`$) | `10.0–25.0` | `rvp` | Verbal ↔ Part 2 ($`\rho_{V,\text{P2}}^\theta`$) | `0.00–0.75` |
 | `ep` | EUK Pool Polarization Gap ($`g_{\text{EUK}}`$) | `0.0–4.5` | `ew` | EUK Prepared Share ($`w_{\text{EUK}}`$) | `10–90%` |
 | `dp` | Digital Pool Polarization Gap ($`g_{\text{Dig}}`$) | `0.0–4.5` | `dw` | Digital Prepared Share ($`w_{\text{Dig}}`$) | `10–90%` |
-| `es` | EUK SD ($`\sigma_{\text{EUK}}`$) | `2.5–10.0` | `pa` | Part 2 Pool Anchoring (`pre` = Pre-Selection; omitted = Active) | `active` / `pre` |
+| `es` | EUK SD ($`\sigma_{\text{EUK}}`$) | `2.5–10.0` | | | |
 
-Links work with either query parameters (`?vm=...`) or hash parameters (`#vm=...`), and out-of-range or malformed values are safely clamped or ignored. Existing share URLs without `pa` remain 100% backward compatible (defaulting to Active Part 2 Sitters mode).
+Links work with either query parameters (`?vm=...`) or hash parameters (`#vm=...`), and out-of-range or malformed values are safely clamped or ignored.
 
 ---
 
@@ -409,7 +406,7 @@ Inside [`index.html`](./index.html), the application is structured into five cle
 2. **Semantic HTML (`<header>`, `<main>`, modals)** —
    - **Topbar & Hero:** Navigation anchors, **Share Scenario** button, Part 1 & Part 2 preset bars, and the 5-card live KPI strip (with *ex aequo* counts and hover cutoff sensitivity tooltips).
    - **Section 1 (`#part1`):** Verbal and bidimensional Num+Abs Mean/SD sliders, bidirectional **Joint Part 1 Pass Rate** slider, Part 1 Advanced diagnostics accordion, and the Part 1 Verbal distribution `<canvas>` chart.
-   - **Section 2 (`#part2`):** Part 2 attrition & $`\rho_{\text{NS},V}`$ sliders, three side-by-side Part 2 test columns (EU Knowledge, Digital Skills, EUFTE Essay) with sliders, realized active-sitter readouts in Pre-Selection mode, per-component pass-rate footers, and mini distribution `<canvas>` charts, plus the Part 2 Advanced **Pool Anchoring, 5×5 Latent Matrix & Pool Polarization** accordion.
+   - **Section 2 (`#part2`):** Part 2 attrition & $`\rho_{\text{NS},V}`$ sliders, three side-by-side Part 2 test columns (EU Knowledge, Digital Skills, EUFTE Essay) with sliders, per-component pass-rate footers, and mini distribution `<canvas>` charts, plus the Part 2 Advanced **Pool Polarization & Latent Correlations** accordion.
    - **Section 3 (`#results`):** Reserve List Odds & Min. EUK Target table (`10/20`–`20/20`), interactive **Personal Score Tester**, and the **Part 2 Score Distribution** `<canvas>` histogram with **Preliminary Ranking** / **Final Ranking** stage toggle and cutoff-straddling bar split.
    - **Section 4 (`#methodology`):** Expandable psychometric methodology and statistical disclaimer.
 3. **Simulation Engine (`<script id="irt-engine">`)** — Pure, DOM-free mathematical engine attached to `window.AD5Engine`. Because it has zero DOM dependencies, `src/simulation/ad5Engine.test.ts` loads and tests this exact `<script>` directly in a Node.js `vm` sandbox.
@@ -423,7 +420,7 @@ Inside [`index.html`](./index.html), the application is structured into five cle
 Inside `<script id="irt-engine">`, the engine is organized into sequential sections:
 
 ### 1. Constants, Presets & Scoring Helpers
-- Freezes official EPSO parameters in `CONSTANTS` (including `NA_SUBTEST_RHO = 0.55`, `A_MAX = 2.40`, `SIGMA_B_MIN = 0.35`), separates `PART1_KEYS` and `PART2_KEYS` so presets can be mixed independently while preserving `p2Anchor`, and defines `PRESETS`, `calcPrelimScore`, and `calcFinalScore`.
+- Freezes official EPSO parameters in `CONSTANTS` (including `NA_SUBTEST_RHO = 0.55`, `A_MAX = 2.40`, `SIGMA_B_MIN = 0.35`), separates `PART1_KEYS` and `PART2_KEYS` so presets can be mixed independently, and defines `PRESETS`, `calcPrelimScore`, and `calcFinalScore`.
 
 ### 2. Mathematical Primitives, Quadrature & Copula Helpers
 - **Normal primitives:** `normInv`, `normPdf`, `erf`, and `normCdf`.
@@ -443,12 +440,12 @@ Inside `<script id="irt-engine">`, the engine is organized into sequential secti
 - `computePart1Exact` integrates on the unified **101 × 61** grid; `solveMeansForPassRate` solves equal mean shifts; `computeNoShowByVerbal` bisects the probit attrition threshold; `createCRNBank` initializes `40,000` Latin-Hypercube main draws (`CRN.main` with exact PIT `zVNorm`) and the single shared `6,000`-draw 6D Halton QMC conditional bank (`CRN.cond`).
 
 ### 6. End-to-End Simulation Runner (`runSimulation`)
-1. Calibrates all 5 tests, runs `computePart1Exact`, computes `noShowByV` / `attendByV`, and builds exact `margThVCdf` and `condZ1CdfBuf` on the unified `101 × 61` grid.
+1. Calibrates all 5 tests, runs `computePart1Exact`, computes `noShowByV` / `attendByV`, and builds exact `margThVCdf` on the unified `101 × 61` grid.
 2. Constructs the **5×5 latent correlation matrix** with differentiated Verbal couplings + partial $`\theta_{\text{NA}} \to \text{Dig}`$ loading, inverted via `invertCopulaCorr` and factorized via `ensurePsdAndCholesky`.
-3. Simulates `40,000` active Part 2 sitters using exact PIT `(zVNorm, z1Norm)` in Active mode or conditional `(zV, z1)` in Pre-Selection mode.
+3. Simulates `40,000` active Part 2 sitters anchored to the active sitter pool via exact PIT `(zVNorm, z1Norm)`.
 4. Applies EPSO *ex aequo* (`>= cutoff - 1e-9`) to compute `prelimCutoff`, `estMarkedEssaysExAequo`, `finalCutoff`, `estReserveListExAequo`, and undersubscribed `50.00` floors.
 5. Evaluates Section 3 `verbalBreakdown` (`v = 10..20`) via the shared `6,000`-draw `CRN.cond` bank and **Rao-Blackwellized analytical EUFTE essay probabilities** (`analyticalEssayPassProb`) for both `condRlOdds` and `uncorrRlOdds`.
-6. Exposes `evaluatePersonalScore` (consistent with EPSO *ex aequo* and strictly-below percentiles) plus `encodeScenarioParams`, `buildShareUrl`, `decodeScenarioParams` (`pa=pre`), and `formatScenarioSummary`.
+6. Exposes `evaluatePersonalScore` (consistent with EPSO *ex aequo* and strictly-below percentiles) plus `encodeScenarioParams`, `buildShareUrl`, `decodeScenarioParams`, and `formatScenarioSummary`.
 
 ---
 
@@ -456,8 +453,8 @@ Inside `<script id="irt-engine">`, the engine is organized into sequential secti
 
 Inside `<script id="app-ui">`:
 
-1. **State & RAF Pipeline:** `state` holds all model parameters plus `p2Anchor`; `personal` holds the 4 Personal Score Tester inputs. Slider updates coalesce inside `requestAnimationFrame` (`scheduleUpdate` → `runAndRender`) for smooth 60fps interaction.
-2. **KPIs, Sensitivity Tooltips, Diagnostics & Pool Anchoring:** Updates all 5 top KPI cards (surfacing *ex aequo* counts and lazy-cached cutoff sensitivity tooltips per `±0.10` in $`\rho_{V,\text{P2}}`$ and `±0.5` in $`\sigma_{\text{EUK}}`$), 4PL `(a, b̄, g, σ_b, α)` diagnostics, realized active-sitter readouts in Pre-Selection mode, and the 5×5 PSD matrix status indicator.
+1. **State & RAF Pipeline:** `state` holds all model parameters; `personal` holds the 4 Personal Score Tester inputs. Slider updates coalesce inside `requestAnimationFrame` (`scheduleUpdate` → `runAndRender`) for smooth 60fps interaction.
+2. **KPIs, Sensitivity Tooltips & Diagnostics:** Updates all 5 top KPI cards (surfacing *ex aequo* counts and lazy-cached cutoff sensitivity tooltips per `±0.10` in $`\rho_{V,\text{P2}}`$ and `±0.5` in $`\sigma_{\text{EUK}}`$), 4PL `(a, b̄, g, σ_b, α)` diagnostics, and the 5×5 PSD matrix status indicator.
 3. **Odds Table & Personal Score Tester (`renderOddsTable`, `renderPersonalTester`):** Renders rows `10/20`–`20/20` with clickable buttons and evaluates exact *ex aequo* Preliminary/Final verdicts.
 4. **High-DPI `<canvas>` Visualizations (`prepCanvas`):**
    - **Chart 1 (`drawPart1Chart`):** Verbal `0–20` nested bars showing All Sitters, active Part 2 Sitters (emerald contender zone vs. slate), hatched amber No-Shows, and eliminated `0–9` sitters.
@@ -475,7 +472,7 @@ Run `npm test` to execute all **28 tests** in [`src/simulation/ad5Engine.test.ts
 - 4PL upper asymptotes ($`d = 0.95`$ Abstract, $`d = 0.97`$ Digital), bidimensional Num+Abs ($`\rho_{N,A} = 0.55`$), moment matching, and two-stage High-SD relief valve (`A_MAX = 2.40`, Stage 1 polarization before Stage 2 $`\sigma_b \ge 0.35`$).
 - Exact PIT normality (`|mean| < 0.02`, `|sd - 1| < 0.02`, `|skew| < 0.05`) on skewed active Part 2 sitters.
 - 6-term Hermite copula inversion (`invertCopulaCorr`) accurately matching target bivariate mixture correlations without $`\kappa_A \kappa_B`$ overshoot.
-- 5×5 differentiated Verbal couplings ($`\rho(V, \text{Essay}) > \rho(V, \text{EUK}) > \rho(V, \text{Dig})`$), Pre-Selection Pool comparative statics, and backward-compatible `pa=pre` URL round-tripping.
+- 5×5 differentiated Verbal couplings ($`\rho(V, \text{Essay}) > \rho(V, \text{EUK}) > \rho(V, \text{Dig})`$), Active Sitters PIT anchoring, and backward-compatible URL decoding.
 - Unified `101 × 61` grids, shared `6,000`-draw 6D Halton QMC `CRN.cond`, Rao-Blackwellized analytical essay probabilities yielding smooth monotonicity across `v = 10..20` and `±1.5%` Reserve List sum conservation.
 - EPSO *ex aequo* tie consistency across `runSimulation`, `verbalBreakdown`, histograms, and `evaluatePersonalScore`, plus `PRESETS.highVarEuk` two-group polarization with top drop-off at `30/30`.
 
