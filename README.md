@@ -49,7 +49,7 @@ Everything executes locally inside your browser (desktop or mobile) with zero se
    - Read the **Reserve List Odds by Verbal Score** table (`10/20` to `20/20`), including each score's required **Min. EUK Target** (and percentile) assuming an 85th-percentile Digital Skills score and a `7.0/10` essay.
    - Click any row—or type your own Verbal, EU Knowledge, Digital Skills, and EUFTE scores into the **Personal Score Tester**—to see whether you clear the Top `2,235` essay-marking gate and the Top `1,490` Reserve List cutoff, along with your estimated rank and percentiles.
    - Toggle the **Part 2 Score Distribution** chart between **Preliminary Ranking** and **Final Ranking** to see both passing (ranked) candidates and candidates who did not reach a component pass mark.
-4. **Share your exact scenario** using the **Share Scenario** button in the top bar, which generates both a compact URL and a formatted text summary.
+4. **Share your exact scenario:** The browser address bar updates automatically as you change sliders or presets so you can copy the URL directly at any time, or click **Share Scenario** in the top bar for a compact link plus a formatted text summary.
 
 ---
 
@@ -105,11 +105,11 @@ All Part 1 presets use equal Verbal and Num+Abs standard deviations ($`\sigma_V 
 
 | Preset | $`\mu_V`$ | $`\mu_{\text{NA}}`$ | $`\sigma_V = \sigma_{\text{NA}}`$ | $`\rho_{VN}^\theta`$ | Approx. Part 1 Pass Rate | What It Represents |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Baseline (JPP, same weighting)** | `10.5` | `10.5` | `3.4` | `0.65` | `~42.4%` | Balanced Part 1 calibrated to historical EPSO JPP ~42% pass rate |
-| **JPP rate & Verbal easier** | `11.5` | `9.8` | `3.4` | `0.65` | `~42.6%` | Same ~42% pass rate, but Verbal scores run higher while Num+Abs filters harder |
-| **JPP rate & NA easier** | `9.8` | `11.5` | `3.4` | `0.65` | `~42.2%` | Same ~42% pass rate, but Verbal is tougher (raising the value of each Verbal point) |
-| **Low pass rate** | `9.8` | `9.8` | `3.4` | `0.62` | `~33.0%` | Tougher Part 1 shrinking the Part 2 pool |
-| **High pass rate** | `11.8` | `11.8` | `3.4` | `0.65` | `~59.6%` | Lenient Part 1 expanding the Part 2 pool |
+| **Baseline (JPP, same weighting)** | `10.5` | `10.5` | `3.4` | `0.65` | `~42.6%` | Balanced Part 1 calibrated to historical EPSO JPP ~42% pass rate |
+| **JPP rate & Verbal easier** | `11.5` | `9.8` | `3.4` | `0.65` | `~42.8%` | Same ~42% pass rate, but Verbal scores run higher while Num+Abs filters harder |
+| **JPP rate & NA easier** | `9.8` | `11.5` | `3.4` | `0.65` | `~42.4%` | Same ~42% pass rate, but Verbal is tougher (raising the value of each Verbal point) |
+| **Low pass rate** | `9.8` | `9.8` | `3.4` | `0.62` | `~33.2%` | Tougher Part 1 shrinking the Part 2 pool |
+| **High pass rate** | `11.8` | `11.8` | `3.4` | `0.65` | `~59.7%` | Lenient Part 1 expanding the Part 2 pool |
 
 ### Part 2 Scenarios
 All Part 2 presets share $`\rho_{\text{NS},V} = -0.36`$, $`\rho_{\text{EUK,Dig}}^\theta = 0.45`$, $`\rho_{\text{EUK},E}^\theta = 0.42`$, $`\rho_{\text{Dig},E}^\theta = 0.28`$, and $`\rho_{V,\text{P2}}^\theta = 0.45`$.
@@ -160,7 +160,7 @@ Because Numerical Reasoning and Abstract Reasoning are distinct subtests ($`\rho
 \theta_{\text{Num}} = \sqrt{\frac{1 + \rho_{N,A}}{2}}\,\theta_{\text{NA}} + \sqrt{\frac{1 - \rho_{N,A}}{2}}\,\delta, \qquad \theta_{\text{Abs}} = \sqrt{\frac{1 + \rho_{N,A}}{2}}\,\theta_{\text{NA}} - \sqrt{\frac{1 - \rho_{N,A}}{2}}\,\delta, \qquad \delta \sim \mathcal{N}(0, 1) \perp \theta_{\text{NA}}
 ```
 
-This keeps $`\theta_{\text{Num}}, \theta_{\text{Abs}} \sim \mathcal{N}(0, 1)`$ with exact correlation `0.55`, preserves the exact Verbal ↔ Num+Abs composite correlation $`\rho_{VN}^\theta`$, and integrates $`\delta`$ out via 15-node Gauss-Hermite quadrature—realistically lowering composite Num+Abs reliability ($`\alpha_{\text{NA}} \approx 0.64`$) relative to a unidimensional 20-item test.
+This keeps $`\theta_{\text{Num}}, \theta_{\text{Abs}} \sim \mathcal{N}(0, 1)`$ with exact correlation `0.55`, preserves the exact Verbal ↔ Num+Abs composite correlation $`\rho_{VN}^\theta`$, and integrates $`\delta`$ out via 15-node Gauss-Hermite quadrature—capping ceiling variance and requiring steeper calibrated item discrimination relative to a unidimensional 20-item test ($`\alpha_{\text{NA}} \approx 0.64`$ at baseline $`a = 0.61`$).
 
 #### Law of Total Variance, Reliability, and Two-Stage High-SD Relief Valve
 For any $`(\bar{b}_k, a_k)`$, exact observed mean and variance are computed via **41-node Gauss-Hermite quadrature** (`GH41`) using the Law of Total Variance:
@@ -171,9 +171,9 @@ For any $`(\bar{b}_k, a_k)`$, exact observed mean and variance are computed via 
 
 - **Irreducible SD Floor ($`\sigma_{\min}`$):** Even as $`a_k \to 0.05`$, binomial noise prevents SD from dropping below $`\sigma_{\min} > 0`$.
 - **Two-Stage High-SD Relief Valve:** If a requested SD exceeds what a unimodal Gaussian $`\theta`$ can reach at `A_MAX = 2.40` and default $`\sigma_b = 0.75 / 0.85`$:
-  1. **Stage 1 (Latent Polarization First):** Keeps realistic item difficulties ($`\sigma_b = 0.75 / 0.85`$) while smoothly introducing a skew-matched two-group latent mixture gap $`g \in (0, 4.5]`$, so wide SDs come from a polarized candidate pool with realistic hard-item top drop-off rather than collapsing items into step functions.
+  1. **Stage 1 (Latent Polarization First):** Keeps realistic item difficulties ($`\sigma_b = 0.75 / 0.85`$) while smoothly introducing a skew-matched two-group latent mixture gap $`g \in (0, 4.5]`$, so wide SDs come from a polarized candidate pool with realistic hard-item top drop-off rather than collapsing items into step functions. (For EU Knowledge and Digital Skills, the warning badge tooltip recommends configuring **Part 2 Advanced → Pool Polarization** directly before pushing SD this high.)
   2. **Stage 2 (Secondary $`\sigma_b`$ Narrowing):** Only if even $`g = 4.5`$ cannot reach the target SD does the engine narrow $`\sigma_b`$ down toward a hard floor of `SIGMA_B_MIN = 0.35`, clamping cleanly beyond that feasible ceiling.
-- **Spearman Attenuation:** Observed cross-test correlations obey $`r_{12}^{\text{obs}} \approx \rho_{12}^\theta \sqrt{\alpha_1\,\alpha_2}`$ (roughly `r ≈ 0.41` in baseline Part 1).
+- **Spearman Attenuation:** Observed cross-test correlations obey $`r_{12}^{\text{obs}} \approx \rho_{12}^\theta \sqrt{\alpha_1\,\alpha_2}`$ (roughly `r ≈ 0.40` in baseline Part 1).
 
 #### Real-Time Moment Calibration
 Whenever you move a Mean or SD slider, `solveBBarForMean` (safeguarded Newton-Raphson with dynamic brackets scaled by $`1 / (D a_k)`$) and `calibrate3PLParamsOnly` (safeguarded regula-falsi over $`a_k \in [0.05, 2.40]`$, followed by two-stage relief when needed) solve the exact 4PL moments in real time.
@@ -303,7 +303,7 @@ Each of the `40,000` simulated active Part 2 sitters represents $`w = N_{\text{s
 #### Unified Grids, Shared 6,000-Draw CRN & Rao-Blackwellized Essay Probabilities
 Part 1 exact quadrature, Part 2 sitter sampling, and Section 3 per-Verbal Bayesian posteriors all share the identical **101 × 61 grid** across $`[-4.2, +4.2]`$, eliminating grid-support drift so `sum(estInReserveList)` tracks `estReserveListExAequo` within `±1.5%`.
 
-For each integer Verbal score $`v \in \{10, \dots, 20\}`$, the simulator reuses a single **shared 6,000-draw CRN bank** (`CRN.cond`) and **Rao-Blackwellizes the EUFTE essay step analytically**: given a draw clearing the Preliminary gate with conditional essay mean $`m_E`$ and residual SD $`s_E = \sigma_E^*\sqrt{r_E L_{44}^2 + (1 - r_E)}`$, it finds the minimum passing 0.5-point essay mark $`e_{\min} \in [5.0, 10.0]`$ clearing `finalCutoff` and adds the exact analytical pass probability:
+For each integer Verbal score $`v \in \{10, \dots, 20\}`$, the simulator reuses a single **shared 6,000-draw 6D Halton QMC CRN bank** (`CRN.cond`) and **Rao-Blackwellizes the EUFTE essay step analytically**: given a draw clearing the Preliminary gate with conditional essay mean $`m_E`$ and residual SD $`s_E = \sigma_E^*\sqrt{r_E L_{44}^2 + (1 - r_E)}`$, it finds the minimum passing 0.5-point essay mark $`e_{\min} \in [5.0, 10.0]`$ clearing `finalCutoff` and adds the exact analytical pass probability:
 
 ```math
 P\!\left(\text{discretize}(S_E^*) \ge e_{\min}\right) = 1 - \Phi\!\left(\frac{(e_{\min} - 0.25) - m_E}{s_E}\right)
@@ -315,7 +315,7 @@ This eliminates low-Verbal (`10–12/20`) Monte Carlo noise and guarantees smoot
 Every percentile in the app—including the 85th-percentile Digital Skills benchmark (`digBench85`), the **Min. EUK Target** percentile (`reqEukPct`), the **Personal Score Tester**, and all chart hover tooltips—uses the **strictly-below convention**: the share of active Part 2 sitters scoring strictly below score $`s`$.
 
 #### Common Random Numbers (CRN)
-All `40,000` main draws (stratified over `[0, 1)`) and the shared `6,000`-draw conditional bank are generated once at startup from a deterministic seeded PRNG (`mulberry32(20260514)`) and reused on every slider update, eliminating frame-to-frame jitter.
+All `40,000` main draws (Latin-Hypercube stratified across `[0, 1)`) and the shared `6,000`-draw 6D Cranley-Patterson Halton QMC conditional bank are generated once at startup from a deterministic seeded PRNG (`mulberry32(20260514)`) and reused on every slider update, eliminating frame-to-frame jitter.
 
 ---
 
@@ -413,7 +413,7 @@ Inside [`index.html`](./index.html), the application is structured into five cle
    - **Section 3 (`#results`):** Reserve List Odds & Min. EUK Target table (`10/20`–`20/20`), interactive **Personal Score Tester**, and the **Part 2 Score Distribution** `<canvas>` histogram with **Preliminary Ranking** / **Final Ranking** stage toggle and cutoff-straddling bar split.
    - **Section 4 (`#methodology`):** Expandable psychometric methodology and statistical disclaimer.
 3. **Simulation Engine (`<script id="irt-engine">`)** — Pure, DOM-free mathematical engine attached to `window.AD5Engine`. Because it has zero DOM dependencies, `src/simulation/ad5Engine.test.ts` loads and tests this exact `<script>` directly in a Node.js `vm` sandbox.
-4. **Application UI & Charts (`<script id="app-ui">`)** — State management, `requestAnimationFrame`-throttled render loop, high-DPI `<canvas>` renderers, hover/touch tooltips, Personal Score Tester bindings, and Share Scenario URL/summary generator.
+4. **Application UI & Charts (`<script id="app-ui">`)** — State management, `requestAnimationFrame`-throttled render loop, high-DPI `<canvas>` renderers, hover/touch tooltips, Personal Score Tester bindings, automatic URL bar sync (`history.replaceState`), and Share Scenario URL/summary generator.
 5. **Analytics (end of `<body>`)** — Lightweight Cloudflare Web Analytics and GoatCounter snippets.
 
 ---
@@ -440,7 +440,7 @@ Inside `<script id="irt-engine">`, the engine is organized into sequential secti
 - `discretizeEssay`, `essayMoments` (exact normal-CDF bin probabilities for the `[0, 10]`-censored score), and `calibrateEssay`.
 
 ### 5. Exact 2D Part 1 Quadrature, Probit Attrition & Shared CRN
-- `computePart1Exact` integrates on the unified **101 × 61** grid; `solveMeansForPassRate` solves equal mean shifts; `computeNoShowByVerbal` bisects the probit attrition threshold; `createCRNBank` initializes `40,000` main draws (`CRN.main` with exact PIT `zVNorm`) and the single shared `6,000`-draw conditional bank (`CRN.cond`).
+- `computePart1Exact` integrates on the unified **101 × 61** grid; `solveMeansForPassRate` solves equal mean shifts; `computeNoShowByVerbal` bisects the probit attrition threshold; `createCRNBank` initializes `40,000` Latin-Hypercube main draws (`CRN.main` with exact PIT `zVNorm`) and the single shared `6,000`-draw 6D Halton QMC conditional bank (`CRN.cond`).
 
 ### 6. End-to-End Simulation Runner (`runSimulation`)
 1. Calibrates all 5 tests, runs `computePart1Exact`, computes `noShowByV` / `attendByV`, and builds exact `margThVCdf` and `condZ1CdfBuf` on the unified `101 × 61` grid.
@@ -463,7 +463,7 @@ Inside `<script id="app-ui">`:
    - **Chart 1 (`drawPart1Chart`):** Verbal `0–20` nested bars showing All Sitters, active Part 2 Sitters (emerald contender zone vs. slate), hatched amber No-Shows, and eliminated `0–9` sitters.
    - **Mini Subtest Charts (`drawMiniSubChart`):** Three histograms in Section 2 comparing All Part 2 Sitters vs. *ex aequo* Essay-Marked candidates with pass-mark lines and personal score markers.
    - **Chart 2 (`drawPart2Chart`):** Section 3 Preliminary vs. Final histogram with passed vs. failed nested bars, splitting the single cutoff-straddling 1-point bar precisely at `cutX` (left slate, right emerald).
-5. **Accessible Tooltips & URL Hydration:** Plain-language hover/keyboard tooltips on all slider labels, 4PL parameters, KPI cutoff cells, High-SD relief badges, and Section 3 headers, plus one-click Share Scenario modal and automatic URL/hash restoration.
+5. **Accessible Tooltips & URL Sync/Hydration:** Plain-language hover/keyboard tooltips on all slider labels, 4PL parameters, KPI cutoff cells, High-SD relief badges (with Pool Polarization guidance for EUK and Digital Skills), and Section 3 headers, plus live `history.replaceState` URL bar syncing, one-click Share Scenario modal, and automatic URL/hash restoration.
 
 ---
 
@@ -476,7 +476,7 @@ Run `npm test` to execute all **28 tests** in [`src/simulation/ad5Engine.test.ts
 - Exact PIT normality (`|mean| < 0.02`, `|sd - 1| < 0.02`, `|skew| < 0.05`) on skewed active Part 2 sitters.
 - 6-term Hermite copula inversion (`invertCopulaCorr`) accurately matching target bivariate mixture correlations without $`\kappa_A \kappa_B`$ overshoot.
 - 5×5 differentiated Verbal couplings ($`\rho(V, \text{Essay}) > \rho(V, \text{EUK}) > \rho(V, \text{Dig})`$), Pre-Selection Pool comparative statics, and backward-compatible `pa=pre` URL round-tripping.
-- Unified `101 × 61` grids, shared `6,000`-draw `CRN.cond`, Rao-Blackwellized analytical essay probabilities yielding smooth monotonicity across `v = 10..20` and `±1.5%` Reserve List sum conservation.
+- Unified `101 × 61` grids, shared `6,000`-draw 6D Halton QMC `CRN.cond`, Rao-Blackwellized analytical essay probabilities yielding smooth monotonicity across `v = 10..20` and `±1.5%` Reserve List sum conservation.
 - EPSO *ex aequo* tie consistency across `runSimulation`, `verbalBreakdown`, histograms, and `evaluatePersonalScore`, plus `PRESETS.highVarEuk` two-group polarization with top drop-off at `30/30`.
 
 ---

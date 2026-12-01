@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EPSO AD5 2026 Competition Simulator</title>
-  <meta name="description" content="Self-contained psychometric simulator for the EPSO AD5 2026 competition using 3PL Item Response Theory, Poisson-Binomial exact scoring, and correlated Monte Carlo simulation." />
+  <meta name="description" content="Self-contained psychometric simulator for the EPSO AD5 2026 competition using 4PL Item Response Theory, Poisson-Binomial exact scoring, and correlated Monte Carlo simulation." />
   <meta property="og:title" content="EPSO AD5 2026 Competition Simulator" />
-  <meta property="og:description" content="Interactive 3PL Item Response Theory simulator for EPSO AD5 2026 pass rates, cutoffs, and reserve list probabilities." />
+  <meta property="og:description" content="Interactive 4PL Item Response Theory simulator for EPSO AD5 2026 pass rates, cutoffs, and reserve list probabilities." />
   <style>
     :root {
       --bg: #F6F7F9;
@@ -1836,11 +1836,11 @@
       <div class="presets-stack">
         <div class="presets-row" role="group" aria-label="Part 1 Scenario presets">
           <span class="presets-label">Part 1 Scenarios:</span>
-          <button type="button" class="preset-btn active" data-preset="baseline" title="Resets Part 1 &amp; Part 2 to baseline: ~42.4% joint pass (equal ~60% Verbal &amp; Num+Abs pass rates, σ = 3.4) with 32% Part 2 attrition (ρ = −0.36)">Baseline (JPP, same weighting)</button>
-          <button type="button" class="preset-btn" data-preset="jppVerbalEasier" title="Part 1 only: ~42.6% joint pass with easier Verbal (~71% pass) and tougher Num+Abs (~52% pass)">JPP rate &amp; Verbal easier</button>
-          <button type="button" class="preset-btn" data-preset="jppNaEasier" title="Part 1 only: ~42.2% joint pass with tougher Verbal (~51% pass) and easier Num+Abs (~71% pass)">JPP rate &amp; NA easier</button>
-          <button type="button" class="preset-btn" data-preset="lowPassRate" title="Part 1 only: ~33.0% joint pass rate (equal ~51% Verbal &amp; Num+Abs pass rates, ρ = 0.62)">Low pass rate</button>
-          <button type="button" class="preset-btn" data-preset="highPassRate" title="Part 1 only: ~59.6% joint pass rate (equal ~74% Verbal &amp; Num+Abs pass rates, σ = 3.4)">High pass rate</button>
+          <button type="button" class="preset-btn active" data-preset="baseline" title="Resets Part 1 &amp; Part 2 to baseline: ~42.6% joint pass (equal ~60% Verbal &amp; Num+Abs pass rates, σ = 3.4) with 32% Part 2 attrition (ρ = −0.36)">Baseline (JPP, same weighting)</button>
+          <button type="button" class="preset-btn" data-preset="jppVerbalEasier" title="Part 1 only: ~42.8% joint pass with easier Verbal (~71% pass) and tougher Num+Abs (~52% pass)">JPP rate &amp; Verbal easier</button>
+          <button type="button" class="preset-btn" data-preset="jppNaEasier" title="Part 1 only: ~42.4% joint pass with tougher Verbal (~51% pass) and easier Num+Abs (~71% pass)">JPP rate &amp; NA easier</button>
+          <button type="button" class="preset-btn" data-preset="lowPassRate" title="Part 1 only: ~33.2% joint pass rate (equal ~51–52% Verbal &amp; Num+Abs pass rates, ρ = 0.62)">Low pass rate</button>
+          <button type="button" class="preset-btn" data-preset="highPassRate" title="Part 1 only: ~59.7% joint pass rate (equal ~74% Verbal &amp; Num+Abs pass rates, σ = 3.4)">High pass rate</button>
         </div>
         <div class="presets-row" role="group" aria-label="Part 2 Scenario presets">
           <span class="presets-label">Part 2 Scenarios:</span>
@@ -1945,7 +1945,7 @@
         <div class="control-block slider-span-2">
           <div class="control-header">
             <label for="slPassRate" class="control-label">Joint Part 1 Pass Rate (P<sub>pass</sub> — Bidirectional Sync)</label>
-            <span class="control-val highlight" id="valPassRate">42.4% · 31,916 passers</span>
+            <span class="control-val highlight" id="valPassRate">42.6% · 32,060 passers</span>
           </div>
           <input type="range" id="slPassRate" class="accent-slider" min="3.0" max="100.0" step="0.5" value="42.5" />
           <div class="control-meta">
@@ -2027,7 +2027,7 @@
         <div class="control-block">
           <div class="control-header">
             <label for="slAttrition" class="control-label">Part 2 No-Show / Attrition Rate</label>
-            <span class="control-val highlight" id="valAttrition">32% · 21,896 active Part 2 sitters</span>
+            <span class="control-val highlight" id="valAttrition">32% · 21,801 active Part 2 sitters</span>
           </div>
           <input type="range" id="slAttrition" class="accent-slider" min="0" max="60" step="1" value="32" />
           <div class="control-meta">
@@ -2453,7 +2453,7 @@
             <p>Each multiple-choice test (Verbal 20 Qs, Num+Abs 20 Qs, EU Knowledge 30 Qs, Digital Skills 40 Qs) is modeled using the <strong>4-Parameter Logistic (4PL)</strong> IRT model rather than a naive Normal or Beta-Binomial approximation. For a candidate with standardized latent ability θ<sub>k</sub>, the probability of answering item <em>i</em> correctly is:</p>
             <div class="formula-box">P<sub>k,i</sub>(θ<sub>k</sub>) = c<sub>k,i</sub> + (d<sub>k,i</sub> − c<sub>k,i</sub>) / (1 + exp(−1.702 · a<sub>k</sub> · (θ<sub>k</sub> − b<sub>k,i</sub>)))</div>
             <p>Item difficulties are spaced heterogeneously across each item bank via normal quantiles b<sub>k,i</sub> = b̄<sub>k</sub> + σ<sub>b,k</sub> · Φ<sup>−1</sup>((i − 0.5) / N<sub>k</sub>), with σ<sub>b</sub> = 0.75 for Verbal, EUK, and Digital Skills and σ<sub>b</sub> = 0.85 for Num+Abs. Pseudo-guessing lower asymptotes reflect option counts attenuated by speededness: c = 0.22 for Verbal (L1, 4 options), c = 0.18 for Numerical (items 1–10, 5 options), c = 0.16 for heavily speeded Abstract Reasoning (items 11–20, 10 minutes), c = 0.23 for EU Knowledge (4 options), and c = 0.21 for speeded Digital Skills (40 questions in 30 minutes). Upper slipping/speededness asymptotes d<sub>k,i</sub> capture realistic ceiling friction on time-pressured tests: d = 0.95 for Abstract Reasoning, d = 0.97 for Digital Skills, and d = 1.00 for Verbal, Numerical, and EU Knowledge.</p>
-            <p>For the composite <strong>Num+Abs</strong> test, Numerical (items 1–10) and Abstract (items 11–20) use two independent centered 10-item difficulty grids and follow a <strong>bidimensional factor structure</strong> with subtest correlation ρ<sub>N,A</sub> = 0.55 via an exact orthogonal decomposition θ<sub>Num</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> + √((1−ρ<sub>N,A</sub>)/2)·δ and θ<sub>Abs</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> − √((1−ρ<sub>N,A</sub>)/2)·δ, preserving marginal N(0, 1) abilities and exact Verbal ↔ Num+Abs composite correlation while realistically lowering Num+Abs reliability compared to a unidimensional 20-item test.</p>
+            <p>For the composite <strong>Num+Abs</strong> test, Numerical (items 1–10) and Abstract (items 11–20) use two independent centered 10-item difficulty grids and follow a <strong>bidimensional factor structure</strong> with subtest correlation ρ<sub>N,A</sub> = 0.55 via an exact orthogonal decomposition θ<sub>Num</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> + √((1−ρ<sub>N,A</sub>)/2)·δ and θ<sub>Abs</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> − √((1−ρ<sub>N,A</sub>)/2)·δ, preserving marginal N(0, 1) abilities and exact Verbal ↔ Num+Abs composite correlation while capping ceiling variance and requiring steeper calibrated item discrimination relative to a unidimensional 20-item test.</p>
             <p>Given your chosen observed Mean (μ<sub>k</sub>) and SD (σ<sub>k</sub>), the engine calibrates (b̄<sub>k</sub>, a<sub>k</sub>) via 41-node Gauss-Hermite quadrature (and 15-node inner quadrature over δ for Num+Abs) with realistic discrimination capped at a<sub>max</sub> = 2.40. Because binomial measurement error E<sub>θ</sub>[SEM(θ)<sup>2</sup>] is strictly positive even as a<sub>k</sub> → 0.05, every MCQ test has an irreducible SD floor (σ<sub>min</sub>). At the high-SD end, if a requested SD exceeds what a single Gaussian θ can reach at a<sub>k</sub> = 2.40 and default σ<sub>b</sub>, a <strong>two-stage relief valve</strong> engages and displays the <strong>High standard deviation</strong> badge: Stage 1 smoothly introduces latent two-group polarization (gap g up to 4.5) while keeping realistic item difficulties (σ<sub>b</sub> = 0.75 / 0.85); only if even g = 4.5 is insufficient does Stage 2 narrow σ<sub>b</sub> down to a floor of σ<sub>b</sub> ≥ 0.35. Exact conditional score PMFs P(X<sub>k</sub> = s | θ) are computed via Poisson-Binomial dynamic programming on a unified 101-point θ grid across [−4.2, +4.2].</p>
           </div>
         </details>
@@ -2477,7 +2477,7 @@
               <li><strong>Active Part 2 Sitters (Fixed Sliders — default):</strong> Applies an exact <strong>Probability Integral Transform (PIT)</strong> z<sub>V</sub> = Φ<sup>−1</sup>(F<sub>sitter</sub>(θ<sub>V</sub>)) to map the skewed post-selection active sitter Verbal trait onto an exact N(0, 1) rank-normal before Cholesky multiplication, keeping realized Part 2 sitter means and SDs pinned directly to your sliders.</li>
               <li><strong>Pre-Selection Pool (Selection-Adjusted):</strong> Calibrates Part 2 traits on the unselected Part 1 sitter pool (θ<sub>V</sub>, θ<sub>NA</sub>) ~ N(0, 1) and feeds the exact post-selection draws (θ<sub>V</sub>, Z<sub>1</sub> | X<sub>V</sub> &ge; 10, X<sub>NA</sub> &ge; 10, Attended) through the 5×5 Cholesky factor. Increasing selective attrition or tightening Part 1 therefore organically lifts realized active Part 2 sitter means (displayed beneath each Part 2 slider) without paradoxically penalizing a fixed high-Verbal candidate's expected Part 2 score.</li>
             </ul>
-            <p>Cutoff estimation uses 40,000 stratified CRN draws, while Section 3 per-Verbal odds reuse a single <strong>shared 6,000-draw CRN bank</strong> across Verbal 10–20 with Rao-Blackwellized essays for smooth monotonicity even at 10–12/20. Both the Top 2,235 Preliminary gate and Top 1,490 Final cutoff apply EPSO's <strong>ex aequo</strong> tie rule: every eligible candidate scoring &ge; cutoff is admitted, and expanded ex aequo totals are surfaced in the KPI strip whenever ties occur.</p>
+            <p>Cutoff estimation uses <strong>40,000 Latin-Hypercube CRN draws</strong>, while Section 3 per-Verbal odds reuse a single <strong>shared 6,000-draw 6D Halton QMC CRN bank</strong> across Verbal 10–20 with Rao-Blackwellized essays for smooth monotonicity even at 10–12/20. Both the Top 2,235 Preliminary gate and Top 1,490 Final cutoff apply EPSO's <strong>ex aequo</strong> tie rule: every eligible candidate scoring &ge; cutoff is admitted, and expanded ex aequo totals are surfaced in the KPI strip whenever ties occur.</p>
           </div>
         </details>
 
@@ -7006,7 +7006,7 @@
         title: 'Verbal Standard Deviation (σ_V)',
         what: 'How widely Verbal Reasoning scores are spread around the mean across all 75,274 Part 1 sitters.',
         influences: 'The size of the top-scoring tail (16–20/20). A higher SD creates far more 18–20/20 scorers, pushing Part 2 cutoffs up and concentrating Reserve List seats at the top.',
-        reasonable: '3.0 – 3.8 (baseline 3.4). On a 20-item 4-option MCQ with ~22% guessing, pure random noise alone creates SD ≈ 2.0, while realistic cognitive tests with reliability α ≈ 0.65–0.78 sit around 3.2–3.8; above 4.5 implies an unusually polarized pool.'
+        reasonable: '3.0 – 3.8 (baseline 3.4). On a 20-item 4-option MCQ with ~22% guessing, pure random noise alone creates SD ≈ 2.0, while realistic cognitive tests sit around α ≈ 0.48–0.71 across 3.0–3.8 (0.62 at baseline 3.4); above 4.5 implies an unusually polarized pool.'
       },
       slNAMean: {
         title: 'Num+Abs Mean (μ_NA)',
@@ -7017,7 +7017,7 @@
         title: 'Num+Abs Standard Deviation (σ_NA)',
         what: 'How widely combined Numerical + Abstract scores are spread around the mean across all Part 1 sitters.',
         influences: 'The share of sitters clearing ≥ 10/20 (especially when the mean is near 10) and how strongly passing Num+Abs selects for higher Verbal ability.',
-        reasonable: '3.0 – 4.0 (baseline 3.4). On a 20-item combined Numerical + Abstract MCQ test, realistic cognitive spread with reliability α ≈ 0.65–0.78 sits around 3.0–4.0 (matching Verbal at 3.4 in the baseline); below 2.8 is unusually compressed, while above 4.6 implies extreme polarization.'
+        reasonable: '3.0 – 4.0 (baseline 3.4). On the bidimensional 20-item Numerical + Abstract MCQ test (ρ_N,A = 0.55), realistic cognitive spread sits around α ≈ 0.50–0.78 across 3.0–4.0 (0.64 at baseline 3.4); below 2.8 is unusually compressed, while above 4.6 implies extreme polarization.'
       },
       slPassRate: {
         title: 'Joint Part 1 Pass Rate (P_pass)',
@@ -7028,7 +7028,7 @@
         title: 'Latent Correlation: Verbal ↔ Num+Abs (ρ_VN)',
         what: 'Underlying correlation between true Verbal reasoning ability and Numerical+Abstract ability (before 20-question MCQ measurement error attenuates observed scores).',
         influences: 'Total joint Part 1 passers (higher correlation means the same people pass both tests) and P(Num+Abs ≥ 10 | V), which shifts Part 1 passers toward higher Verbal scores.',
-        reasonable: '0.55 – 0.72 (baseline 0.65). Observed reasoning subtests typically correlate around r ≈ 0.40–0.55; correcting for 20-item MCQ reliability (α ≈ 0.70) yields latent ρ ≈ 0.55–0.72. Below 0.35 treats them as nearly unrelated; above 0.80 treats them as almost the same test.'
+        reasonable: '0.55 – 0.72 (baseline 0.65). Observed reasoning subtests typically correlate around r ≈ 0.35–0.50; correcting for 20-item MCQ reliability (α ≈ 0.62–0.64 at baseline, giving r_obs ≈ 0.40) yields latent ρ ≈ 0.55–0.72. Below 0.35 treats them as nearly unrelated; above 0.80 treats them as almost the same test.'
       },
 
       // Part 2 attrition & correlation sliders
@@ -7047,34 +7047,34 @@
       // Part 2 test sliders
       slEukMean: {
         title: 'EU Knowledge Mean (μ_EUK)',
-        what: 'Average EU Knowledge score (out of 30, pass ≥ 15) across all active Part 2 sitters (taken in Language 2).',
+        what: 'Average EU Knowledge score (out of 30, pass ≥ 15, taken in Language 2) across active Part 2 sitters (or the unselected Part 1 pool when Pre-Selection Pool anchoring is enabled in Part 2 Advanced).',
         influences: 'Part 2 MCQ pass rate, Preliminary (30% weight) and Final (25% weight) cutoffs, and how high an EUK score is needed to offset a lower Verbal score.'
       },
       slEukSd: {
         title: 'EU Knowledge Standard Deviation (σ_EUK)',
-        what: 'How widely EU Knowledge scores are spread across all active Part 2 sitters.',
+        what: 'How widely EU Knowledge scores are spread across active Part 2 sitters (or the unselected Part 1 pool in Pre-Selection Pool anchoring mode).',
         influences: 'The thickness of the 24–30/30 upper tail. A wider SD raises Top 2,235 and Top 1,490 cutoffs and increases how much EUK separates contenders.',
-        reasonable: '4.5 – 6.0 (baseline 5.0). Because EUK is a study-dependent knowledge test in L2 drawn from published sources, preparation varies widely between casual and dedicated candidates (α ≈ 0.72–0.82). Below 3.5 implies uniform study effort; above 7.0 implies an extreme bimodal split.'
+        reasonable: '4.5 – 6.0 (baseline 5.0). Because EUK is a study-dependent knowledge test in L2 drawn from published sources, preparation varies widely (α ≈ 0.67–0.84 across 4.5–6.0; 0.75 at baseline 5.0). To model a sharply split specialist vs. casual pool (SD > 6.5), enable Pool Polarization in Part 2 Advanced before raising SD high.'
       },
       slDigMean: {
         title: 'Digital Skills Mean (μ_Dig)',
-        what: 'Average Digital Skills score (out of 40, pass ≥ 20) across all active Part 2 sitters (40 questions in 30 minutes, Language 2).',
+        what: 'Average Digital Skills score (out of 40, pass ≥ 20, 30 min speeded in Language 2) across active Part 2 sitters (or the unselected Part 1 pool in Pre-Selection Pool anchoring mode).',
         influences: 'Part 2 MCQ pass rate, the 85th-percentile Digital Skills benchmark in the Section 3 table, and both Preliminary (30% weight) and Final (25% weight) cutoffs.'
       },
       slDigSd: {
         title: 'Digital Skills Standard Deviation (σ_Dig)',
-        what: 'How widely Digital Skills scores (out of 40) are spread across all active Part 2 sitters.',
+        what: 'How widely Digital Skills scores (out of 40) are spread across active Part 2 sitters (or the unselected Part 1 pool in Pre-Selection Pool anchoring mode).',
         influences: 'How many candidates score 33–40/40, the 85th-percentile benchmark, and how strongly Digital Skills moves candidates across the Top 2,235 and Top 1,490 cutoffs.',
-        reasonable: '5.0 – 7.0 (baseline 6.5). On a 40-item speeded test covering tools, data, and security in L2, raw-point spread is naturally wider than on 20–30 item tests (α ≈ 0.75–0.85). Below 4.0 tightly compresses scores; above 8.0 implies an extreme gap between novices and specialists.'
+        reasonable: '5.0 – 7.0 (baseline 6.5). On a 40-item speeded test covering tools, data, and security in L2, raw-point spread is naturally wider than on 20–30 item tests (α ≈ 0.66–0.85 across 5.0–7.0; 0.82 at baseline 6.5). If you expect a sharp specialist vs. novice gap (SD > 7.5), enable Pool Polarization in Part 2 Advanced before raising SD high.'
       },
       slEssayMean: {
         title: 'EUFTE Essay Pool Mean (μ_E)',
-        what: 'Average EUFTE written essay score (0–10 in 0.5 steps, pass ≥ 5.0) across the full unselected Part 2 sitter pool—before Top 2,235 selection lifts the marked average.',
+        what: 'Average EUFTE written essay score (0–10 in 0.5 steps, pass ≥ 5.0) across the full active Part 2 sitter pool (or unselected Part 1 pool in Pre-Selection mode)—before Top 2,235 selection lifts the marked average.',
         influences: 'The essay pass rate among the Top 2,235 marked candidates and the Final Top 1,490 cutoff (15% Final weight; does not affect the Top 2,235 Preliminary gate).'
       },
       slEssaySd: {
         title: 'EUFTE Essay Pool Standard Deviation (σ_E)',
-        what: 'Spread of EUFTE essay scores across the unselected Part 2 sitter pool (combining true writing skill with inter-rater error at reliability r_E = 0.70).',
+        what: 'Spread of EUFTE essay scores across the full active Part 2 sitter pool (or unselected Part 1 pool in Pre-Selection mode), combining true writing skill with inter-rater error at reliability r_E = 0.70.',
         influences: 'How much a strong essay (7.5–9.0/10) can swing Final rankings among the Top 2,235 marked candidates, and how many marked candidates fail the 5.0/10 pass mark.',
         reasonable: '1.2 – 1.8 (baseline 1.5). Structured rubric-graded essays on a 0–10 scale typically cluster between 4.0 and 7.5 with SD around 1.3–1.7. Below 1.0 implies very tight central grading where essays barely change ranks; above 2.2 implies unusually wide use of the extremes.'
       },
@@ -7082,19 +7082,19 @@
       // Part 2 latent correlation sliders
       slRhoEukDig: {
         title: 'EU Knowledge ↔ Digital Skills (ρ_EUK,Dig)',
-        what: 'Latent correlation between EU Knowledge and Digital Skills abilities among Part 2 sitters.',
+        what: 'Latent correlation between EU Knowledge and Digital Skills abilities in the calibrated Part 2 pool (active sitters by default, or unselected Part 1 pool in Pre-Selection mode).',
         influences: 'How often the same candidates score high on both Part 2 MCQs simultaneously—higher correlation raises both Top 2,235 and Top 1,490 cutoffs because strong scores stack together.',
         reasonable: '0.30 – 0.55 (baseline 0.45). Both are L2 MCQ tests influenced by general diligence, test-taking speed, and L2 comprehension, but cover separate knowledge domains. Below 0.20 treats them as nearly independent; above 0.65 implies almost identical rankings on both.'
       },
       slRhoEukEssay: {
         title: 'EU Knowledge ↔ EUFTE Essay (ρ_EUK,E)',
-        what: 'Latent correlation between EU Knowledge and EUFTE essay writing ability among Part 2 sitters.',
+        what: 'Latent correlation between EU Knowledge and EUFTE essay writing ability in the calibrated Part 2 pool (active sitters by default, or unselected Part 1 pool in Pre-Selection mode).',
         influences: 'How much higher the Top 2,235 marked essay average rises above the full-pool mean, and how much the Final Top 1,490 cutoff climbs.',
         reasonable: '0.35 – 0.55 (baseline 0.42). Both reward EU policy literacy, institutional knowledge, and L2 fluency—so moderate positive correlation is expected—though essay drafting and structure are distinct enough to keep it below ~0.60.'
       },
       slRhoDigEssay: {
         title: 'Digital Skills ↔ EUFTE Essay (ρ_Dig,E)',
-        what: 'Latent correlation between Digital Skills and EUFTE essay writing ability among Part 2 sitters.',
+        what: 'Latent correlation between Digital Skills and EUFTE essay writing ability in the calibrated Part 2 pool (active sitters by default, or unselected Part 1 pool in Pre-Selection mode).',
         influences: 'Secondary upward selection on marked essay scores among candidates who reach the Top 2,235 via strong Digital Skills, modestly affecting the Final Top 1,490 cutoff.',
         reasonable: '0.15 – 0.40 (baseline 0.28). Typically the weakest Part 2 pair because technical/digital proficiency and formal policy drafting overlap mainly through general analytical skill and L2 reading speed.'
       },
@@ -7106,25 +7106,25 @@
       },
       slEukPolar: {
         title: 'EU Knowledge Pool Polarization (Gap g_EUK)',
-        what: 'Splits the Part 2 sitter pool into two latent EU Knowledge subgroups (casual/under-prepared vs. prepared specialists) measured in within-group SDs, linked to Verbal and other tests via a Gaussian copula.',
+        what: 'Splits the calibrated EU Knowledge pool into two latent subgroups (casual/under-prepared vs. prepared specialists) measured in within-group SDs, linked to Verbal and other tests via a Gaussian copula.',
         influences: 'At 0.0, latent ability is a standard bell curve (identical to default). Above ~2.3, EUK develops a casual lower hump plus a prepared-minority upper peak while keeping σ_b = 0.75 hard-item drop-off at 29–30/30 and preserving ρ_V,P2.',
-        reasonable: '0.0 (standard bell curve) or 2.5–3.8 to model institutional specialists alongside casual sitters.'
+        reasonable: '0.0 (standard bell curve, default in Baseline) or 2.5–3.8 to model institutional specialists alongside casual sitters (enabled at 3.0 in the High-Variance EU Knowledge preset).'
       },
       slEukPrepShare: {
         title: 'EU Knowledge Prepared Share (w_EUK)',
-        what: 'Percentage of active Part 2 sitters belonging to the upper (prepared / specialist) EU Knowledge group when Polarization > 0.',
+        what: 'Percentage of the calibrated EU Knowledge pool belonging to the upper (prepared / specialist) subgroup when Polarization > 0.',
         influences: 'Lower shares (20–35%) concentrate the casual majority in the lower hump and place a smaller specialist cohort in the upper peak. Has no effect while Gap g_EUK = 0.0.',
-        reasonable: '20%–40% if prepared specialists are a minority of Part 2 sitters.'
+        reasonable: '20%–40% if prepared specialists are a minority of Part 2 sitters (30% in the High-Variance EU Knowledge preset).'
       },
       slDigPolar: {
         title: 'Digital Skills Pool Polarization (Gap g_Dig)',
-        what: 'Splits Part 2 sitters into two latent Digital Skills subgroups (casual/generalists vs. prepared/technical sitters) measured in within-group SDs, linked via a Gaussian copula.',
+        what: 'Splits the calibrated Digital Skills pool into two latent subgroups (casual/generalists vs. prepared/technical sitters) measured in within-group SDs, linked via a Gaussian copula.',
         influences: 'At 0.0, latent ability is a standard bell curve (identical to default). Higher values create a two-group Digital Skills distribution while preserving hard-item top drop-off and ρ_V,P2.',
-        reasonable: '0.0 (standard bell curve) or 2.0–3.5 if you expect a sharp specialist/generalist split.'
+        reasonable: '0.0 (standard bell curve in all built-in presets) or 2.0–3.5 if you expect a sharp specialist/generalist split.'
       },
       slDigPrepShare: {
         title: 'Digital Skills Prepared Share (w_Dig)',
-        what: 'Percentage of active Part 2 sitters belonging to the upper (prepared / technical) Digital Skills group when Polarization > 0.',
+        what: 'Percentage of the calibrated Digital Skills pool belonging to the upper (prepared / technical) subgroup when Polarization > 0.',
         influences: 'Controls the relative size of the upper vs. lower Digital Skills subgroup. Has no effect while Gap g_Dig = 0.0.',
         reasonable: '25%–50% depending on how broad digital proficiency is in the pool.'
       },
@@ -7147,18 +7147,18 @@
       },
       colCondOdds: {
         title: 'Sitters Conditional RL Odds',
-        what: 'Estimated probability that a candidate with this Verbal score who passes Part 1 and sits Part 2 finishes in the Top 1,490 Reserve List—including Part 1 ↔ Part 2 correlation (ρ_V,P2).',
+        what: 'Estimated probability that a candidate with this Verbal score who passes Part 1 and sits Part 2 finishes in the Top 1,490 Reserve List (including EPSO ex aequo ties at the cutoff) with Part 1 ↔ Part 2 correlation (ρ_V,P2).',
         influences: 'Captures both the direct points from your Verbal score and the statistical link between higher Verbal ability and stronger Part 2 scores. Drives Est. in Reserve List and the green contender zone.'
       },
       colUncorrOdds: {
         title: 'Sitters RL Odds (No P1 Corr)',
-        what: 'Estimated probability of clearing the exact same simulated cutoffs if your Part 2 scores (EUK, Digital Skills, EUFTE) have zero correlation with your Part 1 Verbal score.',
+        what: 'Estimated probability of clearing the exact same simulated cutoffs (under EPSO ex aequo) if your Part 2 scores (EUK, Digital Skills, EUFTE) have zero correlation with your Part 1 Verbal score.',
         influences: 'Isolates the pure mathematical head start or handicap of your Verbal points alone—useful if you view your Part 2 preparation as independent of your Part 1 performance.'
       },
       colEstRL: {
         title: 'Est. in Reserve List',
-        what: 'Projected number of the 1,490 Reserve List winners coming from this Verbal score band (and their % of the Reserve List): Part 1 Passers × (1 − No-Show Rate at V) × Sitters Conditional RL Odds.',
-        influences: 'Shows the expected Verbal-score breakdown of the final 1,490 Reserve List (all rows sum to ~1,490).'
+        what: 'Projected number of Reserve List winners coming from this Verbal score band (and their % of the Reserve List): Part 1 Passers × (1 − No-Show Rate at V) × Sitters Conditional RL Odds.',
+        influences: 'Shows the expected Verbal-score breakdown of the final Reserve List (all rows sum to ~1,490, or slightly more whenever EPSO ex aequo ties occur at the cutoff).'
       },
       colMinTarget: {
         title: 'Min. EUK Target',
@@ -7193,7 +7193,7 @@
         title: 'Item Discrimination (a)',
         what: 'Controls how sharply each question separates stronger candidates from weaker ones in the 4PL model (capped at a_max = 2.40). Automatically solved to match your target SD.',
         influences: 'Higher a widens the score spread, raises test reliability (α), and pushes more candidates toward the extremes; lower a makes scores noisier and clustered closer to the mean.',
-        reasonable: '0.60–1.80 for standard EPSO tests; hitting 2.40 engages the high-SD relief valve.'
+        reasonable: '0.45–1.80 for standard EPSO tests (0.52–0.61 in Baseline); hitting 2.40 engages the high-SD relief valve.'
       },
       irtB: {
         title: 'Mean Item Difficulty (b̄)',
@@ -7223,7 +7223,7 @@
         title: 'Test Reliability (α)',
         what: 'The proportion of observed score variance driven by true underlying ability rather than item-level guessing and luck (analogous to Cronbach’s alpha).',
         influences: 'Higher α means observed scores track true ability closely and cross-test correlations stay strong; lower α means more random noise attenuating observed correlations and softening cutoffs.',
-        reasonable: '0.60–0.85 for 20–40 item multiple-choice tests (slightly lower on bidimensional Num+Abs with ρ_N,A = 0.55).'
+        reasonable: '0.60–0.85 for 20–40 item multiple-choice tests (Baseline: α_V = 0.62, α_NA = 0.64 on bidimensional Num+Abs with ρ_N,A = 0.55, α_EUK = 0.75, α_Dig = 0.82).'
       },
       p2Anchor: {
         title: 'Part 2 Pool Anchoring',
@@ -7278,16 +7278,46 @@
     function showSdReliefTooltip(anchor, calKey) {
       const cal = lastSim && lastSim.calibrations ? lastSim.calibrations[calKey] : null;
       if (!cal || !cal.reliefValveEngaged) return;
+      const isPart2Mcq = calKey === 'eukCal' || calKey === 'digCal';
+      const testLabel = calKey === 'eukCal' ? 'EU Knowledge' : 'Digital Skills';
+      const userPolar = calKey === 'eukCal' ? state.eukPolar : (calKey === 'digCal' ? state.digPolar : 0);
       const stage2Active = cal.sigmaB < cal.defaultSigmaB - 1e-4;
-      const stageDesc = stage2Active
-        ? `Stage 1 added two-group latent polarization up to g = ${cal.reliefGap.toFixed(1)} SD (w = ${Math.round(cal.reliefPrepSharePct)}%), and Stage 2 then narrowed item difficulty spread from σ_b = ${cal.defaultSigmaB.toFixed(2)} to ${cal.sigmaB.toFixed(2)} (floored at ≥ 0.35).`
-        : `Stage 1 kept realistic item difficulty spread (σ_b = ${cal.defaultSigmaB.toFixed(2)}) and discrimination (a = ${cal.a.toFixed(2)}) while smoothly adding two-group latent polarization (gap g = ${cal.reliefGap.toFixed(1)} SD, ${Math.round(cal.reliefPrepSharePct)}% upper group) so high variance comes from a split candidate pool instead of collapsing item difficulties.`;
+
+      let titleSuffix = 'latent polarization relief';
+      let stageDesc;
+      if (cal.reliefMode === 'sigmaB') {
+        titleSuffix = 'spread relief';
+        stageDesc = `With latent polarization already at g = ${cal.reliefGap.toFixed(1)} SD, Stage 2 narrowed item difficulty spread from σ_b = ${cal.defaultSigmaB.toFixed(2)} to ${cal.sigmaB.toFixed(2)} (floored at ≥ 0.35).`;
+      } else if (stage2Active) {
+        titleSuffix = 'polarization + spread relief';
+        stageDesc = `Stage 1 added two-group latent polarization up to g = ${cal.reliefGap.toFixed(1)} SD (${Math.round(cal.reliefPrepSharePct)}% upper group), and Stage 2 then narrowed item difficulty spread from σ_b = ${cal.defaultSigmaB.toFixed(2)} to ${cal.sigmaB.toFixed(2)} (floored at ≥ 0.35).`;
+      } else {
+        stageDesc = `Stage 1 kept realistic item difficulty spread (σ_b = ${cal.defaultSigmaB.toFixed(2)}) and discrimination (a = ${cal.a.toFixed(2)}) while smoothly adding two-group latent polarization (gap g = ${cal.reliefGap.toFixed(1)} SD, ${Math.round(cal.reliefPrepSharePct)}% upper group) so high variance comes from a split candidate pool instead of collapsing item difficulties.`;
+      }
+
+      const whatHappening = userPolar > 1e-4
+        ? `At this mean and your current polarization (g = ${userPolar.toFixed(1)}), realistic item discrimination (a ≤ 2.40) and default difficulty spread (σ_b = ${cal.defaultSigmaB.toFixed(2)}) can reach at most SD = ${cal.defaultSdMax.toFixed(2)} — below your ${cal.targetSd.toFixed(2)} setting.`
+        : `At this mean, a single bell-curve ability distribution with realistic item discrimination (a ≤ 2.40) and default difficulty spread (σ_b = ${cal.defaultSigmaB.toFixed(2)}) can reach at most SD = ${cal.defaultSdMax.toFixed(2)} — below your ${cal.targetSd.toFixed(2)} setting.`;
+
       const maxHitNote = cal.clampedSd === 'max'
         ? ` Even at maximum polarization (g = 4.5) and minimum item spread (σ_b = 0.35), the widest feasible SD at this mean is ${cal.effectiveSd.toFixed(2)}, so the model clamps there.`
         : '';
+
+      let recommendationHtml = '';
+      if (isPart2Mcq) {
+        if (userPolar < 1e-4) {
+          recommendationHtml = `<div class="it-sec"><strong>More realistic option:</strong> Before raising ${testLabel} SD this high, open <strong>Part 2 Advanced → Pool Polarization</strong> and set the polarization gap (g) and prepared share (w) directly. Modeling a split between prepared specialists and casual sitters explicitly is more realistic and keeps item discrimination moderate (a &lt; 2.40) without relying on automatic relief.</div>`;
+        } else if (userPolar < 4.49) {
+          recommendationHtml = `<div class="it-sec"><strong>More realistic option:</strong> Consider increasing <strong>Part 2 Advanced → Pool Polarization</strong> (gap g and prepared share w) further for ${testLabel} before raising SD this high, so the wider spread reflects your chosen specialist/casual split instead of automatic relief.</div>`;
+        } else {
+          recommendationHtml = `<div class="it-sec"><strong>Tip:</strong> ${testLabel} Pool Polarization in <strong>Part 2 Advanced</strong> is already at its maximum (g = 4.5). Lowering SD slightly or adjusting the prepared share (w) will keep the test within default item difficulty spread (σ_b = ${cal.defaultSigmaB.toFixed(2)}).</div>`;
+        }
+      }
+
       const html =
-        `<div class="it-title">High standard deviation — ${stage2Active ? 'polarization + spread relief' : 'latent polarization relief'}</div>` +
-        `<div class="it-sec"><strong>What’s happening:</strong> At this mean, a single bell-curve ability distribution with realistic item discrimination (a ≤ 2.40) and default difficulty spread (σ_b = ${cal.defaultSigmaB.toFixed(2)}) can reach at most SD = ${cal.defaultSdMax.toFixed(2)} — below your ${cal.targetSd.toFixed(2)} setting.</div>` +
+        `<div class="it-title">High standard deviation — ${titleSuffix}</div>` +
+        `<div class="it-sec"><strong>What’s happening:</strong> ${whatHappening}</div>` +
+        recommendationHtml +
         `<div class="it-sec"><strong>What the simulator is doing:</strong> ${stageDesc}${maxHitNote}</div>` +
         `<div class="it-sec"><strong>Effect on scores:</strong> Produces a polarized, two-group score distribution while preserving realistic hard-item drop-off at the top rather than creating an artificial ceiling spike.</div>` +
         `<div class="it-reasonable"><strong>When is this realistic?</strong> On a standard exam taken by a continuous candidate pool, an SD this high is usually unrealistic — mixed item difficulties, time pressure, and guessing naturally keep scores closer to the center. It becomes plausible mainly when the pool is sharply split between heavily prepared specialists and a large wave of casual, under-prepared applicants.</div>`;
