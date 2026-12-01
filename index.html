@@ -2540,7 +2540,7 @@
           </div>
           <textarea id="shareSummaryInput" class="share-textarea" readonly spellcheck="false" rows="6"></textarea>
           <div class="share-summary-actions">
-            <span class="share-foot-note">Opening the link restores these exact simulation parameters automatically.</span>
+            <span class="share-foot-note">The browser address bar also stays synced automatically; opening the link restores these exact parameters.</span>
             <button type="button" id="btnCopyShareSummary" class="btn-copy">Copy Summary</button>
           </div>
         </div>
@@ -5597,11 +5597,37 @@
     }
 
     let kpiSensCache = null;
+    let urlSyncTimer = null;
+
+    function syncUrlBarNow() {
+      if (urlSyncTimer) {
+        clearTimeout(urlSyncTimer);
+        urlSyncTimer = null;
+      }
+      try {
+        const qs = E.encodeScenarioParams(state);
+        const rawHash = window.location.hash || '';
+        const cleanHash = rawHash.includes('=') ? '' : rawHash;
+        const nextUrl = window.location.pathname + (qs ? `?${qs}` : '') + cleanHash;
+        const currUrl = window.location.pathname + (window.location.search || '') + rawHash;
+        if (nextUrl !== currUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      } catch (_err) {
+        // Ignore history restrictions in sandboxed iframes or file:// contexts
+      }
+    }
+
+    function scheduleUrlBarSync() {
+      if (urlSyncTimer) clearTimeout(urlSyncTimer);
+      urlSyncTimer = setTimeout(syncUrlBarNow, 150);
+    }
 
     function runAndRender() {
       const sim = E.runSimulation(state);
       lastSim = sim;
       kpiSensCache = null;
+      scheduleUrlBarSync();
 
       // Update KPI strip (surfacing EPSO ex aequo totals whenever ties expand counts)
       $('kpiPart1Passers').textContent = fmtInt(sim.estPart1Passers);
@@ -6804,6 +6830,7 @@
       if (state.p2Anchor === next) return;
       state.p2Anchor = next;
       syncControlsFromState();
+      syncUrlBarNow();
       scheduleUpdate();
     }
     $('btnAnchorActive').addEventListener('click', () => setPart2Anchor('active'));
@@ -6820,15 +6847,6 @@
         activePart1Preset = 'baseline';
         activePart2Preset = 'part2Baseline';
         passRateClampNote = '';
-        try {
-          const hasScenarioHash = window.location.hash && window.location.hash.includes('=');
-          if (window.location.search || hasScenarioHash) {
-            const cleanHash = hasScenarioHash ? '' : window.location.hash;
-            window.history.replaceState(null, '', window.location.pathname + cleanHash);
-          }
-        } catch (_err) {
-          // Ignore history restriction in sandboxed frames
-        }
       } else if (p.scope === 'part1') {
         E.PART1_KEYS.forEach(k => { state[k] = p[k]; });
         activePart1Preset = key;
@@ -6839,6 +6857,7 @@
       }
       syncControlsFromState();
       syncPresetButtons();
+      syncUrlBarNow();
       scheduleUpdate();
     }
 
@@ -7431,6 +7450,7 @@
 
     function openShareModal() {
       hideInfoTooltip();
+      syncUrlBarNow();
       const { url, qs } = buildCurrentShareUrl();
       shareUrlInput.value = url;
       const diffCount = qs ? qs.split('&').length : 0;
@@ -7536,13 +7556,29 @@
       }
     });
 
+    window.addEventListener('popstate', () => {
+      if (!hydrateStateFromUrl()) {
+        const base = E.PRESETS.baseline;
+        E.PART1_KEYS.forEach(k => { state[k] = base[k]; });
+        E.PART2_KEYS.forEach(k => { state[k] = base[k]; });
+        state.p2Anchor = base.p2Anchor || 'active';
+        activePart1Preset = 'baseline';
+        activePart2Preset = 'part2Baseline';
+        passRateClampNote = '';
+      }
+      syncControlsFromState();
+      syncPresetButtons();
+      scheduleUpdate();
+    });
+
     // Initial render
-    hydrateStateFromUrl();
+    const hadUrlOverrides = hydrateStateFromUrl();
     initInfoTooltips();
     syncControlsFromState();
     syncPresetButtons();
     syncPersonalInputs();
     runAndRender();
+    if (hadUrlOverrides) syncUrlBarNow();
   })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47cc02b0e4e943f287833d3dc09a236a"}'></script><!-- End Cloudflare Web Analytics -->

@@ -321,7 +321,7 @@ All `40,000` main draws (stratified over `[0, 1)`) and the shared `6,000`-draw c
 
 ## Sharing Scenarios with Compact URLs
 
-Click **Share Scenario** in the top navigation bar to:
+The browser address bar stays synced automatically via `history.replaceState` as you adjust sliders, presets, or anchoring modes (encoding only non-default parameters so you can copy the URL directly at any time). Click **Share Scenario** in the top navigation bar to:
 - Copy a **compact shareable link** pointing to `https://marcotamb.github.io/AD5_simulation/?...` that restores your exact slider configuration when opened by anyone.
 - Copy a **plain-text summary** of all assumptions and key results (Part 1 pass rate, active Part 2 sitters, Preliminary & Final cutoffs, and Reserve List odds by Verbal score) to paste into forums, Telegram/WhatsApp groups, or notes.
 
