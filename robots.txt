@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marcotamb.github.io/AD5_simulation/sitemap.xml

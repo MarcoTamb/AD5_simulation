@@ -3,10 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EPSO AD5 2026 Competition Simulator</title>
-  <meta name="description" content="Self-contained psychometric simulator for the EPSO AD5 2026 competition using 4PL Item Response Theory, Poisson-Binomial exact scoring, and correlated Monte Carlo simulation." />
-  <meta property="og:title" content="EPSO AD5 2026 Competition Simulator" />
-  <meta property="og:description" content="Interactive 4PL Item Response Theory simulator for EPSO AD5 2026 pass rates, cutoffs, and reserve list probabilities." />
+  <title>EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator</title>
+  <meta name="description" content="Estimate EPSO AD5 2026 cutoffs, minimum scores, Top 2,235 essay gate, and Top 1,490 Reserve List odds across Verbal, EU Knowledge, Digital Skills &amp; EUFTE." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#F6F7F9" />
+  <link rel="canonical" href="https://marcotamb.github.io/AD5_simulation/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='12' y='34' width='8' height='18' rx='2' fill='%2364748B'/%3E%3Crect x='24' y='26' width='8' height='26' rx='2' fill='%2364748B'/%3E%3Crect x='36' y='18' width='8' height='34' rx='2' fill='%2310B981'/%3E%3Crect x='48' y='12' width='8' height='40' rx='2' fill='%23059669'/%3E%3Cline x1='34' y1='10' x2='34' y2='54' stroke='%2360A5FA' stroke-width='2.5' stroke-dasharray='4 3'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://marcotamb.github.io/AD5_simulation/" />
+  <meta property="og:site_name" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator" />
+  <meta property="og:title" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator" />
+  <meta property="og:description" content="Estimate EPSO AD5 2026 cutoffs, minimum scores, Top 2,235 essay gate, and Top 1,490 Reserve List odds across Verbal, EU Knowledge, Digital Skills &amp; EUFTE." />
+  <meta property="og:image" content="https://marcotamb.github.io/AD5_simulation/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator — 75,274 Sitters, Top 2,235 Essays Marked, 1,490 Reserve List" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator" />
+  <meta name="twitter:description" content="Estimate EPSO AD5 2026 cutoffs, minimum scores, Top 2,235 essay gate, and Top 1,490 Reserve List odds across Verbal, EU Knowledge, Digital Skills &amp; EUFTE." />
+  <meta name="twitter:image" content="https://marcotamb.github.io/AD5_simulation/og-preview.png" />
+  <meta name="twitter:image:alt" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator — 75,274 Sitters, Top 2,235 Essays Marked, 1,490 Reserve List" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "EPSO AD5 2026 Cutoffs & Minimum Score Simulator",
+        "alternateName": "EPSO AD5 2026 Competition Simulator",
+        "url": "https://marcotamb.github.io/AD5_simulation/",
+        "image": "https://marcotamb.github.io/AD5_simulation/og-preview.png",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "description": "Interactive client-side psychometric simulator estimating EPSO AD5 2026 Part 1 pass rates, Top 2,235 essay-marking cutoffs, Top 1,490 Reserve List cutoffs, and minimum scores needed across Verbal Reasoning, Numerical and Abstract Reasoning, EU Knowledge, Digital Skills, and the EUFTE essay.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "featureList": [
+          "Exact 4PL Item Response Theory and Poisson-Binomial score modeling",
+          "Part 1 Joint Pass Rate solver across 75,274 sitters",
+          "Top 2,235 Preliminary essay-marking cutoff and Top 1,490 Final Reserve List cutoff simulation",
+          "Reserve List odds and minimum EU Knowledge target by Verbal Reasoning score (10/20 to 20/20)",
+          "Personal Score Tester with EPSO ex aequo tie handling and shareable scenario URLs"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the official EPSO AD5 2026 minimum pass scores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Official fixed minimum pass marks are Verbal Reasoning >= 10/20 and combined Numerical + Abstract Reasoning >= 10/20 in Part 1, followed by EU Knowledge >= 15/30, Digital Skills >= 20/40, and EUFTE written test >= 5.0/10 in Part 2. Meeting every pass mark gives a theoretical minimum score of 50.00/100, though competitive ranking cutoffs are much higher."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the expected EPSO AD5 2026 cutoffs for the essay gate and Reserve List?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "EPSO has not published official AD5 2026 score distributions or cutoffs. Because only the Top 2,235 eligible candidates (1.5x the 1,490 Reserve List) have their EUFTE essays marked and only the Top 1,490 enter the Reserve List, the actual cutoffs depend on Part 1 pass rates, Part 2 no-show attrition, and score spreads—all of which you can adjust in the simulator above."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are the EPSO AD5 2026 Preliminary and Final scores calculated out of 100?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Preliminary Ranking (determining the Top 2,235 essays marked) weights Verbal 40% (2.0 pts per question), EU Knowledge 30% (1.0 pt), and Digital Skills 30% (0.75 pts). Final Ranking (determining the Top 1,490 Reserve List) weights Verbal 35% (1.75 pts), EU Knowledge 25% (5/6 pt), Digital Skills 25% (0.625 pts), and EUFTE essay 15% (1.5 pts per mark). Numerical + Abstract is eliminatory only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What minimum Verbal Reasoning score is competitive for the AD5 2026 Reserve List?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any passing Verbal score from 10/20 to 20/20 remains mathematically eligible, because Verbal is worth 40% of the Preliminary score and 35% of the Final score. In typical scenarios, candidates scoring below the Part 2 sitter average need top-decile EU Knowledge and Digital Skills scores to clear the Top 2,235 essay-marking gate; Section 3 lists the exact Min. EUK Target for every Verbal score from 10/20 to 20/20."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Top 2,235 essay-marking gate interact with the Top 1,490 Reserve List cutoff?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your EUFTE essay is only marked if you pass both Part 2 MCQs (EUK >= 15/30 and Digital Skills >= 20/40) and finish among the Top 2,235 Preliminary scores. A strong essay cannot rescue a Preliminary score that misses the Top 2,235 gate, which is why the Personal Score Tester checks both gates separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does EPSO handle tied scores (ex aequo) at the AD5 cutoffs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under EPSO's ex aequo rule, every eligible candidate tied at the 2,235th Preliminary score has their essay marked, and every candidate with a passing marked essay tied at the 1,490th Final score is placed on the Reserve List. The simulator models ex aequo inclusion directly across both cutoffs and the Personal Score Tester."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #F6F7F9;
@@ -1482,8 +1583,71 @@
     }
 
     .doc-content a:hover,
-    .disclaimer-box a:hover {
+    .disclaimer-box a:hover,
+    .faq-section a:hover {
       color: var(--accent-hover);
+    }
+
+    /* Compact Subordinate FAQ (Bottom Reference) */
+    .faq-section {
+      background: var(--surface);
+      padding: 20px 24px;
+    }
+
+    .faq-section .section-header {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+    }
+
+    .faq-section .section-title {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+    }
+
+    .faq-section a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+
+    .faq-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+
+    .faq-q {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .faq-a {
+      margin: 0;
+      font-size: 12.75px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .noscript-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: #78350F;
+      line-height: 1.55;
     }
 
     footer {
@@ -1573,7 +1737,8 @@
       .slider-grid-p1,
       .part2-top-attrition,
       .corr-grid,
-      .score-compare-grid {
+      .score-compare-grid,
+      .faq-grid {
         grid-template-columns: 1fr;
       }
       .thresholds-row {
@@ -2473,6 +2638,52 @@
         <strong>Data &amp; Statistical Disclaimer:</strong> EPSO has not published official AD5 2026 score distributions, pass rates, item parameters, or competition cutoffs (only the official applicant count of 174,382, Part 1 sitter count of 75,274, essay-marking multiplier of 1.5×, reserve list target of 1,490, and test weightings are fixed competition facts). Historical JPP pass-rate reference: <a href="https://unionsyndicale.eu/wp-content/uploads/2023/10/Reply-to-the-Common-Front-14.07.2023-D7543288.pdf" target="_blank" rel="noopener noreferrer">Reply to the Common Front (14.07.2023, Union Syndicale PDF)</a>. All probabilities, ranks, and cutoffs displayed by this simulator are statistical estimates strictly conditioned on your chosen parameters and psychometric assumptions.
       </div>
     </section>
+
+    <!-- COMPACT FAQ: AD5 CUTOFFS & MINIMUM SCORES -->
+    <section id="faq" class="section faq-section" aria-labelledby="h-faq">
+      <div class="section-header">
+        <h2 id="h-faq" class="section-title">EPSO AD5 2026 Cutoffs &amp; Minimum Scores — Quick FAQ</h2>
+        <div class="section-meta"><a href="#personalTester">Check your scores in the Personal Score Tester &uarr;</a></div>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3 class="faq-q">What are the official EPSO AD5 2026 minimum pass scores?</h3>
+          <p class="faq-a">Official fixed minimum pass marks are Verbal Reasoning &ge; 10/20 and combined Numerical + Abstract Reasoning &ge; 10/20 in Part 1, followed by EU Knowledge &ge; 15/30, Digital Skills &ge; 20/40, and EUFTE written test &ge; 5.0/10 in Part 2. Meeting every pass mark gives a theoretical minimum score of 50.00/100, though competitive ranking cutoffs are much higher.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">What are the expected EPSO AD5 2026 cutoffs for the essay gate and Reserve List?</h3>
+          <p class="faq-a">EPSO has not published official AD5 2026 score distributions or cutoffs. Because only the Top 2,235 eligible candidates (1.5× the 1,490 Reserve List) have their EUFTE essays marked and only the Top 1,490 enter the Reserve List, the actual cutoffs depend on Part 1 pass rates, Part 2 no-show attrition, and score spreads—all of which you can adjust in the simulator above.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">How are the EPSO AD5 2026 Preliminary and Final scores calculated out of 100?</h3>
+          <p class="faq-a">Preliminary Ranking (determining the Top 2,235 essays marked) weights Verbal 40% (2.0 pts per question), EU Knowledge 30% (1.0 pt), and Digital Skills 30% (0.75 pts). Final Ranking (determining the Top 1,490 Reserve List) weights Verbal 35% (1.75 pts), EU Knowledge 25% (5/6 pt), Digital Skills 25% (0.625 pts), and EUFTE essay 15% (1.5 pts per mark). Numerical + Abstract is eliminatory only.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">What minimum Verbal Reasoning score is competitive for the AD5 2026 Reserve List?</h3>
+          <p class="faq-a">Any passing Verbal score from 10/20 to 20/20 remains mathematically eligible, because Verbal is worth 40% of the Preliminary score and 35% of the Final score. In typical scenarios, candidates scoring below the Part 2 sitter average need top-decile EU Knowledge and Digital Skills scores to clear the Top 2,235 essay-marking gate; Section 3 lists the exact Min. EUK Target for every Verbal score from 10/20 to 20/20.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">How does the Top 2,235 essay-marking gate interact with the Top 1,490 Reserve List cutoff?</h3>
+          <p class="faq-a">Your EUFTE essay is only marked if you pass both Part 2 MCQs (EUK &ge; 15/30 and Digital Skills &ge; 20/40) and finish among the Top 2,235 Preliminary scores. A strong essay cannot rescue a Preliminary score that misses the Top 2,235 gate, which is why the Personal Score Tester checks both gates separately.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">How does EPSO handle tied scores (ex aequo) at the AD5 cutoffs?</h3>
+          <p class="faq-a">Under EPSO's ex aequo rule, every eligible candidate tied at the 2,235th Preliminary score has their essay marked, and every candidate with a passing marked essay tied at the 1,490th Final score is placed on the Reserve List. The simulator models ex aequo inclusion directly across both cutoffs and the Personal Score Tester.</p>
+        </article>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="noscript-box">
+        <strong>JavaScript is required for interactive simulation.</strong> The EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator runs entirely in your browser to estimate Part 1 pass rates (75,274 sitters; pass Verbal &ge; 10/20 and Num+Abs &ge; 10/20), Top 2,235 Preliminary essay-marking cutoffs (40% Verbal, 30% EU Knowledge, 30% Digital Skills), and Top 1,490 Final Reserve List cutoffs (35% Verbal, 25% EU Knowledge, 25% Digital Skills, 15% EUFTE essay). Enable JavaScript to adjust scenarios and test your personal scores.
+      </div>
+    </noscript>
   </main>
 
   <footer>

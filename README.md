@@ -390,10 +390,13 @@ npm run build    # Produce production static bundle in dist/
 ```text
 .
 ├── index.html                        # Complete self-contained app (CSS + HTML + Engine + UI)
+├── og-preview.png                    # 1200×630 OpenGraph & X/Twitter social share card
+├── robots.txt                        # Crawler directives pointing to sitemap.xml
+├── sitemap.xml                       # Canonical URL sitemap for search indexing
 ├── src/
 │   └── simulation/
 │       └── ad5Engine.test.ts         # 28 automated unit & statistical tests (runs engine in Node VM)
-├── vite.config.ts                    # Vite dev/build config (base: './', port 3000)
+├── vite.config.ts                    # Vite dev/build config (base: './', port 3000, copies SEO assets)
 ├── package.json                      # Scripts & dev dependencies
 ├── eslint.config.js                  # ESLint configuration
 ├── tsconfig.json                     # TypeScript config for test/tooling files
@@ -408,7 +411,7 @@ Inside [`index.html`](./index.html), the application is structured into five cle
    - **Section 1 (`#part1`):** Verbal and bidimensional Num+Abs Mean/SD sliders, bidirectional **Joint Part 1 Pass Rate** slider, Part 1 Advanced diagnostics accordion, and the Part 1 Verbal distribution `<canvas>` chart.
    - **Section 2 (`#part2`):** Part 2 attrition & $`\rho_{\text{NS},V}`$ sliders, three side-by-side Part 2 test columns (EU Knowledge, Digital Skills, EUFTE Essay) with sliders, per-component pass-rate footers, and mini distribution `<canvas>` charts, plus the Part 2 Advanced **Pool Polarization & Latent Correlations** accordion.
    - **Section 3 (`#results`):** Reserve List Odds & Min. EUK Target table (`10/20`–`20/20`), interactive **Personal Score Tester**, and the **Part 2 Score Distribution** `<canvas>` histogram with **Preliminary Ranking** / **Final Ranking** stage toggle and cutoff-straddling bar split.
-   - **Section 4 (`#methodology`):** Expandable psychometric methodology and statistical disclaimer.
+   - **Section 4 (`#methodology`) & Bottom FAQ (`#faq`):** Expandable psychometric methodology, statistical disclaimer, and a compact FAQ covering EPSO AD5 2026 cutoffs and minimum scores (matched verbatim to `FAQPage` JSON-LD).
 3. **Simulation Engine (`<script id="irt-engine">`)** — Pure, DOM-free mathematical engine attached to `window.AD5Engine`. Because it has zero DOM dependencies, `src/simulation/ad5Engine.test.ts` loads and tests this exact `<script>` directly in a Node.js `vm` sandbox.
 4. **Application UI & Charts (`<script id="app-ui">`)** — State management, `requestAnimationFrame`-throttled render loop, high-DPI `<canvas>` renderers, hover/touch tooltips, Personal Score Tester bindings, automatic URL bar sync (`history.replaceState`), and Share Scenario URL/summary generator.
 5. **Analytics (end of `<body>`)** — Lightweight Cloudflare Web Analytics and GoatCounter snippets.

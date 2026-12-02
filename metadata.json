@@ -1,5 +1,5 @@
 {
   "name": "EPSO AD5 2026 Competition Simulator",
-  "description": "Self-contained psychometric simulator for the EPSO AD5 2026 competition using 4PL Item Response Theory, Poisson-Binomial exact scoring, and correlated Monte Carlo simulation.",
+  "description": "Estimate EPSO AD5 2026 cutoffs, minimum scores, Top 2,235 essay gate, and Top 1,490 Reserve List odds across Verbal, EU Knowledge, Digital Skills & EUFTE.",
   "requestFramePermissions": []
 }
