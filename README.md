@@ -61,10 +61,10 @@ Everything executes locally inside your browser (desktop or mobile) with zero se
 | Part 1 sitters ($`N_{\text{sit}}`$) | `75,274` (`43.2%` participation) | `CONSTANTS.N_SIT` |
 | Essay-marking gate ($`N_{\text{prelim}}`$) | Top `2,235` ($`1.5 \times 1{,}490`$) | `CONSTANTS.N_PRELIM` |
 | Reserve List target ($`N_{\text{RL}}`$) | `1,490` places | `CONSTANTS.N_RL` |
-| Verbal Reasoning (Part 1, L1) | `20` MCQs (4 options, $`c = 0.22`$, $`d = 1.00`$), pass $`\ge 10/20`$ | `TEST_SPECS.verbal` |
-| Numerical + Abstract (Part 1, L1) | Bidimensional ($`\rho_{N,A} = 0.55`$): `10` Num ($`c = 0.18, d = 1.00`$) + `10` speeded Abs ($`c = 0.17, d = 0.95`$), pass $`\ge 10/20`$ | `TEST_SPECS.na` |
-| EU Knowledge (Part 2, L2) | `30` MCQs (4 options, $`c = 0.23`$, $`d = 1.00`$), pass $`\ge 15/30`$ | `TEST_SPECS.euk` |
-| Digital Skills (Part 2, L2) | `40` MCQs in 30 min (speeded, $`c = 0.22`$, $`d = 0.97`$), pass $`\ge 20/40`$ | `TEST_SPECS.dig` |
+| Verbal Reasoning (Part 1, L1) | `20` MCQs (4 options, $`c = 0.22`$, $`d = 0.98`$), pass $`\ge 10/20`$ | `TEST_SPECS.verbal` |
+| Numerical + Abstract (Part 1, L1) | Bidimensional ($`\rho_{N,A} = 0.65`$): `10` Num ($`c = 0.18, d = 0.96`$) + `10` speeded Abs ($`c = 0.17, d = 0.95`$), pass $`\ge 10/20`$ | `TEST_SPECS.na` |
+| EU Knowledge (Part 2, L2) | `30` MCQs (4 options, $`c = 0.23`$, $`d = 0.98`$), pass $`\ge 15/30`$ | `TEST_SPECS.euk` |
+| Digital Skills (Part 2, L2) | `40` MCQs in 30 min (speeded, $`c = 0.22`$, $`d = 0.96`$), pass $`\ge 20/40`$ | `TEST_SPECS.dig` |
 | EUFTE Essay (Part 2, L2) | `0.0–10.0` (`0.5` steps, censored to `[0, 10]`, $`r_E = 0.70`$), pass $`\ge 5.0/10`$ | `CONSTANTS.ESSAY_*` |
 
 ### Exact Scoring Formulas (`/100`)
@@ -116,10 +116,10 @@ All Part 2 presets share $`\rho_{\text{NS},V} = -0.36`$, $`\rho_{\text{EUK,Dig}}
 
 | Preset | Part 2 Attrition | EUK ($`\mu`$ / $`\sigma`$) | Digital ($`\mu`$ / $`\sigma`$) | EUFTE ($`\mu`$ / $`\sigma`$) | What It Represents |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Part 2 Baseline** | `32%` | `17.5` / `5.0` | `25.8` / `6.5` | `5.5` / `1.5` | Central calibration with moderate difficulty and 32% no-show rate |
-| **Ceiling Crunch** | `32%` | `19.3` / `5.0` | `28.2` / `6.5` | `6.0` / `1.5` | High Part 2 scores compressing top candidates near the ceiling |
-| **Harsh Calibration** | `41%` | `14.3` / `5.0` | `23.9` / `6.5` | `5.2` / `1.5` | Harder Part 2 tests and higher attrition lowering raw cutoffs |
-| **High-Variance EU Knowledge** | `32%` | `14.5` / `7.0` (`g = 3.0`, `30%` prep) | `25.8` / `6.5` | `5.5` / `1.5` | Polarized EU Knowledge two-group mixture (institutional specialists vs. casual applicants) with realistic $`\sigma_b = 0.75`$ top drop-off; all other Part 2 tests at baseline |
+| **Part 2 Baseline** | `32%` | `15.9` / `5.3` (`g = 1.5`, `30%` prep) | `25.8` / `6.5` | `5.5` / `1.5` | Central calibration with mild EU Knowledge skewness and 32% no-show rate |
+| **Ceiling Crunch** | `32%` | `17.7` / `5.3` (`g = 1.5`, `30%` prep) | `28.2` / `6.5` | `6.0` / `1.5` | High Part 2 scores compressing top candidates near the ceiling |
+| **Harsh Calibration** | `32%` | `12.7` / `5.3` (`g = 1.5`, `30%` prep) | `23.9` / `6.5` | `5.2` / `1.5` | Tougher Part 2 calibration at baseline 32% attrition lowering raw cutoffs |
+| **High-Variance EU Knowledge** | `32%` | `14.5` / `6.0` (`g = 3.0`, `30%` prep) | `25.8` / `6.5` | `5.5` / `1.5` | Sharply polarized EU Knowledge two-group mixture (institutional specialists vs. casual applicants) with realistic $`\sigma_b = 0.85`$ top drop-off; all other Part 2 tests at baseline |
 
 ---
 
@@ -139,8 +139,9 @@ b_{k,i} = \bar{b}_k + \sigma_{b,k}\,\Phi^{-1}\!\left(\frac{(i \bmod G_k) + 0.5}{
 ```
 
 where $`\Phi^{-1}`$ is the inverse standard normal CDF, $`\bar{b}_k`$ is the test's overall difficulty shift, and:
-- For **Verbal** ($`N = 20`$), **EU Knowledge** ($`N = 30`$), and **Digital Skills** ($`N = 40`$): $`G_k = N_k`$ and $`\sigma_{b,k} = 0.75`$.
-- For **Numerical + Abstract** ($`N = 20`$): $`G_{\text{NA}} = 10`$ and $`\sigma_{b,\text{NA}} = 0.85`$, generating **two independent, centered 10-item difficulty grids**—one for the 10 Numerical items ($`c = 0.18, d = 1.00`$) and one for the 10 speeded Abstract items ($`c = 0.17, d = 0.95`$)—so guessing floors and speededness asymptotes are never confounded with item difficulty.
+- For **Verbal** ($`N = 20`$), $`G_V = 20`$ and $`\sigma_{b,V} = 0.75`$.
+- For **Numerical + Abstract** ($`N = 20`$): $`G_{\text{NA}} = 10`$ and $`\sigma_{b,\text{NA}} = 0.85`$, generating **two independent, centered 10-item difficulty grids**—one for the 10 Numerical items ($`c = 0.18, d = 0.96`$) and one for the 10 speeded Abstract items ($`c = 0.17, d = 0.95`$)—so guessing floors and slipping/speededness asymptotes are never confounded with item difficulty.
+- For syllabus-based Part 2 knowledge tests: **EU Knowledge** ($`N = 30`$) uses $`G_{\text{EUK}} = 30, \sigma_{b,\text{EUK}} = 0.85`$ and **Digital Skills** ($`N = 40`$) uses $`G_{\text{Dig}} = 40, \sigma_{b,\text{Dig}} = 0.80`$, reflecting wider item difficulty dispersion across core vs. niche syllabus topics.
 
 #### 4-Parameter Logistic (4PL) Item Response Function
 The probability that a candidate with ability $`\theta`$ answers item $`i`$ correctly is given by the **4PL model**:
@@ -150,17 +151,17 @@ P_{k,i}(\theta) = c_{k,i} + \frac{d_{k,i} - c_{k,i}}{1 + \exp\!\bigl(-D\,a_k\,(\
 ```
 
 - $`c_{k,i} \in [0.17, 0.23]`$ is the **pseudo-guessing lower asymptote** (`0.22` Verbal, `0.18` Numerical, `0.17` Abstract, `0.23` EUK, `0.22` Digital), attenuated slightly below raw $`1/\text{options}`$ without double-counting speededness already modeled by $`d_{k,i}`$.
-- $`d_{k,i} \in \{0.95, 0.97, 1.00\}`$ is the **upper slipping/speededness asymptote** (`0.95` on 10-minute speeded Abstract, `0.97` on 30-minute speeded Digital Skills, `1.00` on Verbal, Numerical, and EU Knowledge), preventing artificial ceiling stacking on speeded exams and setting $`\mu_{\max} = \sum d_{k,i} - 0.15`$.
-- $`a_k \in [0.05, 2.40]`$ is the **discrimination parameter**, capped at a realistic psychometric ceiling `A_MAX = 2.40`.
+- $`d_{k,i} \in \{0.95, 0.96, 0.98\}`$ is the **upper slipping/speededness asymptote** (`0.98` Verbal and EU Knowledge, `0.96` Numerical and 30-minute Digital Skills, `0.95` 10-minute Abstract), reflecting realistic test-day pacing/slips, preventing artificial ceiling stacking, and setting $`\mu_{\max} = \sum d_{k,i} - 0.15`$.
+- $`a_k \in [0.05, 1.80]`$ is the **discrimination parameter**, capped at a realistic psychometric ceiling `A_MAX = 1.80` (logistic slope $`D \cdot a_{\max} = 3.06`$).
 
 #### Bidimensional Composite Structure for Numerical + Abstract
-Because Numerical Reasoning and Abstract Reasoning are distinct subtests ($`\rho_{N,A} = 0.55`$), items `1–10` and `11–20` are driven by an exact orthogonal sum/difference decomposition around the composite Num+Abs factor $`\theta_{\text{NA}}`$:
+Because Numerical Reasoning and Abstract Reasoning are distinct subtests ($`\rho_{N,A} = 0.65`$), items `1–10` and `11–20` are driven by an exact orthogonal sum/difference decomposition around the composite Num+Abs factor $`\theta_{\text{NA}}`$:
 
 ```math
 \theta_{\text{Num}} = \sqrt{\frac{1 + \rho_{N,A}}{2}}\,\theta_{\text{NA}} + \sqrt{\frac{1 - \rho_{N,A}}{2}}\,\delta, \qquad \theta_{\text{Abs}} = \sqrt{\frac{1 + \rho_{N,A}}{2}}\,\theta_{\text{NA}} - \sqrt{\frac{1 - \rho_{N,A}}{2}}\,\delta, \qquad \delta \sim \mathcal{N}(0, 1) \perp \theta_{\text{NA}}
 ```
 
-This keeps $`\theta_{\text{Num}}, \theta_{\text{Abs}} \sim \mathcal{N}(0, 1)`$ with exact correlation `0.55`, preserves the exact Verbal ↔ Num+Abs composite correlation $`\rho_{VN}^\theta`$, and integrates $`\delta`$ out via 15-node Gauss-Hermite quadrature—capping ceiling variance and requiring steeper calibrated item discrimination relative to a unidimensional 20-item test ($`\alpha_{\text{NA}} \approx 0.64`$ at baseline $`a = 0.61`$).
+This keeps $`\theta_{\text{Num}}, \theta_{\text{Abs}} \sim \mathcal{N}(0, 1)`$ with exact correlation `0.65` (consistent with the baseline Verbal ↔ Num+Abs correlation $`\rho_{VN}^\theta = 0.65`$), preserves the exact composite correlation $`\rho_{VN}^\theta`$, and integrates $`\delta`$ out via 15-node Gauss-Hermite quadrature—capping ceiling variance and requiring steeper calibrated item discrimination relative to a unidimensional 20-item test ($`\alpha_{\text{NA}} \approx 0.63`$ at baseline $`a = 0.60`$).
 
 #### Law of Total Variance, Reliability, and Two-Stage High-SD Relief Valve
 For any $`(\bar{b}_k, a_k)`$, exact observed mean and variance are computed via **41-node Gauss-Hermite quadrature** (`GH41`) using the Law of Total Variance:
@@ -170,13 +171,13 @@ For any $`(\bar{b}_k, a_k)`$, exact observed mean and variance are computed via 
 ```
 
 - **Irreducible SD Floor ($`\sigma_{\min}`$):** Even as $`a_k \to 0.05`$, binomial noise prevents SD from dropping below $`\sigma_{\min} > 0`$.
-- **Two-Stage High-SD Relief Valve:** If a requested SD exceeds what a unimodal Gaussian $`\theta`$ can reach at `A_MAX = 2.40` and default $`\sigma_b = 0.75 / 0.85`$:
-  1. **Stage 1 (Latent Polarization First):** Keeps realistic item difficulties ($`\sigma_b = 0.75 / 0.85`$) while smoothly introducing a skew-matched two-group latent mixture gap $`g \in (0, 4.5]`$, so wide SDs come from a polarized candidate pool with realistic hard-item top drop-off rather than collapsing items into step functions. (For EU Knowledge and Digital Skills, the warning badge tooltip recommends configuring **Part 2 Advanced → Pool Polarization** directly before pushing SD this high.)
+- **Two-Stage High-SD Relief Valve:** If a requested SD exceeds what a unimodal Gaussian $`\theta`$ can reach at `A_MAX = 1.80` and default $`\sigma_b = 0.75 / 0.85 / 0.80`$:
+  1. **Stage 1 (Latent Polarization First):** Keeps realistic item difficulties ($`\sigma_b = 0.75 / 0.85 / 0.80`$) while smoothly introducing a skew-matched two-group latent mixture gap $`g \in (0, 4.5]`$, so wide SDs come from a polarized candidate pool with realistic hard-item top drop-off rather than collapsing items into step functions. (For EU Knowledge and Digital Skills, the warning badge tooltip recommends configuring **Part 2 Advanced → Pool Polarization** directly before pushing SD this high.)
   2. **Stage 2 (Secondary $`\sigma_b`$ Narrowing):** Only if even $`g = 4.5`$ cannot reach the target SD does the engine narrow $`\sigma_b`$ down toward a hard floor of `SIGMA_B_MIN = 0.35`, clamping cleanly beyond that feasible ceiling.
-- **Spearman Attenuation:** Observed cross-test correlations obey $`r_{12}^{\text{obs}} \approx \rho_{12}^\theta \sqrt{\alpha_1\,\alpha_2}`$ (roughly `r ≈ 0.40` in baseline Part 1).
+- **Spearman Attenuation:** Observed cross-test correlations obey $`r_{12}^{\text{obs}} \approx \rho_{12}^\theta \sqrt{\alpha_1\,\alpha_2}`$ (roughly `r ≈ 0.41` in baseline Part 1).
 
 #### Real-Time Moment Calibration
-Whenever you move a Mean or SD slider, `solveBBarForMean` (safeguarded Newton-Raphson with dynamic brackets scaled by $`1 / (D a_k)`$) and `calibrate3PLParamsOnly` (safeguarded regula-falsi over $`a_k \in [0.05, 2.40]`$, followed by two-stage relief when needed) solve the exact 4PL moments in real time.
+Whenever you move a Mean or SD slider, `solveBBarForMean` (safeguarded Newton-Raphson with dynamic brackets scaled by $`1 / (D a_k)`$) and `calibrate3PLParamsOnly` (safeguarded regula-falsi over $`a_k \in [0.05, 1.80]`$, followed by two-stage relief when needed) solve the exact 4PL moments in real time.
 
 ---
 
@@ -271,7 +272,7 @@ Given your overall **Part 2 Attrition** slider $`p_{\text{NS}}`$, 60-step bisect
 ```
 
 - When $`\rho_{\text{NS},V} = 0`$, every passer has the exact same no-show rate $`p_{\text{noShow}}(v) = p_{\text{NS}}`$ (uniform attrition).
-- Under Baseline ($`\rho_{\text{NS},V} = -0.36`$, $`p_{\text{NS}} = 32\%`$), `10/20` passers skip at a much higher rate while `20/20` passers skip at only `~4.8%`—which concentrates high Verbal scores inside the active Part 2 pool and raises Part 2 cutoffs.
+- Under Baseline ($`\rho_{\text{NS},V} = -0.36`$, $`p_{\text{NS}} = 32\%`$), `10/20` passers skip at a much higher rate while `20/20` passers skip at only `~4.7%`—which concentrates high Verbal scores inside the active Part 2 pool and raises Part 2 cutoffs.
 
 ---
 
@@ -423,7 +424,7 @@ Inside [`index.html`](./index.html), the application is structured into five cle
 Inside `<script id="irt-engine">`, the engine is organized into sequential sections:
 
 ### 1. Constants, Presets & Scoring Helpers
-- Freezes official EPSO parameters in `CONSTANTS` (including `NA_SUBTEST_RHO = 0.55`, `A_MAX = 2.40`, `SIGMA_B_MIN = 0.35`), separates `PART1_KEYS` and `PART2_KEYS` so presets can be mixed independently, and defines `PRESETS`, `calcPrelimScore`, and `calcFinalScore`.
+- Freezes official EPSO parameters in `CONSTANTS` (including `NA_SUBTEST_RHO = 0.65`, `A_MAX = 1.80`, `SIGMA_B_MIN = 0.35`), separates `PART1_KEYS` and `PART2_KEYS` so presets can be mixed independently, and defines `PRESETS`, `calcPrelimScore`, and `calcFinalScore`.
 
 ### 2. Mathematical Primitives, Quadrature & Copula Helpers
 - **Normal primitives:** `normInv`, `normPdf`, `erf`, and `normCdf`.
@@ -432,8 +433,8 @@ Inside `<script id="irt-engine">`, the engine is organized into sequential secti
 - **Unified ability grids (`THETA_GRID` & `Z1_GRID`):** 101 × 61 nodes across $`[-4.2, +4.2]`$ shared by Part 1 quadrature, Part 2 sampling, and Section 3 posteriors.
 
 ### 3. 4PL IRT Item Banks, Bidimensional Num+Abs, Moment Calibration & Exact Poisson-Binomial DP
-- `buildItemSpec` creates `TEST_SPECS` (`verbal`, `na`, `euk`, `dig`) with 4PL upper asymptotes (`d = 0.95` Abstract, `d = 0.97` Digital) and bidimensional Num+Abs (`subtestRho = 0.55`).
-- `calibrate3PLParamsOnly` solves for $`a \in [0.05, 2.40]`$, then applies the two-stage High-SD relief valve (Stage 1 skew-matched latent polarization $`g \le 4.5`$, Stage 2 $`\sigma_b \ge 0.35`$).
+- `buildItemSpec` creates `TEST_SPECS` (`verbal`, `na`, `euk`, `dig`) with realistic 4PL upper asymptotes (`d = 0.98` Verbal & EUK, `d = 0.96` Numerical & Digital, `d = 0.95` Abstract), difficulty spreads (`sigmaB = 0.75 / 0.85 / 0.85 / 0.80`), and bidimensional Num+Abs (`subtestRho = 0.65`).
+- `calibrate3PLParamsOnly` solves for $`a \in [0.05, 1.80]`$, then applies the two-stage High-SD relief valve (Stage 1 skew-matched latent polarization $`g \le 4.5`$, Stage 2 $`\sigma_b \ge 0.35`$).
 - `buildPoissonBinomialTable` runs exact Poisson-Binomial DP (integrating $`\delta`$ via `GH15` for Num+Abs) across all 101 `THETA_GRID` nodes, cached in `calibrationCache`.
 
 ### 4. EUFTE Essay Censored Latent Rater-Error Calibration
@@ -472,7 +473,7 @@ Inside `<script id="app-ui">`:
 Run `npm test` to execute all **28 tests** in [`src/simulation/ad5Engine.test.ts`](./src/simulation/ad5Engine.test.ts). The suite extracts `<script id="irt-engine">` directly from `index.html`, runs it inside a Node.js `vm` context, and verifies:
 
 - Official EPSO constants, exact Preliminary/Final scoring equations, and strictly-below percentiles.
-- 4PL upper asymptotes ($`d = 0.95`$ Abstract, $`d = 0.97`$ Digital), bidimensional Num+Abs ($`\rho_{N,A} = 0.55`$), moment matching, and two-stage High-SD relief valve (`A_MAX = 2.40`, Stage 1 polarization before Stage 2 $`\sigma_b \ge 0.35`$).
+- 4PL upper asymptotes ($`d = 0.98`$ Verbal & EUK, $`d = 0.96`$ Numerical & Digital, $`d = 0.95`$ Abstract), difficulty spreads ($`\sigma_b = 0.75 / 0.85 / 0.85 / 0.80`$), bidimensional Num+Abs ($`\rho_{N,A} = 0.65`$), moment matching, and two-stage High-SD relief valve (`A_MAX = 1.80`, Stage 1 polarization before Stage 2 $`\sigma_b \ge 0.35`$).
 - Exact PIT normality (`|mean| < 0.02`, `|sd - 1| < 0.02`, `|skew| < 0.05`) on skewed active Part 2 sitters.
 - 6-term Hermite copula inversion (`invertCopulaCorr`) accurately matching target bivariate mixture correlations without $`\kappa_A \kappa_B`$ overshoot.
 - 5×5 differentiated Verbal couplings ($`\rho(V, \text{Essay}) > \rho(V, \text{EUK}) > \rho(V, \text{Dig})`$), Active Sitters PIT anchoring, and backward-compatible URL decoding.
