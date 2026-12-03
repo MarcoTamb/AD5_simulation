@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 function copyRootSeoAssets() {
-  const files = ['og-preview.png', 'robots.txt', 'sitemap.xml'];
+  const files = ['og-preview.png', 'favicon.svg', 'favicon-96.png', 'robots.txt', 'sitemap.xml'];
   return {
     name: 'copy-root-seo-assets',
     closeBundle() {

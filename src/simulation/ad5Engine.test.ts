@@ -500,7 +500,7 @@ test('Num+Abs uses two independent symmetric 10-item normal quantile grids with 
   let sumAbsB = 0;
   for (let i = 0; i < 10; i++) {
     assert.equal(na.c[i], 0.18);
-    assert.equal(na.c[i + 10], 0.16);
+    assert.equal(na.c[i + 10], 0.17);
     assert.ok(Math.abs(na.bOffsets[i] - na.bOffsets[i + 10]) < 1e-12, `Subtest grids differ at item ${i}`);
     sumNumB += na.bOffsets[i];
     sumAbsB += na.bOffsets[i + 10];
@@ -578,7 +578,7 @@ test('High-SD Part 1 quadrature eliminates aliasing at vMean=11.0, vSd=5.0 and s
   assert.equal(E.PRESETS.harshFatigue.attrition, 41);
   assert.equal(E.PRESETS.harshFatigue.eukMean, 14.3);
   assert.equal(E.PRESETS.harshFatigue.digMean, 23.9);
-  assert.equal(E.TEST_SPECS.dig.c[0], 0.21);
+  assert.equal(E.TEST_SPECS.dig.c[0], 0.22);
 
   // High-SD Verbal distribution must be smooth without artificial dip at 12-13 between peaks at 10 and 15
   const vCal = E.calibrate3PL('verbal', 11.0, 5.0, 10);

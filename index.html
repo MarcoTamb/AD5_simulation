@@ -8,10 +8,11 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#F6F7F9" />
   <link rel="canonical" href="https://marcotamb.github.io/AD5_simulation/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Crect x='12' y='34' width='8' height='18' rx='2' fill='%2364748B'/%3E%3Crect x='24' y='26' width='8' height='26' rx='2' fill='%2364748B'/%3E%3Crect x='36' y='18' width='8' height='34' rx='2' fill='%2310B981'/%3E%3Crect x='48' y='12' width='8' height='40' rx='2' fill='%23059669'/%3E%3Cline x1='34' y1='10' x2='34' y2='54' stroke='%2360A5FA' stroke-width='2.5' stroke-dasharray='4 3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://marcotamb.github.io/AD5_simulation/" />
-  <meta property="og:site_name" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator" />
+  <meta property="og:site_name" content="EPSO AD5 2026 Simulator" />
   <meta property="og:title" content="EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator" />
   <meta property="og:description" content="Estimate EPSO/AD/427/26 Graduate administrators AD5 cutoffs, minimum scores, and Reserve List odds across Verbal, EU Knowledge, Digital Skills &amp; EUFTE." />
   <meta property="og:image" content="https://marcotamb.github.io/AD5_simulation/og-preview.png" />
@@ -39,6 +40,13 @@
         "browserRequirements": "Requires JavaScript",
         "isAccessibleForFree": true,
         "inLanguage": "en",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-03",
+        "author": {
+          "@type": "Person",
+          "name": "marcotamb",
+          "url": "https://github.com/marcotamb/AD5_simulation"
+        },
         "description": "Interactive client-side psychometric simulator estimating EPSO AD5 2026 Part 1 pass rates, Top 2,235 essay-marking cutoffs, Top 1,490 Reserve List cutoffs, and minimum scores needed across Verbal Reasoning, Numerical and Abstract Reasoning, EU Knowledge, Digital Skills, and the EUFTE essay.",
         "offers": {
           "@type": "Offer",
@@ -50,7 +58,7 @@
           "Part 1 Joint Pass Rate solver across 75,274 sitters",
           "Top 2,235 Preliminary essay-marking cutoff and Top 1,490 Final Reserve List cutoff simulation",
           "Reserve List odds and minimum EU Knowledge target by Verbal Reasoning score (10/20 to 20/20)",
-          "Personal Score Tester with EPSO ex aequo tie handling and shareable scenario URLs"
+          "Personal Score Calculator and Tester with EPSO ex aequo tie handling and shareable scenario URLs"
         ]
       },
       {
@@ -61,7 +69,7 @@
             "name": "What are the official EPSO AD5 2026 minimum pass scores?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Official fixed minimum pass marks are Verbal Reasoning >= 10/20 and combined Numerical + Abstract Reasoning >= 10/20 in Part 1, followed by EU Knowledge >= 15/30, Digital Skills >= 20/40, and EUFTE written test >= 5.0/10 in Part 2. Meeting every pass mark gives a theoretical minimum score of 50.00/100, though competitive ranking cutoffs are much higher."
+              "text": "Official fixed minimum pass marks under Notice of Competition EPSO/AD/427/26 are Verbal Reasoning ≥ 10/20 and combined Numerical + Abstract Reasoning ≥ 10/20 in Part 1, followed by EU Knowledge ≥ 15/30, Digital Skills ≥ 20/40, and EUFTE written test ≥ 5.0/10 in Part 2. Meeting every pass mark gives a theoretical minimum score of 50.00/100, though competitive ranking cutoffs are much higher."
             }
           },
           {
@@ -69,7 +77,7 @@
             "name": "What are the expected EPSO AD5 2026 cutoffs for the essay gate and Reserve List?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "EPSO has not published official AD5 2026 score distributions or cutoffs. Because only the Top 2,235 eligible candidates (1.5x the 1,490 Reserve List) have their EUFTE essays marked and only the Top 1,490 enter the Reserve List, the actual cutoffs depend on Part 1 pass rates, Part 2 no-show attrition, and score spreads—all of which you can adjust in the simulator above."
+              "text": "EPSO has not published official AD5 2026 score distributions or cutoffs. Under this simulator's unofficial Baseline model (~42.6% Part 1 pass rate and 32% Part 2 attrition), the estimated Top 2,235 Preliminary essay-marking cutoff is 77.50/100 and the Top 1,490 Final Reserve List cutoff is 77.29/100. Because only the Top 2,235 eligible candidates (1.5× the 1,490 Reserve List) have their EUFTE essays marked and only the Top 1,490 enter the Reserve List, the actual cutoffs depend on Part 1 pass rates, Part 2 no-show attrition, and score spreads—all of which you can adjust in the simulator above."
             }
           },
           {
@@ -118,6 +126,70 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. All presets, default parameters, and scenarios are solely the author's own assumptions and modeling choices, provided for informational and exploratory purposes only. They are not official forecasts and may be wrong—possibly extremely so—because actual AD5 2026 score distributions, pass rates, attrition, and cutoffs are unknown until EPSO publishes them. Do not rely on this tool as official guidance; always refer to official EPSO communications on the EU Careers website."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When are the results coming out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "EPSO has not yet published Part 1 results for the November 2026 reasoning tests. In its post-testing update, EPSO confirmed that Part 1 results will be released immediately after the retest session scheduled for Q1 2027, so all candidates receive their results at the same time. Part 2 (EU Knowledge, Digital Skills, and the EUFTE written test) is expected in spring 2027, with EU Knowledge source references published roughly two months beforehand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is EPSO busy with at the moment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Between the November 2026 Part 1 sessions (over 75,000 sitters across 18 sessions in 24 EU languages) and the release of results, EPSO and the Selection Board are processing individual technical complaints and test-provider support tickets, reviewing candidate-flagged items for possible question neutralisation, organising the Q1 2027 retests for validated technical incidents so all candidates are scored simultaneously under equal treatment, and preparing the Part 2 testing phase for spring 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I be able to retest if I had technical problems?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you followed the strict two-step complaint procedure set out in Notice of Competition EPSO/AD/427/26 (as amended by OJ C/2026/3362): (1) report the technical issue immediately during the test via the test provider's support channel or proctor and obtain a ticket number (having passed the mandatory pre-test system check and met all technical requirements); and (2) file a formal complaint through your Single Candidate Portal (SCP) within 3 calendar days, starting from the day after your test. Candidates whose complaints are validated by EPSO are invited to a Q1 2027 retest covering the entire affected test module, which invalidates any partial attempt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the questions be published?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Under Article 6 of Annex III to the EU Staff Regulations (\"The proceedings of the Selection Board shall be secret\")—consistently upheld by the EU Courts—EPSO does not publish its validated item bank, actual test questions, or individual answer keys. Keeping items confidential allows EPSO to preserve test integrity and reuse calibrated questions across competitions; candidates only receive their final test scores and sample practice tests on the EU Careers website."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Were the questions in Part 1 all the same across all candidates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Part 1 took place across 18 online testing sessions between 9 and 13 November 2026 in all 24 official EU languages. Rather than administering a single identical test form to over 75,000 sitters, EPSO draws individual question sets from a large, psychometrically calibrated item bank designed to deliver equivalent overall difficulty across sessions and language versions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there national quotas on the reserve list?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No—entry onto the Top 1,490 Reserve List is strictly merit- and score-based, and Article 27(1) of the EU Staff Regulations expressly prohibits reserving posts for nationals of any specific Member State. However, Article 27(2) of the Staff Regulations (and Article 12(1) of the Conditions of Employment of Other Servants) allows institutions to adopt \"appropriate measures\" to address significant, unjustified geographical imbalances at the post-Reserve-List recruitment stage within Article 29 procedures. Under Commission Decision C(2025) 7357 of 6 November 2025, the European Commission established nationality guiding rates (20% population, 80% European Parliament seat share), identified 15 under-represented nationalities at AD5–AD8 (AT, CY, CZ, DE, DK, EE, FI, IE, LU, MT, NL, PL, PT, SE, SK), and—in Articles 11 and 12—introduced nationality-oriented hiring targets and tie-breaking preference for under-represented nationals when shortlisted Reserve List candidates have equal merits. On 15 January 2026, Spain challenged Articles 11 and 12 before the General Court in Case T-28/26 (Spain v Commission, OJ C/2026/1355), invoking Articles 1d and 27 of the Staff Regulations (alongside Article 9 TEU, Article 18 TFEU, and Article 21 of the Charter). Pending the Court's judgment, C(2025) 7357 affects Commission recruitment off the reserve list, not qualification onto it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I challenge a flawed question (neutralisation) or request a review of my results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, within tight deadlines specified in Notice EPSO/AD/427/26. If you believe an MCQ contained a substantive or translation error, you can submit a neutralisation request through your Single Candidate Portal within 3 calendar days of the test; if the Selection Board neutralises an item, it is removed from scoring for all affected candidates and its points are redistributed among the remaining items in that test. Once results are published, you may also request an internal review by the Selection Board within 10 calendar days of notification, file an administrative complaint under Article 90(2) of the Staff Regulations within 3 months, or appeal to the General Court under Article 270 TFEU."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after making the AD5 2026 Reserve List — how long is it valid and is a job guaranteed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Placing in the Top 1,490 (plus ex aequo ties) puts your profile on the Reserve List from which EU institutions recruit AD5 officials, but it does not automatically guarantee a job offer. Recruiting services invite Reserve List laureates for competency-based interviews matching specific vacancies, and reserve lists are typically valid initially until 31 December of the year following publication (and are frequently extended by EPSO and the institutions if vacancies remain)."
             }
           }
         ]
@@ -326,6 +398,29 @@
     .constants-line span strong {
       color: var(--text-secondary);
       font-weight: 600;
+    }
+
+    .hero-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .hero-jump-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
     }
 
     /* Presets Bar */
@@ -713,6 +808,43 @@
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .irt-diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .irt-diag-grid.no-top-divider {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .irt-diag-item {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .irt-diag-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .irt-diag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* Part 2 Cards Layout (flat columns separated by dividers, no card-in-card) */
@@ -1177,6 +1309,7 @@
     /* Results Table */
     .table-wrap {
       width: 100%;
+      min-height: 498px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       margin-bottom: 24px;
@@ -1605,22 +1738,71 @@
       color: var(--accent-hover);
     }
 
-    /* Compact Subordinate FAQ (Bottom Reference) */
-    .faq-section {
+    /* Fixed Model Constants Summary Table (Section 5 Accordion) */
+    .constants-doc-note {
+      font-size: 12.25px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 10px;
+    }
+
+    .constants-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       background: var(--surface);
-      padding: 20px 24px;
     }
 
-    .faq-section .section-header {
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+    .constants-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.75px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .faq-section .section-title {
-      font-size: 15.5px;
+    .constants-table th {
+      text-align: left;
+      padding: 9px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .constants-table td {
+      padding: 9px 14px;
       color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
     }
 
+    .constants-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .constants-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .constants-table .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .constants-table [data-tip] {
+      cursor: help;
+      text-decoration: underline dotted var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    /* Section 4 Quick FAQ */
     .faq-section a {
       color: var(--accent);
       font-weight: 500;
@@ -1677,6 +1859,16 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 16px;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    footer a:hover {
+      color: var(--accent);
     }
 
     /* Responsive Breakpoints */
@@ -1754,6 +1946,7 @@
       .slider-grid-p1,
       .part2-top-attrition,
       .corr-grid,
+      .irt-diag-grid,
       .score-compare-grid,
       .faq-grid {
         grid-template-columns: 1fr;
@@ -1971,6 +2164,7 @@
         <a href="#part1">Part 1 Reasoning</a>
         <a href="#part2">Part 2 Ranking</a>
         <a href="#results">Odds &amp; Tester</a>
+        <a href="#faq">FAQ</a>
         <a href="#methodology">Methodology</a>
       </nav>
       <div class="topbar-actions">
@@ -1986,14 +2180,17 @@
     <section class="hero" aria-label="Competition overview and scenarios">
       <div class="hero-top">
         <div>
-          <h1>EPSO AD5 2026 Competition Simulator</h1>
-          <p class="subtitle">75,274 Part 1 Sitters · Top 2,235 Essays Marked · 1,490 Reserve List</p>
+          <h1>EPSO AD5 2026 Cutoffs &amp; Minimum Score Simulator</h1>
+          <p class="subtitle">Estimate Part 1 pass rates, minimum scores, the Top 2,235 essay-marking gate, and Top 1,490 Reserve List cutoffs—or calculate your personal competition score.</p>
           <div class="constants-line">
-            <span><strong>Registered:</strong> 174,382 (43.2% sat Part 1)</span>
+            <span><strong>Notice:</strong> EPSO/AD/427/26</span>
+            <span><strong>Sitters:</strong> 75,274 Part 1 (of 174,382 registered · 43.2%)</span>
+            <span><strong>Targets:</strong> Top 2,235 essays marked · 1,490 Reserve List</span>
             <span><strong>Part 1 Pass:</strong> Verbal &ge; 10/20 &amp; Num+Abs &ge; 10/20</span>
             <span><strong>Part 2 Pass:</strong> EUK &ge; 15/30 · Dig &ge; 20/40 · EUFTE &ge; 5.0/10</span>
           </div>
         </div>
+        <a href="#personalTester" class="hero-jump-link">Jump to Personal Score Tester &darr;</a>
       </div>
 
       <div class="presets-stack">
@@ -2018,36 +2215,36 @@
     <section class="kpi-strip" aria-label="Key simulated competition metrics">
       <div class="kpi-cell">
         <div class="kpi-label">Est. Part 1 Passers</div>
-        <div class="kpi-value" id="kpiPart1Passers">—</div>
-        <div class="kpi-sub" id="kpiPart1PassRate">—</div>
+        <div class="kpi-value" id="kpiPart1Passers">32,041</div>
+        <div class="kpi-sub" id="kpiPart1PassRate">42.6% of 75,274 sitters</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">Est. Part 2 Sitters</div>
-        <div class="kpi-value" id="kpiPart2Sitters">—</div>
-        <div class="kpi-sub" id="kpiAttritionNote">—</div>
+        <div class="kpi-value" id="kpiPart2Sitters">21,788</div>
+        <div class="kpi-sub" id="kpiAttritionNote">32% no-show (4.8% at 20/20)</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label">Baseline Passer Odds</div>
-        <div class="kpi-value" id="kpiBaselineOdds">—</div>
-        <div class="kpi-sub" id="kpiBaselineRatio">1,490 / Part 1 Passers</div>
+        <div class="kpi-value" id="kpiBaselineOdds">4.65%</div>
+        <div class="kpi-sub" id="kpiBaselineRatio">1,490 / 32,041 passers</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label has-info-tip" id="kpiPrelimLabel" data-kpi-sens="prelim" tabindex="0">Top 2,235 Prelim Cutoff</div>
-        <div class="kpi-value accent" id="kpiPrelimCutoff">—</div>
-        <div class="kpi-sub" id="kpiPrelimSub">Essay marking gate (/100)</div>
+        <div class="kpi-value accent" id="kpiPrelimCutoff">77.50</div>
+        <div class="kpi-sub" id="kpiPrelimSub">2,265 ex aequo · 13,351 MCQ pass</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-label has-info-tip" id="kpiFinalLabel" data-kpi-sens="final" tabindex="0">Top 1,490 Final Cutoff</div>
-        <div class="kpi-value emerald" id="kpiFinalCutoff">—</div>
-        <div class="kpi-sub" id="kpiFinalSub">Reserve list cutoff (/100)</div>
+        <div class="kpi-value emerald" id="kpiFinalCutoff">77.29</div>
+        <div class="kpi-sub" id="kpiFinalSub">1,492 RL (ex aequo) · EUFTE 6.47/10</div>
       </div>
     </section>
 
     <!-- SECTION 1: PART 1 REASONING TESTS -->
     <section id="part1" class="section" aria-labelledby="h-part1">
       <div class="section-header">
-        <h2 id="h-part1" class="section-title">1. Part 1 — Reasoning Tests (4PL Item Response Theory)</h2>
-        <div class="section-meta">Verbal (20 MCQs, L1, c = 0.22) · Bidimensional Num+Abs (10 Num c = 0.18 + 10 speeded Abs c = 0.16, d = 0.95, ρ<sub>N,A</sub> = 0.55)</div>
+        <h2 id="h-part1" class="section-title">1. Part 1 — Reasoning Tests</h2>
+        <div class="section-meta">20 Verbal MCQs (L1) · 20 Numerical + Abstract MCQs · Pass mark &ge; 10/20 on each</div>
       </div>
 
       <div class="slider-grid-p1">
@@ -2059,7 +2256,6 @@
           <input type="range" id="slVMean" min="6.5" max="16.0" step="0.01" value="10.5" />
           <div class="control-meta">
             <span>Pass mark &ge; 10/20 (40% Prelim, 35% Final)</span>
-            <span class="reliability-inline" id="relVerbal" data-tip="irtAlpha" tabindex="0">α<sub>V</sub> = —</span>
           </div>
         </div>
 
@@ -2074,7 +2270,6 @@
               <button type="button" id="badgeVSd" class="sd-relief-badge" data-sd-badge="vCal" hidden>High standard deviation</button>
               <span id="clampVSd" class="clamp-note"></span>
             </span>
-            <span class="reliability-inline" id="irtParamsV"><span data-tip="irtA" tabindex="0">a = <span id="irtAV">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBV">—</span></span><span id="irtGWrapV" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGV">—</span></span></span><span id="irtSbWrapV" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbV">—</span></span></span></span>
           </div>
         </div>
 
@@ -2086,7 +2281,6 @@
           <input type="range" id="slNAMean" min="6.5" max="16.0" step="0.01" value="10.5" />
           <div class="control-meta">
             <span>Pass mark &ge; 10/20 combined (Eliminatory only)</span>
-            <span class="reliability-inline" id="relNA" data-tip="irtAlpha" tabindex="0">α<sub>NA</sub> = —</span>
           </div>
         </div>
 
@@ -2101,7 +2295,6 @@
               <button type="button" id="badgeNASd" class="sd-relief-badge" data-sd-badge="naCal" hidden>High standard deviation</button>
               <span id="clampNASd" class="clamp-note"></span>
             </span>
-            <span class="reliability-inline" id="irtParamsNA"><span data-tip="irtA" tabindex="0">a = <span id="irtANA">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBNA">—</span></span><span id="irtGWrapNA" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGNA">—</span></span></span><span id="irtSbWrapNA" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbNA">—</span></span></span></span>
           </div>
         </div>
 
@@ -2152,6 +2345,23 @@
             <div class="readout-item">
               <div class="readout-label">Num+Abs Reliability (α<sub>NA</sub>)</div>
               <div class="readout-val" id="roRelNA">—</div>
+            </div>
+          </div>
+
+          <div class="irt-diag-grid" aria-label="Part 1 live IRT calibration parameters">
+            <div class="irt-diag-item">
+              <div class="irt-diag-title">Verbal Reasoning (4PL IRT Calibration)</div>
+              <div class="irt-diag-row">
+                <span class="reliability-inline" id="relVerbal" data-tip="irtAlpha" tabindex="0">α<sub>V</sub> = —</span>
+                <span class="reliability-inline" id="irtParamsV"><span data-tip="irtA" tabindex="0">a = <span id="irtAV">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBV">—</span></span><span id="irtGWrapV" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGV">—</span></span></span><span id="irtSbWrapV" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbV">—</span></span></span></span>
+              </div>
+            </div>
+            <div class="irt-diag-item">
+              <div class="irt-diag-title">Numerical + Abstract (Bidimensional 4PL Calibration)</div>
+              <div class="irt-diag-row">
+                <span class="reliability-inline" id="relNA" data-tip="irtAlpha" tabindex="0">α<sub>NA</sub> = —</span>
+                <span class="reliability-inline" id="irtParamsNA"><span data-tip="irtA" tabindex="0">a = <span id="irtANA">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBNA">—</span></span><span id="irtGWrapNA" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGNA">—</span></span></span><span id="irtSbWrapNA" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbNA">—</span></span></span></span>
+              </div>
             </div>
           </div>
         </div>
@@ -2214,7 +2424,7 @@
         <div class="test-column">
           <div class="test-col-head">
             <h3 class="test-col-title">EU Knowledge (0–30)</h3>
-            <div class="test-col-sub">Pass &ge; 15/30 · 30% Prelim / 25% Final · 4PL (<span data-tip="irtC" tabindex="0">c = 0.23</span>) · <span class="reliability-inline" id="relEUK" data-tip="irtAlpha" tabindex="0">α = —</span></div>
+            <div class="test-col-sub">Pass &ge; 15/30 · 30% Prelim / 25% Final</div>
           </div>
           <div class="control-block">
             <div class="control-header">
@@ -2234,7 +2444,6 @@
                 <button type="button" id="badgeEukSd" class="sd-relief-badge" data-sd-badge="eukCal" hidden>High standard deviation</button>
                 <span id="clampEukSd" class="clamp-note"></span>
               </span>
-              <span class="reliability-inline" id="irtParamsEUK"><span data-tip="irtA" tabindex="0">a = <span id="irtAEUK">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBEUK">—</span></span><span id="irtGWrapEUK" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGEUK">—</span></span></span><span id="irtSbWrapEUK" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbEUK">—</span></span></span></span>
             </div>
           </div>
           <div class="mini-chart-block">
@@ -2256,7 +2465,7 @@
         <div class="test-column">
           <div class="test-col-head">
             <h3 class="test-col-title">Digital Skills (0–40)</h3>
-            <div class="test-col-sub">Pass &ge; 20/40 · 30% Prelim / 25% Final · 30 min speeded (<span data-tip="irtC" tabindex="0">c = 0.21, d = 0.97</span>) · <span class="reliability-inline" id="relDig" data-tip="irtAlpha" tabindex="0">α = —</span></div>
+            <div class="test-col-sub">Pass &ge; 20/40 · 30% Prelim / 25% Final · 30 min</div>
           </div>
           <div class="control-block">
             <div class="control-header">
@@ -2276,7 +2485,6 @@
                 <button type="button" id="badgeDigSd" class="sd-relief-badge" data-sd-badge="digCal" hidden>High standard deviation</button>
                 <span id="clampDigSd" class="clamp-note"></span>
               </span>
-              <span class="reliability-inline" id="irtParamsDig"><span data-tip="irtA" tabindex="0">a = <span id="irtADig">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBDig">—</span></span><span id="irtGWrapDig" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGDig">—</span></span></span><span id="irtSbWrapDig" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbDig">—</span></span></span></span>
             </div>
           </div>
           <div class="mini-chart-block">
@@ -2298,7 +2506,7 @@
         <div class="test-column">
           <div class="test-col-head">
             <h3 class="test-col-title">EUFTE Essay (0–10)</h3>
-            <div class="test-col-sub">Pass &ge; 5.0/10 · 15% Final (Top 2,235 only) · Latent Rater Model (r<sub>E</sub> = 0.70)</div>
+            <div class="test-col-sub">Pass &ge; 5.0/10 · 15% Final (Top 2,235 only)</div>
           </div>
           <div class="control-block">
             <div class="control-header">
@@ -2344,7 +2552,7 @@
       </div>
 
       <details class="accordion" id="accPart2">
-        <summary>Part 2 Advanced: Pool Polarization &amp; Latent Correlations</summary>
+        <summary>Part 2 Advanced: Pool Polarization, Latent Correlations &amp; IRT Diagnostics</summary>
         <div class="accordion-body">
           <div class="adv-subhead">
             <span class="adv-subhead-title">Pool Polarization (Two-Group Mixture via Gaussian Copula)</span>
@@ -2424,6 +2632,28 @@
             </div>
           </div>
 
+          <div class="adv-subhead">
+            <span class="adv-subhead-title">IRT Item-Bank Diagnostics (Live Calibration)</span>
+            <span class="adv-subhead-note">Hover or focus any parameter for psychometric definitions</span>
+          </div>
+
+          <div class="irt-diag-grid no-top-divider" aria-label="Part 2 live IRT calibration parameters">
+            <div class="irt-diag-item">
+              <div class="irt-diag-title">EU Knowledge (30 Qs, 4PL IRT)</div>
+              <div class="irt-diag-row">
+                <span class="reliability-inline" id="relEUK" data-tip="irtAlpha" tabindex="0">α = —</span>
+                <span class="reliability-inline" id="irtParamsEUK"><span data-tip="irtA" tabindex="0">a = <span id="irtAEUK">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBEUK">—</span></span><span id="irtGWrapEUK" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGEUK">—</span></span></span><span id="irtSbWrapEUK" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbEUK">—</span></span></span></span>
+              </div>
+            </div>
+            <div class="irt-diag-item">
+              <div class="irt-diag-title">Digital Skills (40 Qs, 4PL IRT)</div>
+              <div class="irt-diag-row">
+                <span class="reliability-inline" id="relDig" data-tip="irtAlpha" tabindex="0">α = —</span>
+                <span class="reliability-inline" id="irtParamsDig"><span data-tip="irtA" tabindex="0">a = <span id="irtADig">—</span></span>, <span data-tip="irtB" tabindex="0">b̄ = <span id="irtBDig">—</span></span><span id="irtGWrapDig" hidden>, <span data-tip="irtG" tabindex="0">g = <span id="irtGDig">—</span></span></span><span id="irtSbWrapDig" hidden>, <span data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = <span id="irtSbDig">—</span></span></span></span>
+              </div>
+            </div>
+          </div>
+
           <div class="psd-status">
             <span id="psdStatusText">5×5 latent correlation matrix: Positive-definite (exact)</span>
             <span class="mono" id="p2PassStats">Part 2 MCQ Passers (EUK &ge; 15 &amp; Dig &ge; 20): —</span>
@@ -2460,8 +2690,8 @@
       <div class="tester-grid" id="personalTester">
         <div class="tester-controls">
           <div>
-            <h3 class="tester-heading">Test Your Personal Score</h3>
-            <p class="tester-sub">Evaluate exact Preliminary (/100) and Final (/100) scores against the simulated Top 2,235 and Top 1,490 cutoffs.</p>
+            <h3 class="tester-heading">Personal Score Calculator &amp; Tester</h3>
+            <p class="tester-sub">Calculate your exact Preliminary (/100) and Final (/100) scores and test them against the simulated Top 2,235 and Top 1,490 cutoffs.</p>
           </div>
 
           <div class="control-block">
@@ -2593,85 +2823,22 @@
       </div>
     </section>
 
-    <!-- SECTION 4: MODEL TRANSPARENCY & DISCLAIMER -->
-    <section id="methodology" class="section" aria-labelledby="h-methodology">
-      <div class="section-header">
-        <h2 id="h-methodology" class="section-title">4. Model Transparency, Psychometric Assumptions &amp; Limitations</h2>
-        <div class="section-meta">Exact mathematical architecture behind the IRT simulator</div>
-      </div>
-
-      <div class="docs-list">
-        <details class="doc-item">
-          <summary>1. 4-Parameter Logistic (4PL) IRT, Bidimensional Num+Abs &amp; Poisson-Binomial Scoring</summary>
-          <div class="doc-content">
-            <p>Each multiple-choice test (Verbal 20 Qs, Num+Abs 20 Qs, EU Knowledge 30 Qs, Digital Skills 40 Qs) is modeled using the <strong>4-Parameter Logistic (4PL)</strong> IRT model rather than a naive Normal or Beta-Binomial approximation. For a candidate with standardized latent ability θ<sub>k</sub>, the probability of answering item <em>i</em> correctly is:</p>
-            <div class="formula-box">P<sub>k,i</sub>(θ<sub>k</sub>) = c<sub>k,i</sub> + (d<sub>k,i</sub> − c<sub>k,i</sub>) / (1 + exp(−1.702 · a<sub>k</sub> · (θ<sub>k</sub> − b<sub>k,i</sub>)))</div>
-            <p>Item difficulties are spaced heterogeneously across each item bank via normal quantiles b<sub>k,i</sub> = b̄<sub>k</sub> + σ<sub>b,k</sub> · Φ<sup>−1</sup>((i − 0.5) / N<sub>k</sub>), with σ<sub>b</sub> = 0.75 for Verbal, EUK, and Digital Skills and σ<sub>b</sub> = 0.85 for Num+Abs. Pseudo-guessing lower asymptotes reflect option counts attenuated by speededness: c = 0.22 for Verbal (L1, 4 options), c = 0.18 for Numerical (items 1–10, 5 options), c = 0.16 for heavily speeded Abstract Reasoning (items 11–20, 10 minutes), c = 0.23 for EU Knowledge (4 options), and c = 0.21 for speeded Digital Skills (40 questions in 30 minutes). Upper slipping/speededness asymptotes d<sub>k,i</sub> capture realistic ceiling friction on time-pressured tests: d = 0.95 for Abstract Reasoning, d = 0.97 for Digital Skills, and d = 1.00 for Verbal, Numerical, and EU Knowledge.</p>
-            <p>For the composite <strong>Num+Abs</strong> test, Numerical (items 1–10) and Abstract (items 11–20) use two independent centered 10-item difficulty grids and follow a <strong>bidimensional factor structure</strong> with subtest correlation ρ<sub>N,A</sub> = 0.55 via an exact orthogonal decomposition θ<sub>Num</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> + √((1−ρ<sub>N,A</sub>)/2)·δ and θ<sub>Abs</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> − √((1−ρ<sub>N,A</sub>)/2)·δ, preserving marginal N(0, 1) abilities and exact Verbal ↔ Num+Abs composite correlation while capping ceiling variance and requiring steeper calibrated item discrimination relative to a unidimensional 20-item test.</p>
-            <p>Given your chosen observed Mean (μ<sub>k</sub>) and SD (σ<sub>k</sub>), the engine calibrates (b̄<sub>k</sub>, a<sub>k</sub>) via 41-node Gauss-Hermite quadrature (and 15-node inner quadrature over δ for Num+Abs) with realistic discrimination capped at a<sub>max</sub> = 2.40. Because binomial measurement error E<sub>θ</sub>[SEM(θ)<sup>2</sup>] is strictly positive even as a<sub>k</sub> → 0.05, every MCQ test has an irreducible SD floor (σ<sub>min</sub>). At the high-SD end, if a requested SD exceeds what a single Gaussian θ can reach at a<sub>k</sub> = 2.40 and default σ<sub>b</sub>, a <strong>two-stage relief valve</strong> engages and displays the <strong>High standard deviation</strong> badge: Stage 1 smoothly introduces latent two-group polarization (gap g up to 4.5) while keeping realistic item difficulties (σ<sub>b</sub> = 0.75 / 0.85); only if even g = 4.5 is insufficient does Stage 2 narrow σ<sub>b</sub> down to a floor of σ<sub>b</sub> ≥ 0.35. Exact conditional score PMFs P(X<sub>k</sub> = s | θ) are computed via Poisson-Binomial dynamic programming on a unified 101-point θ grid across [−4.2, +4.2].</p>
-          </div>
-        </details>
-
-        <details class="doc-item">
-          <summary>2. EUFTE Essay Modeling (Censored Latent Rater Model &amp; Rao-Blackwellization)</summary>
-          <div class="doc-content">
-            <p>The EUFTE written test (0–10 in 0.5-point increments, pass &ge; 5.0) is a constructed-response evaluation with no multiple-choice guessing floor. Candidate latent writing proficiency θ<sub>E</sub> ~ N(0, 1) is combined with independent inter-rater and task error ε<sub>E</sub> ~ N(0, 1) using structured-essay reliability r<sub>E</sub> = 0.70:</p>
-            <div class="formula-box">S<sub>E</sub>* = μ<sub>E</sub>* + σ<sub>E</sub>* · (√0.70 · θ<sub>E</sub> + √0.30 · ε<sub>E</sub>), censored (clamped) to [0, 10] and rounded to 0.5-point steps</div>
-            <p>Internal parameters (μ<sub>E</sub>*, σ<sub>E</sub>*) are calibrated via exact normal-CDF bin probabilities so that the censored, discretized distribution (where scores below 0.25 accumulate at 0.0 and scores above 9.75 accumulate at 10.0) matches your slider Mean and SD. In Section 3's per-Verbal odds table, the EUFTE essay step is <strong>Rao-Blackwellized analytically</strong>: rather than noisy Monte Carlo sampling of essay marks, the engine integrates the exact univariate Normal conditional probability P(discretize(S<sub>E</sub>*) &ge; e<sub>min</sub> | z<sub>V</sub>, z<sub>1</sub>, z<sub>2</sub>, z<sub>3</sub>) directly for every candidate clearing the Top 2,235 gate.</p>
-          </div>
-        </details>
-
-        <details class="doc-item">
-          <summary>3. 5×5 Latent Matrix, Exact PIT, Hermite Copula Inversion &amp; EPSO Ex Aequo</summary>
-          <div class="doc-content">
-            <p>Observed test scores contain measurement error, so observed correlations are strictly lower than underlying latent correlations (r<sub>obs</sub> ≈ ρ<sub>θ</sub> · √(α<sub>1</sub> · α<sub>2</sub>)). Part 1 pass rates and Verbal distributions are solved deterministically on a unified <strong>101 × 61 midpoint grid</strong> over [−4.2, +4.2] (<code>computePart1Exact</code>), shared identically by Part 2 sampling and per-Verbal Bayesian posteriors so the sum of Est. in Reserve List tracks the simulated Reserve List total cleanly.</p>
-            <p>Verbal-correlated Part 2 attrition uses a probit liability L = ρ<sub>NS,V</sub>·Z<sub>V</sub> + √(1 − ρ<sub>NS,V</sub><sup>2</sup>)·ε calibrated via exact bisection so the passer-weighted no-show rate equals your slider. Part 2 traits are anchored to the <strong>active Part 2 sitter pool</strong> via an exact <strong>Probability Integral Transform (PIT)</strong> z<sub>V</sub> = Φ<sup>−1</sup>(F<sub>sitter</sub>(θ<sub>V</sub>)) that maps the skewed post-selection active sitter Verbal trait onto an exact N(0, 1) rank-normal before multiplication by the <strong>5×5 Gaussian-copula Cholesky factor</strong> over (θ<sub>V</sub>, θ<sub>NA</sub>, Z<sub>EUK</sub>, Z<sub>Dig</sub>, θ<sub>E</sub>), keeping realized Part 2 sitter means and SDs pinned directly to your sliders. Verbal couplings scale proportionally from ρ<sub>V,P2</sub><sup>θ</sup>—strongest for EUFTE Essay (1.12×, capped at 0.85), baseline for EU Knowledge (1.00×), and lighter for Digital Skills (0.80×) alongside a direct partial θ<sub>NA</sub> → Digital loading. When optional two-group Pool Polarization mixtures are enabled (such as in the <em>High-Variance EU Knowledge</em> preset, g = 3.0, w = 30%), the engine precomputes 6 probabilists' Hermite coefficients per mixture and runs exact <strong>6-term Hermite copula inversion</strong> (<code>invertCopulaCorr</code>) so bivariate Pearson correlations remain accurate without overshooting or premature PSD projection.</p>
-            <p>Cutoff estimation uses <strong>40,000 Latin-Hypercube CRN draws</strong>, while Section 3 per-Verbal odds reuse a single <strong>shared 6,000-draw 6D Halton QMC CRN bank</strong> across Verbal 10–20 with Rao-Blackwellized essays for smooth monotonicity even at 10–12/20. Both the Top 2,235 Preliminary gate and Top 1,490 Final cutoff apply EPSO's <strong>ex aequo</strong> tie rule: every eligible candidate scoring &ge; cutoff is admitted, and expanded ex aequo totals are surfaced in the KPI strip whenever ties occur.</p>
-          </div>
-        </details>
-
-        <details class="doc-item">
-          <summary>4. Known Real-World Phenomena NOT Captured by the Model (Honest Caveats)</summary>
-          <div class="doc-content">
-            <ul>
-              <li><strong>No-show functional form &amp; non-Verbal dropout drivers:</strong> Selective Part 2 attrition is modeled as a smooth probit function that depends only on observed Part 1 Verbal score (ρ<sub>NS,V</sub>), not on Part 2 preparation level or Language 2 confidence. Real-world dropout behavior may show cliff effects around perceived cutoffs, and lower-Verbal sitters who still attend may self-select on stronger L2 fluency or Part 2 readiness—which you can approximate by lowering ρ<sub>V,P2</sub><sup>θ</sup> slightly.</li>
-              <li><strong>Bimodal Part 2 preparation &amp; pool polarization:</strong> Knowing one's Part 1 Verbal score before Part 2—or sitting alongside institutional specialists—can split candidates into heavily prepared and casual subgroups. The <em>High-Variance EU Knowledge</em> preset enables a two-group Gaussian-copula mixture (g = 3.0, 30% prepared) by default; all other presets default to 0.0, and you can adjust EUK and Digital polarization freely in <strong>Part 2 Advanced</strong>.</li>
-              <li><strong>Language-pair heterogeneity (L1 vs. L2):</strong> Verbal Reasoning is taken in Language 1, whereas EUK, Digital Skills, and EUFTE are taken in Language 2. Differences in L2 fluency introduce extra variance across candidates that is independent of L1 Verbal ability.</li>
-              <li><strong>Administrative eligibility checks:</strong> Post-test disqualifications (diploma verification, citizenship, language declarations) are omitted from the simulation; EPSO's <em>ex aequo</em> tie-inclusion rule at ranks 2,235 and 1,490 is modeled directly.</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="doc-item">
-          <summary>5. Part 1 Pass-Rate Benchmark (JPP Source &amp; Alternative Targets)</summary>
-          <div class="doc-content">
-            <p>The baseline Part 1 Joint Pass Rate (~42.5%) used in the JPP presets is anchored to historical EPSO testing statistics reported in <a href="https://unionsyndicale.eu/wp-content/uploads/2023/10/Reply-to-the-Common-Front-14.07.2023-D7543288.pdf" target="_blank" rel="noopener noreferrer">EPSO's Reply to the Common Front (14 July 2023, D7543288, PDF via Union Syndicale)</a>.</p>
-            <p>Because the same document reports pass rates across multiple historical competition benchmarks, you can also consult it to test alternative—including more generous—Part 1 pass-rate targets directly via the <strong>Joint Part 1 Pass Rate</strong> slider in Section 1.</p>
-          </div>
-        </details>
-      </div>
-
-      <div class="disclaimer-box">
-        <strong>Independent Tool, Data &amp; Statistical Disclaimer:</strong> This is an independent, unofficial tool and is not affiliated with or endorsed by EPSO, the European Commission, or any EU institution. No internal or non-public Commission or EPSO information was used to create it. EPSO has not published official AD5 2026 score distributions, pass rates, item parameters, or competition cutoffs (only the publicly announced applicant count of 174,382, Part 1 sitter count of 75,274, essay-marking multiplier of 1.5×, reserve list target of 1,490, and official test weightings are fixed competition facts). Historical JPP pass-rate reference: <a href="https://unionsyndicale.eu/wp-content/uploads/2023/10/Reply-to-the-Common-Front-14.07.2023-D7543288.pdf" target="_blank" rel="noopener noreferrer">Reply to the Common Front (14.07.2023, Union Syndicale PDF)</a>. All presets, scenarios, probabilities, ranks, and cutoffs are based solely on the author's own assumptions and psychometric modeling choices and may be wrong — possibly extremely so. Always consult official EPSO communications for authoritative competition information.
-      </div>
-    </section>
-
-    <!-- COMPACT FAQ: AD5 CUTOFFS & MINIMUM SCORES -->
+    <!-- SECTION 4: QUICK FAQ — AD5 CUTOFFS & MINIMUM SCORES -->
     <section id="faq" class="section faq-section" aria-labelledby="h-faq">
       <div class="section-header">
-        <h2 id="h-faq" class="section-title">EPSO AD5 2026 Cutoffs &amp; Minimum Scores — Quick FAQ</h2>
+        <h2 id="h-faq" class="section-title">4. Quick FAQ — EPSO AD5 2026 Cutoffs &amp; Minimum Scores</h2>
         <div class="section-meta"><a href="#personalTester">Check your scores in the Personal Score Tester &uarr;</a></div>
       </div>
 
       <div class="faq-grid">
         <article class="faq-item">
           <h3 class="faq-q">What are the official EPSO AD5 2026 minimum pass scores?</h3>
-          <p class="faq-a">Official fixed minimum pass marks are Verbal Reasoning &ge; 10/20 and combined Numerical + Abstract Reasoning &ge; 10/20 in Part 1, followed by EU Knowledge &ge; 15/30, Digital Skills &ge; 20/40, and EUFTE written test &ge; 5.0/10 in Part 2. Meeting every pass mark gives a theoretical minimum score of 50.00/100, though competitive ranking cutoffs are much higher.</p>
+          <p class="faq-a">Official fixed minimum pass marks under Notice of Competition EPSO/AD/427/26 are Verbal Reasoning &ge; 10/20 and combined Numerical + Abstract Reasoning &ge; 10/20 in Part 1, followed by EU Knowledge &ge; 15/30, Digital Skills &ge; 20/40, and EUFTE written test &ge; 5.0/10 in Part 2. Meeting every pass mark gives a theoretical minimum score of 50.00/100, though competitive ranking cutoffs are much higher.</p>
         </article>
 
         <article class="faq-item">
           <h3 class="faq-q">What are the expected EPSO AD5 2026 cutoffs for the essay gate and Reserve List?</h3>
-          <p class="faq-a">EPSO has not published official AD5 2026 score distributions or cutoffs. Because only the Top 2,235 eligible candidates (1.5× the 1,490 Reserve List) have their EUFTE essays marked and only the Top 1,490 enter the Reserve List, the actual cutoffs depend on Part 1 pass rates, Part 2 no-show attrition, and score spreads—all of which you can adjust in the simulator above.</p>
+          <p class="faq-a">EPSO has not published official AD5 2026 score distributions or cutoffs. Under this simulator's unofficial Baseline model (~42.6% Part 1 pass rate and 32% Part 2 attrition), the estimated Top 2,235 Preliminary essay-marking cutoff is 77.50/100 and the Top 1,490 Final Reserve List cutoff is 77.29/100. Because only the Top 2,235 eligible candidates (1.5× the 1,490 Reserve List) have their EUFTE essays marked and only the Top 1,490 enter the Reserve List, the actual cutoffs depend on Part 1 pass rates, Part 2 no-show attrition, and score spreads—all of which you can adjust in the simulator above.</p>
         </article>
 
         <article class="faq-item">
@@ -2701,8 +2868,182 @@
 
         <article class="faq-item">
           <h3 class="faq-q">Are the simulator's scenarios and cutoff estimates official or guaranteed to be accurate?</h3>
-          <p class="faq-a">No. All presets, default parameters, and scenarios are solely the author's own assumptions and modeling choices, provided for informational and exploratory purposes only. They are not official forecasts and may be wrong—possibly extremely so—because actual AD5 2026 score distributions, pass rates, attrition, and cutoffs are unknown until EPSO publishes them. Do not rely on this tool as official guidance; always refer to official EPSO communications on the EU Careers website.</p>
+          <p class="faq-a">No. All presets, default parameters, and scenarios are solely the author's own assumptions and modeling choices, provided for informational and exploratory purposes only. They are not official forecasts and may be wrong—possibly extremely so—because actual AD5 2026 score distributions, pass rates, attrition, and cutoffs are unknown until EPSO publishes them. Do not rely on this tool as official guidance; always refer to official EPSO communications on the <a href="https://eu-careers.europa.eu/" target="_blank" rel="noopener noreferrer">EU Careers website</a>.</p>
         </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">When are the results coming out?</h3>
+          <p class="faq-a">EPSO has not yet published Part 1 results for the November 2026 reasoning tests. In its <a href="https://selection.eu-careers.europa.eu/en/news/ad5-graduates-over-75000-candidates-took-part-first-testing-phase/20946" target="_blank" rel="noopener noreferrer">post-testing update</a>, EPSO confirmed that Part 1 results will be released immediately after the retest session scheduled for Q1 2027, so all candidates receive their results at the same time. Part 2 (EU Knowledge, Digital Skills, and the EUFTE written test) is expected in spring 2027, with EU Knowledge source references published roughly two months beforehand.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">What is EPSO busy with at the moment?</h3>
+          <p class="faq-a">Between the November 2026 Part 1 sessions (over 75,000 sitters across 18 sessions in 24 EU languages) and the release of results, EPSO and the Selection Board are processing individual technical complaints and test-provider support tickets, reviewing candidate-flagged items for possible question neutralisation, organising the Q1 2027 retests for validated technical incidents so all candidates are scored simultaneously under equal treatment, and preparing the Part 2 testing phase for spring 2027.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">Will I be able to retest if I had technical problems?</h3>
+          <p class="faq-a">Only if you followed the strict two-step complaint procedure set out in <a href="https://eur-lex.europa.eu/eli/C/2026/711/oj/eng" target="_blank" rel="noopener noreferrer">Notice of Competition EPSO/AD/427/26</a> (as amended by <a href="https://eur-lex.europa.eu/eli/C/2026/3362/oj/eng" target="_blank" rel="noopener noreferrer">OJ C/2026/3362</a>): (1) report the technical issue immediately during the test via the test provider's support channel or proctor and obtain a ticket number (having passed the mandatory pre-test system check and met all technical requirements); and (2) file a formal complaint through your Single Candidate Portal (SCP) within 3 calendar days, starting from the day after your test. Candidates whose complaints are validated by EPSO are invited to a Q1 2027 retest covering the entire affected test module, which invalidates any partial attempt.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">Will the questions be published?</h3>
+          <p class="faq-a">No. Under <a href="https://eur-lex.europa.eu/eli/reg/1962/31(1)/2014-05-01/eng" target="_blank" rel="noopener noreferrer">Article 6 of Annex III to the EU Staff Regulations</a> ("The proceedings of the Selection Board shall be secret")—consistently upheld by the EU Courts—EPSO does not publish its validated item bank, actual test questions, or individual answer keys. Keeping items confidential allows EPSO to preserve test integrity and reuse calibrated questions across competitions; candidates only receive their final test scores and sample practice tests on the <a href="https://eu-careers.europa.eu/" target="_blank" rel="noopener noreferrer">EU Careers website</a>.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">Were the questions in Part 1 all the same across all candidates?</h3>
+          <p class="faq-a">No. Part 1 took place across 18 online testing sessions between 9 and 13 November 2026 in all 24 official EU languages. Rather than administering a single identical test form to over 75,000 sitters, EPSO draws individual question sets from a large, psychometrically calibrated item bank designed to deliver equivalent overall difficulty across sessions and language versions.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">Are there national quotas on the reserve list?</h3>
+          <p class="faq-a">No—entry onto the Top 1,490 Reserve List is strictly merit- and score-based, and <a href="https://eur-lex.europa.eu/eli/reg/1962/31(1)/2014-05-01/eng" target="_blank" rel="noopener noreferrer">Article 27(1) of the EU Staff Regulations</a> expressly prohibits reserving posts for nationals of any specific Member State. However, <a href="https://eur-lex.europa.eu/eli/reg/1962/31(1)/2014-05-01/eng" target="_blank" rel="noopener noreferrer">Article 27(2) of the Staff Regulations</a> (and Article 12(1) of the Conditions of Employment of Other Servants) allows institutions to adopt "appropriate measures" to address significant, unjustified geographical imbalances at the post-Reserve-List recruitment stage within Article 29 procedures. Under <a href="https://commission.europa.eu/document/download/40cbe8e4-22fc-4578-bd00-a3c527040692_en?filename=C_2025_7357_1_EN_ACT_part1_v2.pdf" target="_blank" rel="noopener noreferrer">Commission Decision C(2025) 7357 of 6 November 2025</a>, the European Commission established nationality guiding rates (20% population, 80% European Parliament seat share), identified 15 under-represented nationalities at AD5–AD8 (AT, CY, CZ, DE, DK, EE, FI, IE, LU, MT, NL, PL, PT, SE, SK), and—in Articles 11 and 12—introduced nationality-oriented hiring targets and tie-breaking preference for under-represented nationals when shortlisted Reserve List candidates have equal merits. On 15 January 2026, Spain challenged Articles 11 and 12 before the General Court in <a href="https://eur-lex.europa.eu/eli/C/2026/1355/oj/eng" target="_blank" rel="noopener noreferrer">Case T-28/26 (Spain v Commission, OJ C/2026/1355)</a>, invoking <a href="https://eur-lex.europa.eu/eli/reg/1962/31(1)/2014-05-01/eng" target="_blank" rel="noopener noreferrer">Articles 1d and 27 of the Staff Regulations</a> (alongside Article 9 TEU, Article 18 TFEU, and Article 21 of the Charter). Pending the Court's judgment, C(2025) 7357 affects Commission recruitment off the reserve list, not qualification onto it.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">Can I challenge a flawed question (neutralisation) or request a review of my results?</h3>
+          <p class="faq-a">Yes, within tight deadlines specified in <a href="https://eur-lex.europa.eu/eli/C/2026/711/oj/eng" target="_blank" rel="noopener noreferrer">Notice EPSO/AD/427/26</a>. If you believe an MCQ contained a substantive or translation error, you can submit a neutralisation request through your Single Candidate Portal within 3 calendar days of the test; if the Selection Board neutralises an item, it is removed from scoring for all affected candidates and its points are redistributed among the remaining items in that test. Once results are published, you may also request an internal review by the Selection Board within 10 calendar days of notification, file an administrative complaint under <a href="https://eur-lex.europa.eu/eli/reg/1962/31(1)/2014-05-01/eng" target="_blank" rel="noopener noreferrer">Article 90(2) of the Staff Regulations</a> within 3 months, or appeal to the General Court under Article 270 TFEU.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3 class="faq-q">What happens after making the AD5 2026 Reserve List — how long is it valid and is a job guaranteed?</h3>
+          <p class="faq-a">Placing in the Top 1,490 (plus ex aequo ties) puts your profile on the Reserve List from which EU institutions recruit AD5 officials, but it does not automatically guarantee a job offer. Recruiting services invite Reserve List laureates for competency-based interviews matching specific vacancies, and reserve lists are typically valid initially until 31 December of the year following publication (and are frequently extended by EPSO and the institutions if vacancies remain).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MODEL TRANSPARENCY & DISCLAIMER -->
+    <section id="methodology" class="section" aria-labelledby="h-methodology">
+      <div class="section-header">
+        <h2 id="h-methodology" class="section-title">5. Model Transparency, Psychometric Assumptions &amp; Limitations</h2>
+        <div class="section-meta">Fixed item-bank parameters &amp; exact mathematical architecture behind the IRT simulator</div>
+      </div>
+
+      <div class="docs-list">
+        <details class="doc-item">
+          <summary>1. Fixed Model Constants &amp; Item Bank Parameters</summary>
+          <div class="doc-content">
+            <p class="constants-doc-note">Calibration caps: a<sub>max</sub> = 2.40 · Relief valve: g &le; 4.5 (Stage 1), σ<sub>b</sub> &ge; 0.35 (Stage 2). Hover or focus any c, d, or σ<sub>b</sub> value for details.</p>
+            <div class="constants-table-wrap">
+              <table class="constants-table" aria-label="Fixed psychometric constants and item bank parameters">
+                <thead>
+                  <tr>
+                    <th>Test / Component</th>
+                    <th>Format &amp; Pass Mark</th>
+                    <th data-tip="irtC" tabindex="0">Guessing (c)</th>
+                    <th data-tip="irtD" tabindex="0">Ceiling (d)</th>
+                    <th data-tip="irtSigmaB" tabindex="0">Difficulty Spread (σ<sub>b</sub>)</th>
+                    <th>Structure &amp; Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Verbal Reasoning</td>
+                    <td>20 MCQs (L1) · &ge; 10/20</td>
+                    <td class="mono-cell" data-tip="irtC" tabindex="0">c = 0.22</td>
+                    <td class="mono-cell" data-tip="irtD" tabindex="0">d = 1.00</td>
+                    <td class="mono-cell" data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = 0.75</td>
+                    <td>4 options · 40% Prelim / 35% Final · 4PL IRT (a<sub>max</sub> = 2.40)</td>
+                  </tr>
+                  <tr>
+                    <td>Numerical (Num+Abs 1–10)</td>
+                    <td>10 MCQs · &ge; 10/20 combined</td>
+                    <td class="mono-cell" data-tip="irtC" tabindex="0">c = 0.18</td>
+                    <td class="mono-cell" data-tip="irtD" tabindex="0">d = 1.00</td>
+                    <td class="mono-cell" data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = 0.85</td>
+                    <td>5 options · Bidimensional with Abstract (ρ<sub>N,A</sub> = 0.55) · Eliminatory</td>
+                  </tr>
+                  <tr>
+                    <td>Abstract (Num+Abs 11–20)</td>
+                    <td>10 MCQs (10 min) · combined</td>
+                    <td class="mono-cell" data-tip="irtC" tabindex="0">c = 0.17</td>
+                    <td class="mono-cell" data-tip="irtD" tabindex="0">d = 0.95</td>
+                    <td class="mono-cell" data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = 0.85</td>
+                    <td>5 options · Speeded ceiling (d = 0.95) · Bidimensional (ρ<sub>N,A</sub> = 0.55) · Eliminatory</td>
+                  </tr>
+                  <tr>
+                    <td>EU Knowledge</td>
+                    <td>30 MCQs (L2) · &ge; 15/30</td>
+                    <td class="mono-cell" data-tip="irtC" tabindex="0">c = 0.23</td>
+                    <td class="mono-cell" data-tip="irtD" tabindex="0">d = 1.00</td>
+                    <td class="mono-cell" data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = 0.75</td>
+                    <td>4 options · 30% Prelim / 25% Final · 4PL IRT (a<sub>max</sub> = 2.40)</td>
+                  </tr>
+                  <tr>
+                    <td>Digital Skills</td>
+                    <td>40 MCQs (L2, 30 min) · &ge; 20/40</td>
+                    <td class="mono-cell" data-tip="irtC" tabindex="0">c = 0.22</td>
+                    <td class="mono-cell" data-tip="irtD" tabindex="0">d = 0.97</td>
+                    <td class="mono-cell" data-tip="irtSigmaB" tabindex="0">σ<sub>b</sub> = 0.75</td>
+                    <td>4 options · Speeded ceiling (d = 0.97) · 30% Prelim / 25% Final · 4PL IRT (a<sub>max</sub> = 2.40)</td>
+                  </tr>
+                  <tr>
+                    <td>EUFTE Essay</td>
+                    <td>0–10 (0.5 steps, L2) · &ge; 5.0/10</td>
+                    <td class="mono-cell">None</td>
+                    <td class="mono-cell">Censored [0, 10]</td>
+                    <td class="mono-cell">r<sub>E</sub> = 0.70</td>
+                    <td>Censored latent rater model · 15% Final (Top 2,235 only)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="doc-item">
+          <summary>2. 4-Parameter Logistic (4PL) IRT, Bidimensional Num+Abs &amp; Poisson-Binomial Scoring</summary>
+          <div class="doc-content">
+            <p>Each multiple-choice test (Verbal 20 Qs, Num+Abs 20 Qs, EU Knowledge 30 Qs, Digital Skills 40 Qs) is modeled using the <strong>4-Parameter Logistic (4PL)</strong> IRT model rather than a naive Normal or Beta-Binomial approximation. For a candidate with standardized latent ability θ<sub>k</sub>, the probability of answering item <em>i</em> correctly is:</p>
+            <div class="formula-box">P<sub>k,i</sub>(θ<sub>k</sub>) = c<sub>k,i</sub> + (d<sub>k,i</sub> − c<sub>k,i</sub>) / (1 + exp(−1.702 · a<sub>k</sub> · (θ<sub>k</sub> − b<sub>k,i</sub>)))</div>
+            <p>Item difficulties are spaced heterogeneously across each item bank via normal quantiles b<sub>k,i</sub> = b̄<sub>k</sub> + σ<sub>b,k</sub> · Φ<sup>−1</sup>((i − 0.5) / N<sub>k</sub>), with σ<sub>b</sub> = 0.75 for Verbal, EUK, and Digital Skills and σ<sub>b</sub> = 0.85 for Num+Abs. Pseudo-guessing lower asymptotes c<sub>k,i</sub> sit slightly below raw 1/options to reflect plausible distractors and rare time omissions (with no negative marking on EPSO tests): c = 0.22 for Verbal (L1, 4 options), c = 0.18 for Numerical (items 1–10, 5 options), c = 0.17 for Abstract Reasoning (items 11–20, 5 options, 10 minutes), c = 0.23 for EU Knowledge (4 options), and c = 0.22 for Digital Skills (4 options, 40 questions in 30 minutes). Because upper-tail speededness and clerical slips are modeled separately by the upper asymptotes d<sub>k,i</sub> (d = 0.95 for Abstract Reasoning, d = 0.97 for Digital Skills, and d = 1.00 for Verbal, Numerical, and EU Knowledge), c only captures lower-ability guessing rather than double-penalising speeded exams.</p>
+            <p>For the composite <strong>Num+Abs</strong> test, Numerical (items 1–10) and Abstract (items 11–20) use two independent centered 10-item difficulty grids and follow a <strong>bidimensional factor structure</strong> with subtest correlation ρ<sub>N,A</sub> = 0.55 via an exact orthogonal decomposition θ<sub>Num</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> + √((1−ρ<sub>N,A</sub>)/2)·δ and θ<sub>Abs</sub> = √((1+ρ<sub>N,A</sub>)/2)·θ<sub>NA</sub> − √((1−ρ<sub>N,A</sub>)/2)·δ, preserving marginal N(0, 1) abilities and exact Verbal ↔ Num+Abs composite correlation while capping ceiling variance and requiring steeper calibrated item discrimination relative to a unidimensional 20-item test.</p>
+            <p>Given your chosen observed Mean (μ<sub>k</sub>) and SD (σ<sub>k</sub>), the engine calibrates (b̄<sub>k</sub>, a<sub>k</sub>) via 41-node Gauss-Hermite quadrature (and 15-node inner quadrature over δ for Num+Abs) with realistic discrimination capped at a<sub>max</sub> = 2.40. Because binomial measurement error E<sub>θ</sub>[SEM(θ)<sup>2</sup>] is strictly positive even as a<sub>k</sub> → 0.05, every MCQ test has an irreducible SD floor (σ<sub>min</sub>). At the high-SD end, if a requested SD exceeds what a single Gaussian θ can reach at a<sub>k</sub> = 2.40 and default σ<sub>b</sub>, a <strong>two-stage relief valve</strong> engages and displays the <strong>High standard deviation</strong> badge: Stage 1 smoothly introduces latent two-group polarization (gap g up to 4.5) while keeping realistic item difficulties (σ<sub>b</sub> = 0.75 / 0.85); only if even g = 4.5 is insufficient does Stage 2 narrow σ<sub>b</sub> down to a floor of σ<sub>b</sub> ≥ 0.35. Exact conditional score PMFs P(X<sub>k</sub> = s | θ) are computed via Poisson-Binomial dynamic programming on a unified 101-point θ grid across [−4.2, +4.2].</p>
+          </div>
+        </details>
+
+        <details class="doc-item">
+          <summary>3. EUFTE Essay Modeling (Censored Latent Rater Model &amp; Rao-Blackwellization)</summary>
+          <div class="doc-content">
+            <p>The EUFTE written test (0–10 in 0.5-point increments, pass &ge; 5.0) is a constructed-response evaluation with no multiple-choice guessing floor. Candidate latent writing proficiency θ<sub>E</sub> ~ N(0, 1) is combined with independent inter-rater and task error ε<sub>E</sub> ~ N(0, 1) using structured-essay reliability r<sub>E</sub> = 0.70:</p>
+            <div class="formula-box">S<sub>E</sub>* = μ<sub>E</sub>* + σ<sub>E</sub>* · (√0.70 · θ<sub>E</sub> + √0.30 · ε<sub>E</sub>), censored (clamped) to [0, 10] and rounded to 0.5-point steps</div>
+            <p>Internal parameters (μ<sub>E</sub>*, σ<sub>E</sub>*) are calibrated via exact normal-CDF bin probabilities so that the censored, discretized distribution (where scores below 0.25 accumulate at 0.0 and scores above 9.75 accumulate at 10.0) matches your slider Mean and SD. In Section 3's per-Verbal odds table, the EUFTE essay step is <strong>Rao-Blackwellized analytically</strong>: rather than noisy Monte Carlo sampling of essay marks, the engine integrates the exact univariate Normal conditional probability P(discretize(S<sub>E</sub>*) &ge; e<sub>min</sub> | z<sub>V</sub>, z<sub>1</sub>, z<sub>2</sub>, z<sub>3</sub>) directly for every candidate clearing the Top 2,235 gate.</p>
+          </div>
+        </details>
+
+        <details class="doc-item">
+          <summary>4. 5×5 Latent Matrix, Exact PIT, Hermite Copula Inversion &amp; EPSO Ex Aequo</summary>
+          <div class="doc-content">
+            <p>Observed test scores contain measurement error, so observed correlations are strictly lower than underlying latent correlations (r<sub>obs</sub> ≈ ρ<sub>θ</sub> · √(α<sub>1</sub> · α<sub>2</sub>)). Part 1 pass rates and Verbal distributions are solved deterministically on a unified <strong>101 × 61 midpoint grid</strong> over [−4.2, +4.2] (<code>computePart1Exact</code>), shared identically by Part 2 sampling and per-Verbal Bayesian posteriors so the sum of Est. in Reserve List tracks the simulated Reserve List total cleanly.</p>
+            <p>Verbal-correlated Part 2 attrition uses a probit liability L = ρ<sub>NS,V</sub>·Z<sub>V</sub> + √(1 − ρ<sub>NS,V</sub><sup>2</sup>)·ε calibrated via exact bisection so the passer-weighted no-show rate equals your slider. Part 2 traits are anchored to the <strong>active Part 2 sitter pool</strong> via an exact <strong>Probability Integral Transform (PIT)</strong> z<sub>V</sub> = Φ<sup>−1</sup>(F<sub>sitter</sub>(θ<sub>V</sub>)) that maps the skewed post-selection active sitter Verbal trait onto an exact N(0, 1) rank-normal before multiplication by the <strong>5×5 Gaussian-copula Cholesky factor</strong> over (θ<sub>V</sub>, θ<sub>NA</sub>, Z<sub>EUK</sub>, Z<sub>Dig</sub>, θ<sub>E</sub>), keeping realized Part 2 sitter means and SDs pinned directly to your sliders. Verbal couplings scale proportionally from ρ<sub>V,P2</sub><sup>θ</sup>—strongest for EUFTE Essay (1.12×, capped at 0.85), baseline for EU Knowledge (1.00×), and lighter for Digital Skills (0.80×) alongside a direct partial θ<sub>NA</sub> → Digital loading. When optional two-group Pool Polarization mixtures are enabled (such as in the <em>High-Variance EU Knowledge</em> preset, g = 3.0, w = 30%), the engine precomputes 6 probabilists' Hermite coefficients per mixture and runs exact <strong>6-term Hermite copula inversion</strong> (<code>invertCopulaCorr</code>) so bivariate Pearson correlations remain accurate without overshooting or premature PSD projection.</p>
+            <p>Cutoff estimation uses <strong>40,000 Latin-Hypercube CRN draws</strong>, while Section 3 per-Verbal odds reuse a single <strong>shared 6,000-draw 6D Halton QMC CRN bank</strong> across Verbal 10–20 with Rao-Blackwellized essays for smooth monotonicity even at 10–12/20. Both the Top 2,235 Preliminary gate and Top 1,490 Final cutoff apply EPSO's <strong>ex aequo</strong> tie rule: every eligible candidate scoring &ge; cutoff is admitted, and expanded ex aequo totals are surfaced in the KPI strip whenever ties occur.</p>
+          </div>
+        </details>
+
+        <details class="doc-item">
+          <summary>5. Known Real-World Phenomena NOT Captured by the Model (Honest Caveats)</summary>
+          <div class="doc-content">
+            <ul>
+              <li><strong>No-show functional form &amp; non-Verbal dropout drivers:</strong> Selective Part 2 attrition is modeled as a smooth probit function that depends only on observed Part 1 Verbal score (ρ<sub>NS,V</sub>), not on Part 2 preparation level or Language 2 confidence. Real-world dropout behavior may show cliff effects around perceived cutoffs, and lower-Verbal sitters who still attend may self-select on stronger L2 fluency or Part 2 readiness—which you can approximate by lowering ρ<sub>V,P2</sub><sup>θ</sup> slightly.</li>
+              <li><strong>Bimodal Part 2 preparation &amp; pool polarization:</strong> Knowing one's Part 1 Verbal score before Part 2—or sitting alongside institutional specialists—can split candidates into heavily prepared and casual subgroups. The <em>High-Variance EU Knowledge</em> preset enables a two-group Gaussian-copula mixture (g = 3.0, 30% prepared) by default; all other presets default to 0.0, and you can adjust EUK and Digital polarization freely in <strong>Part 2 Advanced</strong>.</li>
+              <li><strong>Language-pair heterogeneity (L1 vs. L2):</strong> Verbal Reasoning is taken in Language 1, whereas EUK, Digital Skills, and EUFTE are taken in Language 2. Differences in L2 fluency introduce extra variance across candidates that is independent of L1 Verbal ability.</li>
+              <li><strong>Administrative eligibility checks:</strong> Post-test disqualifications (diploma verification, citizenship, language declarations) are omitted from the simulation; EPSO's <em>ex aequo</em> tie-inclusion rule at ranks 2,235 and 1,490 is modeled directly.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="doc-item">
+          <summary>6. Part 1 Pass-Rate Benchmark (JPP Source &amp; Alternative Targets)</summary>
+          <div class="doc-content">
+            <p>The baseline Part 1 Joint Pass Rate (~42.5%) used in the JPP presets is anchored to historical EPSO testing statistics reported in <a href="https://unionsyndicale.eu/wp-content/uploads/2023/10/Reply-to-the-Common-Front-14.07.2023-D7543288.pdf" target="_blank" rel="noopener noreferrer">EPSO's Reply to the Common Front (14 July 2023, D7543288, PDF via Union Syndicale)</a>.</p>
+            <p>Because the same document reports pass rates across multiple historical competition benchmarks, you can also consult it to test alternative—including more generous—Part 1 pass-rate targets directly via the <strong>Joint Part 1 Pass Rate</strong> slider in Section 1.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Independent Tool, Data &amp; Statistical Disclaimer:</strong> This is an independent, unofficial tool and is not affiliated with or endorsed by EPSO, the European Commission, or any EU institution. No internal or non-public Commission or EPSO information was used to create it. EPSO has not published official AD5 2026 score distributions, pass rates, item parameters, or competition cutoffs (only the publicly announced applicant count of 174,382, Part 1 sitter count of 75,274, essay-marking multiplier of 1.5×, reserve list target of 1,490, and official test weightings are fixed competition facts). Historical JPP pass-rate reference: <a href="https://unionsyndicale.eu/wp-content/uploads/2023/10/Reply-to-the-Common-Front-14.07.2023-D7543288.pdf" target="_blank" rel="noopener noreferrer">Reply to the Common Front (14.07.2023, Union Syndicale PDF)</a>. All presets, scenarios, probabilities, ranks, and cutoffs are based solely on the author's own assumptions and psychometric modeling choices and may be wrong — possibly extremely so. Always consult <a href="https://eu-careers.europa.eu/" target="_blank" rel="noopener noreferrer">official EPSO communications</a> for authoritative competition information.
       </div>
     </section>
 
@@ -2715,7 +3056,7 @@
 
   <footer>
     <span>EPSO AD5 2026 Competition Simulator · 4PL IRT + Poisson-Binomial + Correlated CRN Engine</span>
-    <span>Runs 100% client-side · Zero external dependencies · Last update: <time datetime="2026-12-02">02/12/2026</time></span>
+    <span>Runs 100% client-side · Zero external dependencies · <a href="https://github.com/marcotamb/AD5_simulation" target="_blank" rel="noopener noreferrer">Source code on GitHub</a> · Last update: <time datetime="2026-12-03">03/12/2026</time></span>
   </footer>
 
   <div id="uiInfoTooltip" class="info-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -2723,7 +3064,7 @@
   <div id="shareModalBackdrop" class="share-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" aria-hidden="true">
     <div class="share-modal">
       <div class="share-modal-header">
-        <h3 id="shareModalTitle" class="share-modal-title">Share Current Scenario</h3>
+        <h2 id="shareModalTitle" class="share-modal-title">Share Current Scenario</h2>
         <button type="button" id="btnCloseShareModal" class="share-close-btn" aria-label="Close share dialog">&times;</button>
       </div>
       <div class="share-modal-body">
@@ -3149,13 +3490,13 @@
       na: buildItemSpec(
         CONSTANTS.NA_N,
         0.85,
-        i => (i < 10 ? 0.18 : 0.16),
+        i => (i < 10 ? 0.18 : 0.17),
         10,
         i => (i < 10 ? 1.0 : 0.95),
         CONSTANTS.NA_SUBTEST_RHO
       ),
       euk: buildItemSpec(CONSTANTS.EUK_N, 0.75, 0.23, null, 1.0, 0),
-      dig: buildItemSpec(CONSTANTS.DIG_N, 0.75, 0.21, null, 0.97, 0)
+      dig: buildItemSpec(CONSTANTS.DIG_N, 0.75, 0.22, null, 0.97, 0)
     };
 
     const GH41_TVALS = new Float64Array(41);
@@ -7342,10 +7683,16 @@
         reasonable: '0.75 (Verbal/EUK/Digital) or 0.85 (Num+Abs) by default; values down to 0.35 mean Stage 2 high-SD relief is active.'
       },
       irtC: {
-        title: 'Guessing Floor (c) & Speeded Upper Asymptote (d)',
-        what: '4PL item asymptotes: lower pseudo-guessing floor c (chance a very low-ability sitter answers right) and upper slipping/speededness asymptote d (chance even a top sitter solves a time-pressured item).',
-        influences: 'Creates a realistic guessing floor and right-skew on hard tests, while d < 1.0 prevents artificial ceiling stacking on speeded exams.',
-        reasonable: 'c = 0.22 Verbal, 0.18 Numerical, 0.16 speeded Abstract (d = 0.95), 0.23 EUK, and 0.21 speeded Digital Skills (d = 0.97).'
+        title: 'Pseudo-Guessing Lower Asymptote (c)',
+        what: 'The 4PL lower floor: the probability that a very low-ability candidate answers an item correctly by guessing, set slightly below raw 1/options to reflect plausible distractors and rare time omissions (EPSO has no negative marking).',
+        influences: 'Creates a realistic guessing floor and right-skew on harder exams so scores do not collapse linearly to zero, while keeping item discrimination well-calibrated.',
+        reasonable: 'c = 0.22 Verbal (4 opt.), 0.18 Numerical (5 opt.), 0.17 speeded Abstract (5 opt.), 0.23 EUK (4 opt.), and 0.22 speeded Digital Skills (4 opt.).'
+      },
+      irtD: {
+        title: 'Upper Slipping / Speededness Asymptote (d)',
+        what: 'The 4PL upper ceiling: the maximum probability that even a top-ability candidate solves an item correctly under test-day time pressure and clerical slips.',
+        influences: 'Prevents artificial ceiling stacking (e.g., excessive 20/20 or 40/40 scores) on tightly timed tests without double-penalising the lower-ability guessing floor c.',
+        reasonable: 'd = 1.00 on comfortably paced tests (Verbal, Numerical, EUK), d = 0.95 on 10-minute Abstract Reasoning, and d = 0.97 on 30-minute Digital Skills.'
       },
       irtAlpha: {
         title: 'Test Reliability (α)',

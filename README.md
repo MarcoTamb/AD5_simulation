@@ -62,9 +62,9 @@ Everything executes locally inside your browser (desktop or mobile) with zero se
 | Essay-marking gate ($`N_{\text{prelim}}`$) | Top `2,235` ($`1.5 \times 1{,}490`$) | `CONSTANTS.N_PRELIM` |
 | Reserve List target ($`N_{\text{RL}}`$) | `1,490` places | `CONSTANTS.N_RL` |
 | Verbal Reasoning (Part 1, L1) | `20` MCQs (4 options, $`c = 0.22`$, $`d = 1.00`$), pass $`\ge 10/20`$ | `TEST_SPECS.verbal` |
-| Numerical + Abstract (Part 1, L1) | Bidimensional ($`\rho_{N,A} = 0.55`$): `10` Num ($`c = 0.18, d = 1.00`$) + `10` speeded Abs ($`c = 0.16, d = 0.95`$), pass $`\ge 10/20`$ | `TEST_SPECS.na` |
+| Numerical + Abstract (Part 1, L1) | Bidimensional ($`\rho_{N,A} = 0.55`$): `10` Num ($`c = 0.18, d = 1.00`$) + `10` speeded Abs ($`c = 0.17, d = 0.95`$), pass $`\ge 10/20`$ | `TEST_SPECS.na` |
 | EU Knowledge (Part 2, L2) | `30` MCQs (4 options, $`c = 0.23`$, $`d = 1.00`$), pass $`\ge 15/30`$ | `TEST_SPECS.euk` |
-| Digital Skills (Part 2, L2) | `40` MCQs in 30 min (speeded, $`c = 0.21`$, $`d = 0.97`$), pass $`\ge 20/40`$ | `TEST_SPECS.dig` |
+| Digital Skills (Part 2, L2) | `40` MCQs in 30 min (speeded, $`c = 0.22`$, $`d = 0.97`$), pass $`\ge 20/40`$ | `TEST_SPECS.dig` |
 | EUFTE Essay (Part 2, L2) | `0.0–10.0` (`0.5` steps, censored to `[0, 10]`, $`r_E = 0.70`$), pass $`\ge 5.0/10`$ | `CONSTANTS.ESSAY_*` |
 
 ### Exact Scoring Formulas (`/100`)
@@ -140,7 +140,7 @@ b_{k,i} = \bar{b}_k + \sigma_{b,k}\,\Phi^{-1}\!\left(\frac{(i \bmod G_k) + 0.5}{
 
 where $`\Phi^{-1}`$ is the inverse standard normal CDF, $`\bar{b}_k`$ is the test's overall difficulty shift, and:
 - For **Verbal** ($`N = 20`$), **EU Knowledge** ($`N = 30`$), and **Digital Skills** ($`N = 40`$): $`G_k = N_k`$ and $`\sigma_{b,k} = 0.75`$.
-- For **Numerical + Abstract** ($`N = 20`$): $`G_{\text{NA}} = 10`$ and $`\sigma_{b,\text{NA}} = 0.85`$, generating **two independent, centered 10-item difficulty grids**—one for the 10 Numerical items ($`c = 0.18, d = 1.00`$) and one for the 10 speeded Abstract items ($`c = 0.16, d = 0.95`$)—so guessing floors and speededness asymptotes are never confounded with item difficulty.
+- For **Numerical + Abstract** ($`N = 20`$): $`G_{\text{NA}} = 10`$ and $`\sigma_{b,\text{NA}} = 0.85`$, generating **two independent, centered 10-item difficulty grids**—one for the 10 Numerical items ($`c = 0.18, d = 1.00`$) and one for the 10 speeded Abstract items ($`c = 0.17, d = 0.95`$)—so guessing floors and speededness asymptotes are never confounded with item difficulty.
 
 #### 4-Parameter Logistic (4PL) Item Response Function
 The probability that a candidate with ability $`\theta`$ answers item $`i`$ correctly is given by the **4PL model**:
@@ -149,7 +149,7 @@ The probability that a candidate with ability $`\theta`$ answers item $`i`$ corr
 P_{k,i}(\theta) = c_{k,i} + \frac{d_{k,i} - c_{k,i}}{1 + \exp\!\bigl(-D\,a_k\,(\theta - b_{k,i})\bigr)}, \quad D = 1.702
 ```
 
-- $`c_{k,i} \in [0.16, 0.23]`$ is the **pseudo-guessing lower asymptote** (`0.22` Verbal, `0.18` Numerical, `0.16` Abstract, `0.23` EUK, `0.21` Digital).
+- $`c_{k,i} \in [0.17, 0.23]`$ is the **pseudo-guessing lower asymptote** (`0.22` Verbal, `0.18` Numerical, `0.17` Abstract, `0.23` EUK, `0.22` Digital), attenuated slightly below raw $`1/\text{options}`$ without double-counting speededness already modeled by $`d_{k,i}`$.
 - $`d_{k,i} \in \{0.95, 0.97, 1.00\}`$ is the **upper slipping/speededness asymptote** (`0.95` on 10-minute speeded Abstract, `0.97` on 30-minute speeded Digital Skills, `1.00` on Verbal, Numerical, and EU Knowledge), preventing artificial ceiling stacking on speeded exams and setting $`\mu_{\max} = \sum d_{k,i} - 0.15`$.
 - $`a_k \in [0.05, 2.40]`$ is the **discrimination parameter**, capped at a realistic psychometric ceiling `A_MAX = 2.40`.
 
@@ -411,7 +411,7 @@ Inside [`index.html`](./index.html), the application is structured into five cle
    - **Section 1 (`#part1`):** Verbal and bidimensional Num+Abs Mean/SD sliders, bidirectional **Joint Part 1 Pass Rate** slider, Part 1 Advanced diagnostics accordion, and the Part 1 Verbal distribution `<canvas>` chart.
    - **Section 2 (`#part2`):** Part 2 attrition & $`\rho_{\text{NS},V}`$ sliders, three side-by-side Part 2 test columns (EU Knowledge, Digital Skills, EUFTE Essay) with sliders, per-component pass-rate footers, and mini distribution `<canvas>` charts, plus the Part 2 Advanced **Pool Polarization & Latent Correlations** accordion.
    - **Section 3 (`#results`):** Reserve List Odds & Min. EUK Target table (`10/20`–`20/20`), interactive **Personal Score Tester**, and the **Part 2 Score Distribution** `<canvas>` histogram with **Preliminary Ranking** / **Final Ranking** stage toggle and cutoff-straddling bar split.
-   - **Section 4 (`#methodology`) & Bottom FAQ (`#faq`):** Expandable psychometric methodology, statistical disclaimer, and a compact FAQ covering EPSO AD5 2026 cutoffs and minimum scores (matched verbatim to `FAQPage` JSON-LD).
+   - **Section 4 (`#faq`) & Section 5 (`#methodology`):** 16-item FAQ covering cutoffs, timelines, technical retests, question secrecy, and national quotas / `C(2025) 7357` (matched verbatim to `FAQPage` JSON-LD), followed by expandable psychometric methodology accordions (starting with a collapsed Fixed Model Constants table with separate `c` and `d` tooltips) and disclaimer.
 3. **Simulation Engine (`<script id="irt-engine">`)** — Pure, DOM-free mathematical engine attached to `window.AD5Engine`. Because it has zero DOM dependencies, `src/simulation/ad5Engine.test.ts` loads and tests this exact `<script>` directly in a Node.js `vm` sandbox.
 4. **Application UI & Charts (`<script id="app-ui">`)** — State management, `requestAnimationFrame`-throttled render loop, high-DPI `<canvas>` renderers, hover/touch tooltips, Personal Score Tester bindings, automatic URL bar sync (`history.replaceState`), and Share Scenario URL/summary generator.
 5. **Analytics (end of `<body>`)** — Lightweight Cloudflare Web Analytics and GoatCounter snippets.
